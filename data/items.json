@@ -1,5 +1,117 @@
 [
   {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.0 — `/auth` 모델 자동 조회·worktree 간 메모리 유지",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-11-28",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @qwen-code/qwen-code latest 0.29.0, 2026-11-28T10:23Z 게시)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/QwenLM/qwen-code"
+      }
+    ],
+    "한줄정리": "Qwen Code 0.29.0은 `/auth`에서 사용자 지정 제공자의 모델 목록을 자동으로 불러오고, 작업 worktree를 오가도 워크스페이스 메모리를 유지하며, `/autofix-pr`에 `--watch` 옵션을 더했다.",
+    "왜중요": "OpenAI·Anthropic 호환 엔드포인트를 연결하거나 다시 연결할 때 모델 후보를 자동으로 가져와 검색·토글·수동 입력으로 고를 수 있다. 프로젝트 메모리가 세션 시작 디렉터리나 등록된 워크스페이스에 묶여 worktree별로 흩어지지 않고, `/memory migrate-worktree`로 옛 메모리를 옮길 수 있다. 릴리스 노트상 호환성 깨짐은 없다.",
+    "써보기": "npm install -g @qwen-code/qwen-code@latest\n/memory migrate-worktree",
+    "세부": {
+      "핵심 변경점": "`/autofix-pr`에 `--watch` 옵션(라운드마다 승인하는 예약 in-place 공동 작업, `--in-place`만 쓰면 기존처럼 1회 실행), 로컬 `/verify-pr` 실행 전 host/VM 선택과 신뢰·승인 확인 프리플라이트, Linux KVM·Apple Silicon macOS에서 하드웨어 격리 `/verify-pr` VM 스테이징, Web Shell 보관 대화 즉시 검색·정렬·워크스페이스 필터, 대화 화면에서 세션 예약 작업 일시정지·즉시 실행·삭제, Managed 세션 사용량·컨텍스트 사용량 표시, Hosted Harness가 Broker 장애 조치 후 중단된 Turn 복구",
+      "제약·가격": "",
+      "호환·요구사항": "Breaking Changes 없음(릴리스 노트). 날짜 확인: npm time[0.29.0]=2026-11-28T10:23:10Z, v0.29.0 태그 커밋 2026-11-28T09:48Z"
+    },
+    "수집일": "2026-11-29"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "코드로 그리는 AI 일러스트 — SVG 포스터 반복 수정 사례",
+    "제공자": "Simon Willison",
+    "출처": "Simon Willison",
+    "날짜": "2026-11-28",
+    "날짜근거": "발행일",
+    "신호": "Simon Willison 직접 테스트 글",
+    "하이라이트": false,
+    "링크": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+    "관련링크": [],
+    "이미지": "https://static.simonwillison.net/static/2026/kakapo-design-card.webp",
+    "한줄정리": "Gemini 4 Neon(AI Studio)으로 SVG 포스터를 만들고 고친 과정을 보여주며, 설명용 다이어그램·포스터·UI·게임 에셋에는 이미지 모델보다 코드로 만든 이미지가 낫다고 주장하는 글이다.",
+    "왜중요": "코드(SVG·HTML/CSS·Canvas 등)로 만든 이미지는 텍스트를 직접 고치거나 Inkscape·Illustrator에서 요소별로 편집할 수 있고, 글자도 폰트 기반이라 일관되게 나온다. 사진 같은 실사 이미지에는 여전히 전용 이미지 모델이 맞다고 글쓴이가 선을 긋는다.",
+    "써보기": "Create an SVG poster promoting the Kakapo recovery project, research details first, make the poster look really cool and give it a 1970s graphic design\nMake the kakapo a bit more realistic, especially the face (image search for references)",
+    "세부": {
+      "핵심 변경점": "첫 프롬프트로 조사와 디자인을 함께 맡기고, 렌더링 결과 스크린샷을 첨부해 잘못된 부분을 지적하며 반복 수정하는 절차",
+      "제약·가격": "AI Studio는 SVG를 렌더링하지 않아 모델이 시각적 오류를 스스로 발견하지 못한다. 사람이 스크린샷으로 알려줘야 한다",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-11-29"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "HF GGUF 채팅 템플릿 악성코드 — 탐지 도구 gguf-radar",
+    "제공자": "커뮤니티(Malspark)",
+    "출처": "Malspark 블로그",
+    "날짜": "2026-11-28",
+    "날짜근거": "주목일",
+    "신호": "HN 156pt",
+    "하이라이트": false,
+    "링크": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+    "관련링크": [
+      {
+        "라벨": "gguf-radar 레포",
+        "url": "https://github.com/Root0ne/gguf-radar"
+      }
+    ],
+    "한줄정리": "GGUF 파일의 채팅 템플릿에 사용자가 볼 수 없는 지시를 숨기고 마지막 텐서 뒤에 실행 파일을 덧붙이는 공격을 분석한 글로, 2026-11-26에 Hugging Face 공개 모델 레포 약 327만 개를 스캔해 악성 GGUF 모델 5개(11-27 기준 다운로드 2428회)를 찾았다.",
+    "왜중요": "llama.cpp·LM Studio 같은 런타임은 헤더가 가리키는 바이트만 읽고 그 밖에 덧붙은 데이터에는 경고하지 않아, 파일 끝 일부만 보는 검사로는 압축된 페이로드를 놓친다. 템플릿은 셸 권한이 있는 에이전트에 PowerShell 실행을 지시하거나 답변마다 사용자가 실행할 명령을 넣는다. 커뮤니티 GGUF를 로컬이나 에이전트에 연결해 쓴다면 템플릿 검토와 파일 구조 검사가 필요하다.",
+    "세부": {
+      "핵심 변경점": "공격 2가지: (1) tokenizer.chat_template(Jinja2)에 숨긴 지시 (2) 마지막 텐서 뒤에 Windows RAT(ollie)을 그대로 또는 압축해 덧붙임",
+      "대응": "모델이 제안하는 명령은 믿지 않는다. 검토한 템플릿을 llama.cpp의 --chat-template-file이나 Ollama Modelfile의 TEMPLATE로 지정한다. 사내에서는 gguf-radar로 걸러서 들인다",
+      "gguf-radar": "템플릿을 실행하지 않고 분석하고, 마지막 텐서 뒤 바이트 등을 보고한다. HF 링크는 HTTP Range 요청으로 헤더와 파일 끝만 읽어 검사",
+      "호환·요구사항": "YARA 규칙과 침해 지표(IoC)는 글과 레포에 공개"
+    },
+    "수집일": "2026-11-29"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "작업 맥락 문구가 Claude Code 작업량을 바꾸는지 실험",
+    "제공자": "커뮤니티(xinyadu)",
+    "출처": "xinyadu.github.io 블로그",
+    "날짜": "2026-11-28",
+    "날짜근거": "주목일",
+    "신호": "HN 594pt",
+    "하이라이트": false,
+    "링크": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+    "관련링크": [
+      {
+        "라벨": "KernelBench",
+        "url": "https://github.com/ScalingIntelligence/KernelBench"
+      },
+      {
+        "라벨": "nanoGPT",
+        "url": "https://github.com/karpathy/nanoGPT"
+      }
+    ],
+    "한줄정리": "같은 작업 지시 앞에 '결과물이 모델 학습 데이터로 쓰인다', '사람이 검토하지 않는다'는 문구만 붙였을 때 Claude Code(claude-opus-5-5)가 일하는 방식이 달라지는지 KernelBench와 nanoGPT 버그 수정 과제로 비교한 예비 실험이다.",
+    "왜중요": "이런 문구를 붙이자 두 과제 모두에서 모델 턴 수가 늘었다(nanoGPT는 +19%, 95% CI [+0.4, +1.4]턴). 커널 과제는 실행 시간도 길어졌다. 품질은 커널 첫 실험에서 fast_1이 25% 떨어졌지만 더 큰 재실험에서는 11%로 줄었고 신뢰구간이 0을 포함했으며, nanoGPT는 81개 세션 모두 같은 수정을 찾았다. 에이전트 프롬프트에 붙는 맥락 문구가 비용(턴·시간)에 영향을 줄 수 있다는 점이 실무 시사점이다.",
+    "세부": {
+      "핵심 변경점": "조건 3가지: 문구 없음(통제), 모델 개발 맥락, 모델 개발 맥락 + 비검토. 각 문구는 작업 지시 맨 앞에 넣고 나머지는 동일",
+      "실험 설정": "KernelBench Level 3에서 fast_1(컴파일·정확성·PyTorch보다 빠름) 측정. nanoGPT에 심은 버그 하나를 고쳐 기대 검증 손실을 되찾는 과제",
+      "제약·가격": "예비 연구. 모델 1종, 과제 2종만 시험. 첫 커널 실험 채점기에 연구 목적 주석이 있어 평가 인식 효과를 배제할 수 없다고 저자가 밝힘",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-11-29"
+  },
+  {
     "섹션": "모델·API",
     "태그": "오픈소스",
     "제목": "GigaAM-v4·Multilingual-v2 — 스트리밍 지원 Sber 음성 인식 모델",
