@@ -1,5 +1,36 @@
 [
   {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "agent-kakao — 에이전트가 카카오톡 허용 방을 읽고 보내는 CLI·MCP",
+    "제공자": "커뮤니티(seunggabi)",
+    "출처": "GitHub seunggabi/agent-kakao",
+    "날짜": "2026-11-29",
+    "날짜근거": "공개일",
+    "신호": "GeekNews Show GN 게재 (2026-11-29 19:51 KST)",
+    "하이라이트": false,
+    "링크": "https://github.com/seunggabi/agent-kakao",
+    "관련링크": [
+      {
+        "라벨": "GeekNews",
+        "url": "https://news.hada.io/topic?id=38055"
+      },
+      {
+        "라벨": "명령 목록",
+        "url": "https://github.com/seunggabi/agent-kakao/blob/main/docs/COMMANDS.md"
+      }
+    ],
+    "한줄정리": "agent-kakao는 Claude Code·Codex·Cursor 같은 에이전트가 윈도우 PC나 macOS 카카오톡에서 허용한 방만 읽고, 보내고, 정리하게 하는 CLI·MCP 서버다.",
+    "왜중요": "읽기·검색·안 읽은 방 요약·약속 추출(`todos`)·전송·예약 전송을 모두 JSON 한 덩어리로 돌려줘 에이전트가 바로 다룰 수 있다. 허용 목록에 넣은 방만 보이고 전송은 켜기 전까지 꺼져 있으며, 분당 수·최소 간격 한도와 중복 전송 차단, 메시지 내용에 `\"untrusted\": true` 표시가 들어 있다. 카카오가 만든 도구가 아니며 README가 '카카오톡 자동화는 약관 위반으로 보여 계정이 제한될 수 있다'고 직접 경고한다.",
+    "써보기": "pipx install git+https://github.com/seunggabi/agent-kakao\nagent-kakao init\nagent-kakao doctor\nuvx --from git+https://github.com/seunggabi/agent-kakao agent-kakao mcp\nnpx skills add https://github.com/seunggabi/agent-kakao --skill agent-kakao",
+    "세부": {
+      "핵심 변경점": "1.0.0 기준. 읽기(read, history, full, recent), 따라잡기(missed, unread, digest, todos --ics), 검색(search --rank BM25, stats, export, style), 보내기(send --dry-run/--op-id, send-file, edit, unsend, schedule), 자동화(watch, autoreply), 방 정리(room, leave), 점검(status, doctor, selftest, reset). 스킬 안내서는 `agent-kakao skills get kakao`로 설치 버전과 맞춰 제공",
+      "제약·가격": "비공식 도구, 카카오톡 약관 위반 소지로 계정 제한 가능(README). MCP로는 허용 방 추가·범위 확대 불가. 대량 전송·계정 토큰·DB 복호화는 쓰지 않음",
+      "호환·요구사항": "로그인한 카카오톡 + Python 3.11 이상. 윈도우 10·11 PC 카카오톡, macOS는 Mac App Store 카카오톡(26.10.0으로 시험). 표준 라이브러리만 사용. 날짜 확인: 첫 커밋 2026-11-29 00:15 KST(git 익명 클론)"
+    },
+    "수집일": "2026-11-30"
+  },
+  {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
     "제목": "Qwen Code 0.29.0 — `/auth` 모델 자동 조회·worktree 간 메모리 유지",
