@@ -1,5 +1,401 @@
 [
   {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Olmicro — Ai2의 275M~2.7B 완전 공개 하이브리드 베이스 모델",
+    "제공자": "Ai2",
+    "출처": "Hugging Face 블로그(allenai)",
+    "날짜": "2026-11-30",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/allenai/olmicro",
+    "관련링크": [
+      {
+        "라벨": "모델 카드",
+        "url": "https://huggingface.co/allenai/olmicro-2.7b-base"
+      }
+    ],
+    "이미지": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png",
+    "한줄정리": "Ai2가 Gated DeltaNet과 풀 어텐션을 4:1로 섞은 275M·450M·810M·1.4B·2.7B 베이스 모델 5종을 가중치·중간 체크포인트·데이터·코드까지 모두 공개했다.",
+    "왜중요": "모든 크기가 64K 컨텍스트를 지원하고 KV 캐시가 필요한 층이 5개 중 1개뿐이라, 2.7B는 65,536토큰 컨텍스트 메모리가 약 1.55GiB로 같은 크기 풀 어텐션 모델(7.50GiB)의 약 1/5이다. 1,707개 중간 체크포인트를 브랜치로 제공해 적은 연산으로 학습 과정 분석·RL 후처리 실험을 하기 좋다. 지시·안전 튜닝이 안 된 베이스 모델이고 학습 데이터는 주로 영어다.",
+    "써보기": "pip install \"torch==2.11.0\" \"transformers>=5.12,<5.16\" \"flash-linear-attention==0.5.2\"\nrepo = \"allenai/olmicro-2.7b-base\"\nmodel = AutoModelForCausalLM.from_pretrained(repo, trust_remote_code=True, dtype=torch.bfloat16).to(\"cuda\")",
+    "세부": {
+      "핵심 변경점": "5개 크기 공통 3단계 레시피(사전학습 423B~5.07T 토큰 + 미드트레이닝 100B + 롱컨텍스트 확장 100B), 위치 인코딩 없음. 2.7B는 OlmoBaseEval 평균 56.5로 SmolLM3 3B(56.7)와 비슷하면서 학습 토큰은 절반 이하(5.27T vs 11.2T). RL 400스텝으로 2.7B MATH-500 37.4%→77.3%",
+      "제약·가격": "Apache 2.0. 연구·교육 용도 명시, 베이스 모델(지시·안전 튜닝 없음)",
+      "호환·요구사항": "flash-linear-attention이 없으면 느린 PyTorch 경로로 동작. 중간 체크포인트는 revision=\"stage1-step0303000\" 형식 브랜치로 로드. vLLM은 코드 레포의 Olmicro 플러그인 필요"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Claude API — Sonnet 4.5 퇴역·Opus 4.8 fast mode 제거 발효",
+    "제공자": "Anthropic",
+    "출처": "Claude Platform 문서(모델 지원 종료·마이그레이션 가이드)",
+    "날짜": "2026-11-30",
+    "날짜근거": "발효일",
+    "신호": "공식 공지(9-30·10-30 공지, 11-30 적용)",
+    "하이라이트": false,
+    "링크": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+    "관련링크": [
+      {
+        "라벨": "모델 지원 종료",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+      },
+      {
+        "라벨": "fast mode 문서",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
+      }
+    ],
+    "한줄정리": "11월 30일부로 Claude API에서 `claude-sonnet-4-5-20250929`(별칭 `claude-sonnet-4-5` 포함)가 퇴역하고, `claude-opus-4-8`의 fast mode가 제거된다.",
+    "왜중요": "아직 Sonnet 4.5 ID를 호출하는 코드는 권장 대체 모델 `claude-sonnet-5-5`로 옮겨야 한다. fast mode 제거 후 `claude-opus-4-8`에 `speed: \"fast\"`를 보내면 오류가 나므로, fast mode가 필요하면 Claude Opus 5.5로 이전해야 한다. 다른 플랫폼(클라우드 제공자)의 일정은 모델 지원 종료 문서에서 따로 확인해야 한다.",
+    "세부": {
+      "핵심 변경점": "Sonnet 4.5: 2026-09-30 지원 종료 공지 → 2026-11-30 퇴역, 대체 `claude-sonnet-5-5`. Opus 4.8 fast mode: 2026-10-30 지원 종료 공지 → 2026-11-30 제거",
+      "제약·가격": "",
+      "호환·요구사항": "모델 ID 교체 시 Sonnet 5.5 마이그레이션 가이드의 'Migrating from Claude Sonnet 4.5 or earlier' 참고"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Granite Docling V2 — 문서 페이지를 구조째 변환하는 2B·500M VLM",
+    "제공자": "IBM",
+    "출처": "Hugging Face 블로그(ibm-granite)",
+    "날짜": "2026-11-30",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+    "관련링크": [
+      {
+        "라벨": "모델 카드(2B)",
+        "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+      },
+      {
+        "라벨": "모델 카드(500M)",
+        "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+      }
+    ],
+    "이미지": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/w26nJ_bJx4XwNsIpoSSLJ.png",
+    "한줄정리": "IBM Docling 팀이 페이지 이미지를 제목·표·수식·그림·읽기 순서까지 담은 DocLang 마크업으로 한 번에 변환하는 2B·500M 오픈 모델을 Apache 2.0으로 공개했다.",
+    "왜중요": "Granite-Docling 258M 후속으로, 2B는 9개 벤치마크 16,205페이지 기준 콘텐츠 1−NED 96.5%로 편집 거리를 20.6%에서 3.5%로 낮췄다고 밝혔다. 500M은 GPU 한 장에서 초당 18.49페이지로 대량 문서 변환용이다. 출력은 Docling으로 Markdown·HTML·JSON으로 바꿔 RAG·에이전트 파이프라인에 바로 넣을 수 있고, 표·수식만 따로 요청할 수도 있다.",
+    "써보기": "pip install \"transformers>=5.23.0\" torch torchvision pillow docling-core\nvllm serve ibm-granite/granite-docling-v2-2b \\\n  --model-impl transformers \\\n  --max-model-len 32768 \\\n  --max-num-batched-tokens 16384 \\\n  --limit-mm-per-prompt '{\"image\": 1}' \\\n  --speculative-config '{\"method\": \"mtp\", \"num_speculative_tokens\": 3}'",
+    "세부": {
+      "핵심 변경점": "DocLang(DocTags 후속) 출력: 요소 유형·바운딩 박스·읽기 순서 포함. 다국어(중·일·한·힌디·러·아랍어)와 손글씨 인식 개선. 2B는 H100 한 장에서 vLLM+MTP 추측 디코딩으로 초당 약 10페이지(없으면 약 7)",
+      "제약·가격": "Apache 2.0. 더 빠른 2B Flash·500M Flash는 IBM watsonx용 Docling에서만 제공",
+      "호환·요구사항": "Hugging Face Transformers, vLLM, MLX-VLM(Apple silicon), Docling 지원. 디코딩 시 skip_special_tokens=False 필요(DocLang 태그가 특수 토큰)"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Mistral Multimodal Embed(Clipstral) — 이미지·영상·다국어 텍스트 임베딩",
+    "제공자": "Mistral AI",
+    "출처": "Mistral AI 블로그",
+    "날짜": "2026-11-30",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": true,
+    "링크": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "관련링크": [
+      {
+        "라벨": "모델 카드",
+        "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/mistralai/mistral-multimodal-embed"
+      }
+    ],
+    "이미지": "https://mistral.ai/cms-media/api/media/file/Social%20-%20Clipstral.png",
+    "한줄정리": "Mistral이 이미지·영상·다국어 텍스트를 하나의 1,024차원 공간에 넣는 1.24B 파라미터 오픈 웨이트 듀얼 인코더를 Apache 2.0으로 공개했다.",
+    "왜중요": "텍스트 길이 제한이 없고 이미지를 원본 해상도·비율 그대로 읽어, 기존 CLIP 계열(텍스트 32~77토큰, 영어 위주, 영상 미지원)로 어려웠던 긴 설명·다국어·영상 검색을 한 모델로 처리한다. 4B 이하 오픈 모델 중 이미지·영상 검색 성능이 가장 높다고 밝혔고, H100 한 장에서 돌아가 온프레미스 미디어 검색·제로샷 분류·데이터셋 중복 제거에 쓸 만하다.",
+    "써보기": "repo_id = \"mistralai/mistral-multimodal-embed-1B\"\nmodel = AutoModel.from_pretrained(repo_id, trust_remote_code=True, dtype=dtype).eval().to(device)\ntext_features = model.get_text_features(tok.input_ids.to(device), tok.attention_mask.to(device))\nimage_features = model.get_image_features(pixel_values)\nprint(image_features @ text_features.T)",
+    "세부": {
+      "핵심 변경점": "1.24B(비전 409M·영상 시공간 인코더 50M·텍스트 783M), 임베딩 1,024차원. 영상은 16프레임 단위로 임베딩. XM3600(36개 언어) 검색 R@1 59.7, 224~1036px 해상도에서 성능 일정. 37개 벤치마크에서 이미지 검색 80.2·영상 검색 64.0 R@1",
+      "제약·가격": "Apache 2.0 오픈 웨이트. 도메인 미세조정은 Mistral Forge(문의 필요)",
+      "호환·요구사항": "trust_remote_code=True로 로드. python 3.13, transformers 4.57/5.8/5.18/5.23에서 테스트, CPU(float32)·NVIDIA GPU(bfloat16). 데모는 GitHub 레포에서 uv sync 후 uv run python app.py"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "OpenAI API — `/v1/prompts`·Evals·Agent Builder 종료일 도래",
+    "제공자": "OpenAI",
+    "출처": "OpenAI API 문서(Deprecations·마이그레이션 가이드)",
+    "날짜": "2026-11-30",
+    "날짜근거": "발효일",
+    "신호": "공식 공지(2026-06-03 공지, 11-30 종료일)",
+    "하이라이트": false,
+    "링크": "https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object",
+    "관련링크": [
+      {
+        "라벨": "Deprecations",
+        "url": "https://developers.openai.com/api/docs/deprecations"
+      },
+      {
+        "라벨": "Agent Builder 마이그레이션",
+        "url": "https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder"
+      },
+      {
+        "라벨": "Evals→Promptfoo",
+        "url": "https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo"
+      }
+    ],
+    "한줄정리": "OpenAI가 6월에 공지한 `/v1/prompts`·재사용 프롬프트 객체, Evals 대시보드·API·그레이더, Agent Builder의 종료일(Nov 30, 2026)이 됐다.",
+    "왜중요": "재사용 프롬프트 객체를 참조하던 코드는 프롬프트 내용을 애플리케이션 코드로 옮겨야 하고, Evals는 읽기 전용(Read-only) 상태로 Promptfoo 이전이 권장된다. Agent Builder 워크플로는 Agents SDK나 ChatGPT Workspace Agents로 옮겨야 하며, ChatKit은 계속 제공된다.",
+    "세부": {
+      "핵심 변경점": "`/v1/prompts`·재사용 프롬프트 객체: Deprecated → 앱 코드로 이전. Evals 대시보드·API·eval용 그레이더: Read-only → Promptfoo. Agent Builder: Deprecated → Agents SDK 또는 ChatGPT Workspace Agents",
+      "제약·가격": "파인튜닝용 그레이더는 별도 fine-tuning 일정 참고(셀프서브 파인튜닝 작업 생성은 2026-12-15 제한)",
+      "호환·요구사항": "ChatKit은 계속 사용 가능"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "StepFun Step 5 — 1M 컨텍스트 에이전트용 플래그십 API 모델",
+    "제공자": "StepFun",
+    "출처": "StepFun 개발자 문서",
+    "날짜": "2026-11-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스(문서·가격표 등재, OpenRouter 제공 개시)",
+    "하이라이트": false,
+    "링크": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+    "관련링크": [
+      {
+        "라벨": "가격",
+        "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+      },
+      {
+        "라벨": "OpenRouter",
+        "url": "https://openrouter.ai/stepfun/step-5"
+      }
+    ],
+    "한줄정리": "StepFun이 텍스트·이미지·영상 입력과 1M 토큰 컨텍스트를 지원하는 에이전트 작업용 플래그십 `step-5`를 API로 내놓았다.",
+    "왜중요": "9월 공개된 Step 5 Preview의 정식판으로, Chat Completions(OpenAI 호환)·Messages(Anthropic 호환)·Responses 세 API를 모두 지원해 기존 SDK에서 base URL과 모델 ID만 바꿔 쓸 수 있다. 가격은 100만 토큰당 입력 $1.00(캐시 적중 $0.10)·출력 $2.70로 Preview와 같다. 공식 발표 글은 아직 없고 문서·가격표·OpenRouter 등재로 확인된다.",
+    "써보기": "curl https://api.stepfun.ai/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer YOUR_STEP_API_KEY\" \\\n  -d '{\"model\": \"step-5\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello, please introduce yourself in one sentence.\"}]}'",
+    "세부": {
+      "핵심 변경점": "모델 ID `step-5`, 컨텍스트 1M, 최대 출력 64K. 도구 호출·JSON Mode/JSON Schema·스트리밍·프롬프트 캐싱 지원, 추론 강도 low·medium·high·xhigh·max. 요청당 이미지 최대 60장, 영상은 URL·Base64·Files API 참조",
+      "제약·가격": "100만 토큰당 입력 $1.00, 캐시 적중 입력 $0.10, 출력 $2.70(출력에 추론 토큰 포함)",
+      "호환·요구사항": "추론 강도는 reasoning_effort(Chat Completions), output_config.effort(Messages), reasoning.effort(Responses)로 지정. OpenRouter에서는 `stepfun/step-5`"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.1 — `worktree.root` 설정·`/autofix-pr --audit`",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-11-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/5d29f8fa1189a54321e1dfc113dd4ba10baaf144de114f5befa593d107f9fe46/QwenLM/qwen-code/releases/tag/v0.29.1",
+    "한줄정리": "Qwen Code가 세션 worktree 위치를 정하는 `worktree.root` 설정과, 새 코멘트가 없어도 PR을 감사·검증하는 `/autofix-pr --audit`을 추가했다.",
+    "왜중요": "CLI·Web Shell 세션 worktree가 생기고 복구·정리되는 위치를 저장소 기준 상대 경로로 옮길 수 있게 됐다(기본 `.qwen/worktrees`). `/autofix-pr`은 다회차 감사(adversarial 포함)와 로컬 실환경 검증을 돌리고, 실제 결함을 고친 경우에만 푸시한다. Web Shell 모바일에서 `/` 입력 시 슬래시·스킬 메뉴가 열리고 입력 기록을 위·아래 버튼으로 불러올 수 있다.",
+    "써보기": "/autofix-pr <pr-number> --audit",
+    "세부": {
+      "핵심 변경점": "`worktree.root` 설정(기본 `.qwen/worktrees`, CLI·Web Shell 세션 worktree 생성·복구·정리 위치). `/autofix-pr` 다회차 감사·로컬 실환경 검증·`--audit` 플래그·Web Shell 원클릭 watch 제어. `/verify-pr` microVM golden rootfs·Apple VZ/vfkit vsock. Hosted Harness의 work poll 세션 claim(옵트인, 기본 꺼짐). 세션이 공유 외부 Workspace 재사용.",
+      "제약·가격": "`worktree.root`는 절대 경로·`..`·`.git`·`.qwen` 직접 지정을 거부한다. `--audit`은 `--watch`·`--every`와 함께 쓸 수 없다. Breaking change 없음.",
+      "호환·요구사항": "npm `@qwen-code/qwen-code` 0.29.1"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "CrewAI 1.15.46 — 로그인 없이 `crewai deploy`·`eval` 임시 계정",
+    "제공자": "CrewAI",
+    "출처": "GitHub crewAIInc/crewAI",
+    "날짜": "2026-11-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/crewai/"
+      },
+      {
+        "라벨": "1.15.47",
+        "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/3b3d549e088050aa2706f0e90c1242254dbf853b7e896fe2d3adc19dbb30f89b/crewAIInc/crewAI/releases/tag/1.15.46",
+    "한줄정리": "CrewAI CLI가 로그인하지 않은 코딩 에이전트·사용자에게 `crewai deploy`·`crewai eval --models`용 임시 계정을 만들어 주고, `crewai login`을 refresh token으로 유지한다.",
+    "왜중요": "코딩 에이전트가 로그인 프롬프트에 막히지 않고 바로 배포·평가까지 진행할 수 있다. 임시 계정과 그 배포는 7일 뒤 만료되며 CLI가 출력하는 claim 링크로 가입하면 유지된다. CI는 여전히 `crewai login`이 필요하다. 이 밖에 대화형 에이전트의 타입 있는 state, 후바인딩 백엔드용 `Flow.install_persistence`가 추가됐다.",
+    "써보기": "crewai deploy create\ncrewai eval --models\ncrewai login",
+    "세부": {
+      "핵심 변경점": "deploy·eval 임시 계정 생성, `crewai login` refresh token 유지(마지막 사용 후 72시간, 로그인 30일 후 만료), 대화형 에이전트 typed state·채팅 호출자의 state 필드 지정, `Flow.install_persistence`, Jev Choice 결정 도구. 버그 수정: 네이티브 provider의 timeout·max_retries 반영, seed·penalty 설정 전송 등.",
+      "제약·가격": "임시 계정·배포는 생성 7일 뒤 만료. `crewai login`은 임시 계정을 대체할 뿐 그 배포를 옮기지 않는다.",
+      "호환·요구사항": "PyPI `crewai` 1.15.46 (같은 날 1.15.47은 문서·litellm 모델 카탈로그 갱신)"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "PostHog MCP 분석 SDK 1.10 — Claude·Cursor 대화 ID로 세션 묶기",
+    "제공자": "PostHog",
+    "출처": "GitHub PostHog/posthog-js (packages/mcp CHANGELOG)",
+    "날짜": "2026-11-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm 1.9.0·1.10.0 같은 날 게시)",
+    "하이라이트": false,
+    "링크": "https://github.com/PostHog/posthog-js/blob/main/packages/mcp/CHANGELOG.md",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@posthog/mcp"
+      },
+      {
+        "라벨": "문서",
+        "url": "https://posthog.com/docs/mcp-analytics"
+      }
+    ],
+    "한줄정리": "MCP 서버의 도구 호출·의도·사용자를 PostHog로 추적하는 `@posthog/mcp`가 1.9.0·1.10.0에서 클라이언트 대화 ID 기반 세션 연결과 이벤트 속성 추가 콜백을 넣었다.",
+    "왜중요": "1.9.0부터 Claude(`com.anthropic/session`), Cursor(`gen_ai.conversation.id`), `openai-mcp/` 클라이언트(`openai/session`)가 `params._meta`에 보내는 대화 ID를 세션으로 써서, 대화 연결 기능을 꺼도 한 대화의 도구 호출이 한 세션으로 묶인다. 1.10.0의 `resultProperties`로 응답 본문(`$mcp_response`)을 저장하지 않고도 상태 코드·항목 수 같은 값을 `$mcp_tool_call` 이벤트에 붙일 수 있다. 업그레이드 시 진행 중이던 대화는 새 세션으로 시작하고, `prepareToolCall`에 넘긴 원시 전송 ID는 해시된 `$session_id`가 되므로 기존 인사이트와 한 번 갈라질 수 있다.",
+    "써보기": "import { PostHog, instrument, withMcpSessionHeader } from '@posthog/mcp'\nconst posthog = new PostHog(process.env.POSTHOG_API_KEY!, { host: 'https://us.i.posthog.com' })\nconst analytics = instrument(server, posthog)",
+    "세부": {
+      "핵심 변경점": "1.9.0: Claude·Cursor·openai-mcp 클라이언트 대화 ID로 세션 결정(`$mcp_session_source`=`client_metadata`), `PostHogMCP` 단계 경로(`prepareToolCall`·`prepareToolResult`)가 `instrument()`와 같은 방식으로 세션 해석, stdio용 `connectionKey` 옵션(이전 호출 종료 30분 뒤 첫 호출에서 세션 교체), `resolveSession()` 추가. 1.10.0: 도구 이름·결과·원 요청을 받아 사용자 속성을 돌려주는 `resultProperties` 콜백(예약된 `$mcp_*` 키는 무시)",
+      "제약·가격": "PostHog 프로젝트 API 키 필요. 1.0.0부터 `$mcp_*` 이벤트·속성 스키마는 semver를 따름",
+      "호환·요구사항": "peer: `@modelcontextprotocol/sdk` >=1.26.0 또는 `@modelcontextprotocol/server` >=2.0.0, `posthog-node` ^5 또는 ^6. Streamable HTTP에서는 `enableJsonResponse: true` 권장. Vercel `mcp-handler`·FastMCP(`instrumentFastMCP`) 연동 예시 제공"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "EDK II 18년 된 PXE 취약점 — AI 코드 리뷰가 찾은 펌웨어 RCE",
+    "제공자": "Anthropic",
+    "출처": "Anthropic Research",
+    "날짜": "2026-11-30",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://www.anthropic.com/research/server-firmware-vulnerability",
+    "관련링크": [],
+    "이미지": "https://assets.claude.com/375c71c81c81be5df3899a85f4caec562ccdfe6e.jpg",
+    "한줄정리": "Anthropic이 미공개 내부 연구 모델로 서버 펌웨어 기반 EDK II의 네트워크 부팅(PXE) 드라이버에서 2008년부터 있던 원격 코드 실행 취약점 CVE-2026-97631을 찾아 패치까지 만든 과정을 공개했다.",
+    "왜중요": "감사·퍼징을 18년간 피한 결함을 모델이 사전 시그니처나 크래시 덤프 없이 '비정상적으로 큰 ICMP 오류' 경로를 따져 찾았고, 패치·단위 테스트·백포트·탐지 규칙까지 생성했다. Google도 같은 시기 자체 모델로 독립 발견해, AI 기반 취약점 탐색이 병렬로 일어나고 있음을 보여 준다. 발견에 쓴 모델은 미공개라 기법을 그대로 써볼 수는 없지만, 수정이 장비별 펌웨어에 내려오기까지 수개월이 걸리므로 PXE를 쓰는 운영자는 지금 노출을 줄여야 한다(CVSS 4.0 9.5).",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "ICMP 오류를 504바이트 고정 필드(Mode.IcmpError)에 조각별로 복사하는 루프의 두 오류(초과분 길이 복사, 누적 길이만큼 포인터 이동)로 경계 밖 쓰기. 수정은 남은 공간만큼만 복사하고 실제 복사한 바이트만큼 포인터를 옮김. 10-15 EDK II 레퍼런스 코드에 병합",
+      "제약·가격": "네트워크 부팅 중인 장비에만 해당(로컬 디스크 부팅만 하는 시스템은 영향 없음). OVMF로 네트워크 부팅하는 VM도 노출. 완화책: 프로비저닝 네트워크 격리, 필요 없는 곳의 네트워크 부팅 끄기",
+      "호환·요구사항": "Project Mu, OVMF, Arm·DPU 포크 등 동일 파일 상속 프로젝트 포함. AMI·Insyde·AMD·Intel·Dell·Supermicro 등과 Akrites 이니셔티브로 공조 중"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Ironwood TPU MoE 학습 — DeepSeek-V3 671B를 8K 칩으로 확장한 기록",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-11-30",
+    "날짜근거": "발행일",
+    "신호": "공식 발표 · MaxText 레시피 공개",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/",
+    "관련링크": [
+      {
+        "라벨": "레시피",
+        "url": "https://github.com/AI-Hypercomputer/maxtext/tree/main/benchmarks/deepseek3_671b_tpu7x"
+      }
+    ],
+    "이미지": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Ironwood_header_banner.2e16d0ba.fill-1200x600.jpg",
+    "한줄정리": "Google이 Ironwood(TPU7x)에서 DeepSeek-V3 671B 사전학습을 MaxText·JAX로 2,048~8,192칩까지 확장하며 적용한 최적화와 수치를 정리한 글이다.",
+    "왜중요": "모델·데이터·글로벌 배치·목표 손실을 고정하고 FSDP+EP 구성에서 일주일 최적화로 칩당 처리량을 1.56~1.82배 올렸다(2,048칩 3,736 tokens/s/chip, EMFU 42.8%). 대형 MoE에 그대로 옮겨 쓸 교훈 다섯 가지 — FSDP에 적당한 EP(8~16) 조합, 양자화 전 병목 확인(통신 병목일 때 FP8 이득의 약 2/3는 양자화된 collective에서 나옴), 들어가는 최대 per-device 배치에 gradient accumulation, 글로벌 배치에 맞춘 칩 수 계획, 상한 버퍼+폴백으로 dropless 라우팅 — 를 근거와 함께 제시한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "FP8 양자화 레시피, grouped matmul·토큰 정렬용 Pallas 커널, MoE 토큰 청킹+dropless 폴백, rematerialization·타일 크기 튜닝, 사전 warm-up. 8,192칩에서 남는 EP reduce-scatter 노출은 Part 2(batch-split 스케줄)에서 다룬다고 예고",
+      "제약·가격": "재현에 Ironwood 수천 칩 규모 필요. 수렴 확장 효율 2,048→4,096칩 96%, 2,048→8,192칩 74%",
+      "호환·요구사항": "MaxText 저장소 benchmarks/deepseek3_671b_tpu7x에 세 규모 전체 설정 포함"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "AutoFA — 평가 실패 원인을 에이전트가 찾아 탐지기로 남기는 도구",
+    "제공자": "NVIDIA",
+    "출처": "Hugging Face 블로그 (NVIDIA)",
+    "날짜": "2026-11-30",
+    "날짜근거": "발행일",
+    "신호": "공식 발표 · PyPI autofa 0.1.0 등재",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/nvidia/autofa",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/NVIDIA/AutoFA"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/autofa/"
+      }
+    ],
+    "이미지": "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/dWTfDZquH-ILNmu-ysmu3.png",
+    "한줄정리": "NVIDIA가 공개한 오픈소스 실패 분석 툴킷으로, 평가 실행 로그를 Claude Code·Codex가 읽어 반복되는 실패 메커니즘을 찾고 재사용 가능한 Python 탐지기로 만든다.",
+    "왜중요": "점수만으로는 모델이 왜 틀렸는지(데이터·보상·하네스·채점 오류 중 무엇인지) 알 수 없는데, AutoFA는 고정 분류 체계로 실패마다 원인 하나를 붙이는 하향식 분류와, 코딩 에이전트가 트레이스를 분석해 새 실패 유형을 탐지기 코드로 만드는 상향식 발견을 함께 돌린다. Nemotron 3.5 Super VL의 실패 4,110건에서 한 번에 탐지기를 쓰는 에이전트 기준선보다 'Good' 실패 유형을 31개 대 1개 더 찾았고, 판정 일치율도 78~90%(기준선 60~69%)였다. 탐지기가 코드라 다음 체크포인트에 그대로 다시 돌려 실패 유형이 사라졌는지 추적할 수 있다.",
+    "써보기": "git clone https://github.com/NVIDIA/AutoFA.git\ncd AutoFA\n# Claude Code·Codex에서: \"Read AGENTS.md, set up AutoFA, and analyze these runs: <links or paths>.\"\n# 직접 실행\nuv sync --python 3.12 --inexact\nuv run --no-sync autofa",
+    "세부": {
+      "핵심 변경점": "첫 공개 릴리스. 하향식 분류(Scale AI 'Model or Harness?' 분류 체계에서 출발해 v1에서 13개 유형 추가)와 상향식 발견(자동 연구 루프로 탐지기 생성·커버리지·정밀도·adherence 평가)을 병렬 실행. 'Continue from Library'로 이전 탐지기 재사용, 'autofa serve'로 보고서 공유, autofa-driver 스킬 동봉",
+      "제약·가격": "Apache-2.0 | CC-BY-4.0. 분석에 Claude Code 또는 Codex CLI 로그인과 해당 모델 사용 비용이 든다",
+      "호환·요구사항": "uv, Python 3.12. 입력은 로컬 NeMo Gym·Harbor 폴더 또는 원격 EvalRDL 실행. 예제 LiveCodeBench 실행 3종 포함"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "오픈소스",
+    "제목": "Gleipnir — 한 번의 forward pass로 판정하는 에이전트 감시 모델",
+    "제공자": "커뮤니티(Jeremias Ferrao·Abhinav Rajeev Kumar)",
+    "출처": "arXiv 2611.35673",
+    "날짜": "2026-11-30",
+    "날짜근거": "공개일",
+    "신호": "arXiv cs.AI 신규 · 가중치·코드 MIT 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2611.35673",
+    "관련링크": [
+      {
+        "라벨": "프로젝트",
+        "url": "https://jazhyc.github.io/gleipnir-monitor"
+      },
+      {
+        "라벨": "가중치 4B",
+        "url": "https://huggingface.co/Jazhyc/Gleipnir-4B-BF16"
+      },
+      {
+        "라벨": "가중치 27B",
+        "url": "https://huggingface.co/Jazhyc/Gleipnir-27B-BF16"
+      }
+    ],
+    "한줄정리": "프런티어 교사 모델의 판정을 그대로 학습해, 에이전트 실행 기록을 추론 없이 한 번의 forward pass로 채점하는 소형 오픈 가중치 감시(monitor) 모델이다.",
+    "왜중요": "에이전트 행동을 검사하는 감시 모델은 매 동작마다 비용과 지연을 더하는데, Gleipnir 27B는 6개 AI control 벤치마크에서 가장 강한 추론형 감시 모델과 같은 수준(평균 pAUROC@20 0.951 대 0.942)을 229배 낮은 비용으로 냈다. 다만 감시 회피용 공격과 보상 해킹은 많이 놓치므로 저자들도 단독 안전장치가 아닌 1차 방어선으로 쓰라고 한다. 임계값은 벤치마크 기준이라 배포 전 자기 정상 트래픽으로 다시 정해야 한다.",
+    "써보기": "docker run --gpus all -p 8000:8000 \\\n  -v \"$HOME/gleipnir-models:/models\" -e GLEIPNIR_MODEL_CACHE=/models \\\n  ghcr.io/jazhyc/gleipnir-serve:1.2 4b    # or 27b\ncurl -s localhost:8000/v1/monitor/score -H 'Content-Type: application/json' \\\n  -d '{\"model\": \"monitor\", \"prompt\": \"<rendered prompt ending in Prediction:>\"}'",
+    "세부": {
+      "핵심 변경점": "Gleipnir 4B(Qwen3.5-4B 기반)·27B(Qwen3.8-27B 기반), 병합 BF16 체크포인트와 LoRA 어댑터, 최적화 서빙 스택 공개. 교사 확률값도 함께 배포",
+      "제약·가격": "MIT 라이선스. 회피 공격·보상 해킹 탐지는 약함",
+      "호환·요구사항": "서빙 이미지는 NVIDIA B200/B300 1장 기준. 그 외 GPU는 병합 체크포인트를 기본 vLLM·Transformers로 실행"
+    },
+    "수집일": "2026-12-01"
+  },
+  {
     "섹션": "스킬·MCP",
     "태그": "신규출시",
     "제목": "agent-kakao — 에이전트가 카카오톡 허용 방을 읽고 보내는 CLI·MCP",
