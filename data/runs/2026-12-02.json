@@ -1,0 +1,1161 @@
+{
+ "target": "2026-12-02",
+ "run_at": "2026-12-03T03:30+09:00",
+ "sources_checked": [
+  {
+   "section": "모델·API",
+   "source": "platform.claude.com 릴리스 노트(overview)",
+   "latest_seen": "2026-12-01",
+   "note": "최신 12-01 'Managed Agents beta on Amazon Bedrock'(전일 처리). 12-02 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "platform.claude.com model-deprecations",
+   "latest_seen": "",
+   "note": "12-02 발효 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "anthropic.com/news",
+   "latest_seen": "2026-11-20",
+   "note": "새 글 없음(목록 상단 Fable/Mythos 5.2는 11-10 수록)"
+  },
+  {
+   "section": "모델·API",
+   "source": "openai.com/news/rss.xml",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 'Bringing dots to more people in ChatGPT'(소비자 기능, 제외)"
+  },
+  {
+   "section": "모델·API",
+   "source": "developers.openai.com/api/docs/changelog",
+   "latest_seen": "2026-11",
+   "note": "12월 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "developers.openai.com/api/docs/deprecations",
+   "latest_seen": "",
+   "note": "12-02 종료 없음. 다음은 Dec 11(gpt-5·o3 계열)"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.google.dev gemini-api changelog",
+   "latest_seen": "2026-12-02",
+   "note": "12-02: Gemini 4 Live·Live Translate 출시(포함)"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.google.dev deprecations·pricing·models",
+   "latest_seen": "2026-12-02",
+   "note": "gemini-4-live/-translate 출시일 December 2, 2026 표기, 가격 확인"
+  },
+  {
+   "section": "모델·API",
+   "source": "blog.google RSS(technology/ai·developers·전체)",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 17:00Z 'Introducing Gemini 4 Live and Gemini 4 Live Translate'(포함)"
+  },
+  {
+   "section": "모델·API",
+   "source": "deepmind.google/blog RSS + 개별 글 메타",
+   "latest_seen": "2026-12-01",
+   "note": "Live 글은 RSS pubDate가 11-18로 잘못 표기, 페이지 datePublished 2026-12-02T17:00Z 확인(blog.google 글과 동일 내용)"
+  },
+  {
+   "section": "모델·API",
+   "source": "developers.googleblog.com 피드",
+   "latest_seen": "",
+   "note": "날짜 없는 목록, Ironwood MoE 벤치마크 등 — Gemini API 신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.meta.com/blog",
+   "latest_seen": "",
+   "note": "새 날짜 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "mistral.ai/news/rss, docs.mistral.ai 릴리스 노트·llms.txt",
+   "latest_seen": "2026-12-02",
+   "note": "12-02: 콘텐츠 마킹(포함), GLM-5.4 on Mistral Cloud(GLM 항목에 병합), Keyrings/TextOrca 연구 글(제외)"
+  },
+  {
+   "section": "모델·API",
+   "source": "huggingface.co/blog/feed.xml",
+   "latest_seen": "2026-12-02",
+   "note": "12-02: MolmoWeb 2(포함), EVA-Bench Multilingual(기법 소관)"
+  },
+  {
+   "section": "모델·API",
+   "source": "HF API 조직별 최신(약 75개 조직)+trendingScore 40건+키워드 검색",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 생성: RecursiveSI/flint-v1.1(포함), LumineResearch/Lumine2(제외), ggml-org/Ergo-GGUF·mlx 변환 등"
+  },
+  {
+   "section": "모델·API",
+   "source": "openrouter.ai/api/v1/models",
+   "latest_seen": "2026-12-02",
+   "note": "z-ai/glm-5.4 12-02 04:47Z 등록(GLM 항목 근거)"
+  },
+  {
+   "section": "모델·API",
+   "source": "aws.amazon.com What's New RSS",
+   "latest_seen": "2026-12-02",
+   "note": "12-02: AI Factories Claude·OpenAI 온프레미스(제외), Ops Agent·Aurora 다수(모델 무관)"
+  },
+  {
+   "section": "모델·API",
+   "source": "docs.x.ai release-notes",
+   "latest_seen": "2026-11",
+   "note": "새 항목 없음(11월 grok-build-0.1 EOL이 최신)"
+  },
+  {
+   "section": "모델·API",
+   "source": "api-docs.deepseek.com/updates",
+   "latest_seen": "2026-11-13",
+   "note": "새 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "platform.moonshot.ai docs",
+   "latest_seen": "2026-11-20",
+   "note": "새 모델 공지 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "docs.z.ai(guides/llm/glm-5.4, pricing, release notes)",
+   "latest_seen": "2026-12-02",
+   "note": "GLM-5.4 문서에 Model API 섹션(모델 코드 glm-5.4)·가격표 등재(포함). 릴리스 노트 페이지는 갱신 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "HN Algolia(2026-12-02 00:00Z~12-03 12:00Z, points>40)",
+   "latest_seen": "2026-12-02",
+   "note": "모델 원본: CellGemma(496pt, 12-01 발표로 제외)뿐"
+  },
+  {
+   "section": "모델·API",
+   "source": "GeekNews RSS",
+   "latest_seen": "2026-12-03",
+   "note": "최신 20건(12-02 15:49~12-03 02:37 KST) 중 모델·API 신규 없음(CellGemma만)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "code.claude.com/docs/en/changelog + CHANGELOG.md(git clone) + npm @anthropic-ai/claude-code + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-01",
+   "note": "2.1.334 (공식 체인지로그 'December 1, 2026', npm 12-01T18:55Z = PT 12-01 10:55 / KST 12-02 03:55, 릴리스 페이지 01 Dec 22:12) — 전 회차 실행(12-01 18:17Z) 이후 게시 → 누락 보정 포함. 12-02 릴리스 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @anthropic-ai/claude-agent-sdk + PyPI claude-agent-sdk + ls-remote claude-agent-sdk-typescript/python + CHANGELOG(태그 clone)",
+   "latest_seen": "2026-12-01",
+   "note": "TS 0.3.334(npm 12-01T18:58Z, 2.1.334 동기화) → Claude Code 항목에 흡수. Python 0.2.189(11-25)가 최신"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "developers.openai.com/codex/changelog + npm @openai/codex·@openai/codex-sdk + ls-remote openai/codex + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-02",
+   "note": "0.173.0 정식(체인지로그 '2026-12-02', npm 12-02T02:23Z, 릴리스 02 Dec 02:16) → 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "cursor.com/changelog",
+   "latest_seen": "2026-11-06",
+   "note": "TARGET 항목 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @google/gemini-cli + ls-remote google-gemini/gemini-cli + v0.72.0 태그 clone + 릴리스 페이지(extract.py) + geminicli.com/docs/changelogs",
+   "latest_seen": "2026-12-02",
+   "note": "0.72.0 정식(npm 12-02T05:47Z = PT 12-01 21:47, 태그 커밋 05:32Z) 노트가 버그 수정 5건뿐 → 제외. 0.73.0-preview.2는 프리릴리스"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "github.blog/changelog/feed/",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 항목은 결제 사용량 보고서 API·Actions pull_request_target 적용 등 Copilot 무관. 12-01 22:10Z 'Targeted organization model rules are closing down'은 프리뷰 종료 공지 → 도구 항목 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @github/copilot + github/copilot-cli changelog.md(clone) + 릴리스 페이지(extract.py) + ls-remote",
+   "latest_seen": "2026-12-02",
+   "note": "1.0.119 정식(npm latest 12-02T12:49Z, changelog '1.0.119 - 2026-12-02') → 포함. 1.0.119-0~4는 프리릴리스"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm cline + ls-remote cline/cline",
+   "latest_seen": "2026-11-26",
+   "note": "CLI 3.0.76, 확장 태그 v4.1.28. 신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "ls-remote RooCodeInc/Roo-Code",
+   "latest_seen": "2026-05-15",
+   "note": "v3.54.0 이후 태그 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI aider-chat + ls-remote Aider-AI/aider",
+   "latest_seen": "2026-02-12",
+   "note": "0.86.2 이후 정식 없음(v0.86.3.dev 태그뿐)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "zed.dev/releases/stable + ls-remote zed-industries/zed",
+   "latest_seen": "2026-12-02",
+   "note": "1.31.0 'Dec 02, 2026' → 포함. v1.32.0-pre는 프리릴리스"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "code.visualstudio.com/updates",
+   "latest_seen": "2026-12-02",
+   "note": "1.149 Stable 'Release date: December 2, 2026' → 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "docs.devin.ai/desktop/changelog (windsurf)",
+   "latest_seen": "2026-12-02",
+   "note": "December 2 항목: 관리자 브라우저 탭 제한·Devin Local 폴더 추가 요청 등 소폭 + 수정 → 제외"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @qwen-code/qwen-code + ls-remote QwenLM/qwen-code + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-02",
+   "note": "0.29.2 정식(npm 12-02T00:19Z = KST 12-02 09:19, 중국 출처 KST 기준) → 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "kiro.dev/changelog + feed.atom",
+   "latest_seen": "2026-12-01",
+   "note": "Dec 1 항목 4건(Kiro reviewer 프리뷰 IDE 1.6.8·CLI 3.8.1, Amazon Ergo 모델 롤아웃) — 전 회차 확인 시 최신 Nov 30, 피드 updated 12-02T16:31Z → Kiro reviewer 누락 보정 포함. Ergo 롤아웃은 모델 섹션 몫. 12-02 항목 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "ls-remote google-antigravity/antigravity-cli + 1.5.22 태그 clone(CHANGELOG.md) + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-01",
+   "note": "신규 태그 1.5.22 (태그 커밋 'Update CHANGELOG.md for 1.5.22' 12-02T07:20Z = PT 12-01 23:20 / KST 12-02 16:20) → 누락 보정 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI mistral-vibe",
+   "latest_seen": "2026-12-01",
+   "note": "3.2.0(기수록) 이후 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI openai-agents / npm @openai/agents + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-01",
+   "note": "py 0.26.2(12-01T18:48Z) 버그 수정만, js 0.23.1(npm 12-01T18:18Z)은 전 회차 판정 → 제외"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI langgraph/langchain/langgraph-cli/langsmith/deepagents + npm @langchain/langgraph",
+   "latest_seen": "2026-12-02",
+   "note": "@langchain/langgraph 1.7.6(12-01T18:25Z) Patch Changes만, langgraph-cli 0.4.45(12-01T20:56Z), langsmith 0.16.5(12-02T13:53Z) 정례 패치 → 제외"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI google-adk + npm @google/adk + ls-remote google/adk-python",
+   "latest_seen": "2026-11-25",
+   "note": "2.15.1. TARGET 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI pydantic-ai + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-02",
+   "note": "2.78.0 (PyPI 12-02T17:49Z) → 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI crewai + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-02",
+   "note": "1.15.48 (PyPI 12-02T17:27Z, 릴리스 02 Dec 17:27) → 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI agno + 릴리스 페이지(extract.py)",
+   "latest_seen": "2026-12-02",
+   "note": "3.3.0 (PyPI 12-02T14:16Z) → 포함"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI strands-agents / smolagents / fast-agent-mcp / kimi-cli / bedrock-agentcore / browser-use / agent-framework / semantic-kernel / dspy / haystack-ai / fastmcp / llama-index-core / inspect-ai / mcp / openhands-ai / autogen-agentchat / letta / litellm",
+   "latest_seen": "2026-12-02",
+   "note": "fast-agent-mcp 0.10.74~0.10.76(12-02, 노트 미확보), fastmcp 3.4.12(3.x 백포트), inspect-ai 0.3.294(12-01T23:04Z), litellm 1.112.0(게이트웨이·12-01 PT) → 모두 제외. 나머지 TARGET 릴리스 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @kilocode/cli / @charmland/crush / opencode-ai / @mastra/core / @augmentcode/auggie / @sourcegraph/amp / droid / ai / @continuedev/cli / @modelcontextprotocol/sdk / @agentclientprotocol/sdk + docs.factory.ai/changelog",
+   "latest_seen": "2026-12-02",
+   "note": "@mastra/core 1.87.0(12-02T12:38Z) 노트 미확보(릴리스 페이지 추출 실패), droid 1.25.0(npm 12-02T03:18Z, 체인지로그 'December 2, 2026') 수정 위주, auggie prerelease, amp 연속 빌드 → 제외"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "HN Algolia (2026-12-01T12:00Z~12-03T12:00Z 창 중 현재 18:06Z까지, >40pt)",
+   "latest_seen": "2026-12-02",
+   "note": "58건. 도구·에이전트 릴리스 없음(Heretic 207pt는 refusal 제거 도구라 범위 밖, GoModel 64pt는 12-01 게시 AI 게이트웨이)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "GeekNews RSS",
+   "latest_seen": "2026-12-03",
+   "note": "KST 12-02 15:49~12-03 02:37 구간 20건. Show GN Blyck·Kubeast 등 개인 프로젝트(신호 없음) → 제외"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/anthropics/skills (git clone)",
+   "latest_seen": "2026-12-01",
+   "note": "12-01 18:11 -0500 claude-api 스킬 업데이트(Claude Fable 5.2 등)가 마지막. 12-02 커밋·태그 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/modelcontextprotocol/modelcontextprotocol (git clone + 태그)",
+   "latest_seen": "2026-12-01",
+   "note": "12-01 PST 문서 커밋(client matrix Events 지원 표기 등)뿐. 새 사양 태그 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/modelcontextprotocol/servers·inspector·registry·ext-apps (git clone + ls-remote 태그)",
+   "latest_seen": "2026-12-01",
+   "note": "servers·inspector는 11-27 이후 커밋 없음. registry는 12-01 관리자 로그인 커밋뿐. 12-02 태그 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "blog.modelcontextprotocol.io (index.xml)",
+   "latest_seen": "2026-11-24",
+   "note": "이후 글 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "registry.modelcontextprotocol.io v0.1/servers?updated_since=2026-12-02T00:00:00Z (전 24페이지)",
+   "latest_seen": "2026-12-02T17:49Z",
+   "note": "2,301 버전, 12-02 게시 2,253건·1,606 서버. /versions 전수 조회로 12-02 첫 등재 645개 확인(오류 2). 대부분 소규모 SaaS 래퍼·개인 서버. 벤더급 첫 등재 없음. 기존 서버 새 버전: ChromeDevTools/chrome-devtools-mcp 1.15.0, com.apify 0.23.1, SAP fiori-mcp-server 1.18.4 등"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "npm @modelcontextprotocol/*, mcp-remote, @anthropic-ai/mcpb 및 벤더 MCP 패키지 약 80개(context7, firecrawl, playwright, chrome-devtools-mcp, notion, stripe, supabase, sentry, azure, posthog, mcp-handler, @ai-sdk/mcp, @mastra/mcp, apify, fastmcp, skills 등)",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 게시: chrome-devtools-mcp 1.15.0(12:57Z), skills 1.10.0(05:07Z), @apify/actors-mcp-server 0.23.1, @mastra/mcp 2.12.0·스냅숏, fastmcp(TS) 4.30.4/4.30.5. 공식 MCP SDK 게시 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "PyPI mcp·fastmcp·mcp-server-*·mcp-proxy·langchain-mcp-adapters·mcp-agent·mcp-use·mcpo·awslabs.* 등 약 50개",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 게시: fastmcp 3.4.12(구 3.x 라인 백포트, 최신은 4.2.6)뿐"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "git ls-remote + 태그 shallow fetch: github-mcp-server, mcp-grafana, firefox-mcp, playwright-mcp, supabase-mcp, PrefectHQ/fastmcp, punkpeye/fastmcp, sentry-mcp, awslabs/mcp, microsoft/mcp, genai-toolbox, context7, 공식 SDK(python/ts/go/java/csharp/rust/kotlin), registry, ext-apps, mcpb, browserstack, PostHog, stripe/ai, notion-mcp-server, cloudflare, firecrawl, mcp-handler, apify, mastra, vercel-labs/skills, azure-devops-mcp, terraform-mcp-server, mongodb-mcp-server, serena, docker/mcp-gateway, IBM/mcp-context-forge 등 52개",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 태그: vercel-labs/skills v1.10.0(05:05Z), apify-mcp-server v0.23.1, chrome-devtools-mcp-v1.15.0(별도 확인). punkpeye/fastmcp v4.30.4/5는 12-01 22:28~22:31 -0800"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "ChromeDevTools/chrome-devtools-mcp (git clone: CHANGELOG.md·README·docs/cli.md·docs/configuration.md)",
+   "latest_seen": "2026-12-02",
+   "note": "1.15.0 (2026-12-02) 항목 확인. 이전 1.14.0은 2026-11-24"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "vercel-labs/skills (git clone: v1.10.0 태그의 README·docs/commands.md·커밋 로그)",
+   "latest_seen": "2026-12-02",
+   "note": "v1.9.1(11-27) 이후 v1.10.0(12-02)까지 기능 커밋 확인"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/anthropics/claude-plugins-official (git clone)",
+   "latest_seen": "2026-12-01",
+   "note": "마지막 커밋 12-01 19:39 -0800 code-modernization 1.2.0 머지(현지 12-01). 12-02 현지 날짜 커밋 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/punkpeye/awesome-mcp-servers (git clone)",
+   "latest_seen": "2026-12-01",
+   "note": "12-01 accessproof-fix 추가가 마지막"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "aws.amazon.com/about-aws/whats-new RSS (re:Invent 주간)",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 항목 11건. MCP 직접 발표 없음. Ops Agent 발표가 'AWS Ops Agent Tools' 저장소 스킬 다운로드 언급, Aurora 브랜칭이 AWS MCP Server 지원 언급"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/aws/tools-for-devops-agent (git clone)",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 커밋은 'AWS DevOps Agent → AWS Ops Agent' 문서 이름 변경뿐. 스킬은 이전부터 있었음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.blog/changelog/feed",
+   "latest_seen": "2026-12-02T16:31Z",
+   "note": "12-02 항목 3건(청구·Actions). MCP 관련 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "blog.cloudflare.com/rss",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 'Varlock is joining Cloudflare'(인수, MCP 무관)"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "developers.googleblog.com, blog.google/technology/ai RSS, docs.cloud.google.com/mcp/release-notes",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 글은 Ironwood MoE Part 2뿐(MCP 무관). Google Cloud MCP 릴리스 노트 최신 2026-09-14"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "anthropic.com/news, claude.com/blog (extract.py)",
+   "latest_seen": "2026-12-02",
+   "note": "MCP 관련 새 글 없음(Skills over MCP 글은 11-24 기수록)"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "HN Algolia (2026-12-02 00:00Z~현재, >50pt 18건 + MCP·skill·plugin·Claude Code 키워드 >5pt)",
+   "latest_seen": "2026-12-02T16:35Z",
+   "note": "스킬·MCP 관련 0건(키워드 결과는 6~12pt Show HN뿐)"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "GeekNews RSS",
+   "latest_seen": "2026-12-03T02:37 KST",
+   "note": "12-02 15:49~12-03 02:37 KST 구간 20건, 스킬·MCP 관련 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "WebSearch (MCP server launch / official MCP server / Agent Skills·Claude Code plugin + 2026-12-02)",
+   "latest_seen": "2026-12-02",
+   "note": "해당 날짜 발표 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "anthropic.com/engineering",
+   "latest_seen": "2026-12-02",
+   "note": "목록에 Dec 2 항목 2건: 'Finding logic bugs without general-purpose bug oracles'(/research/finding-logic-bugs, 포함), 'Wellbeing and AI use'(제외)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "anthropic.com/research",
+   "latest_seen": "2026-12-02",
+   "note": "Dec 2 항목은 engineering 목록과 같은 2건"
+  },
+  {
+   "section": "기법·연구",
+   "source": "openai.com/news/rss.xml",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 'Bringing dots to more people in ChatGPT' 1건뿐(소비자 기능). 연구 항목 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "developers.googleblog.com (feeds/posts/default)",
+   "latest_seen": "2026-12-02",
+   "note": "피드 최상단 'Benchmarking MoE Training on Ironwood, Part 2' 본문 날짜 DEC. 2, 2026(포함). 'From Files to Cited Answers'는 11-24"
+  },
+  {
+   "section": "기법·연구",
+   "source": "research.google/blog/rss",
+   "latest_seen": "2026-11-30",
+   "note": "최신 11-30 GenFocal. TARGET 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "huggingface.co/blog/feed.xml",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 2건: MolmoWeb 2(AllenAI, 모델 소관), EVA-Bench Multilingual(ServiceNow, 포함)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "simonwillison.net/atom/everything/",
+   "latest_seen": "2026-12-01",
+   "note": "12-02 18:07Z 기준 최신이 12-01 23:59Z. TARGET 글 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "latent.space/feed",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 00:02Z AINews(Amazon Ergo, 미국 현지 12-01·모델 소관). 그 외 TARGET 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "interconnects.ai/feed",
+   "latest_seen": "2026-11-30",
+   "note": "TARGET 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "oneusefulthing.org/feed",
+   "latest_seen": "2026-11-30",
+   "note": "TARGET 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "newsletter.pragmaticengineer.com/feed",
+   "latest_seen": "2026-12-02",
+   "note": "12-02 'How Ramp builds with AI' 팟캐스트 에피소드 — 제외"
+  },
+  {
+   "section": "기법·연구",
+   "source": "HN Algolia (2026-12-02T00:00Z~12-03T12:00Z = 1796169600~1796299200, points>50)",
+   "latest_seen": "2026-12-02",
+   "note": "18건(수집 시점 12-02 18:07Z까지). AI 관련: CellGemma 495pt(모델 소관), Simon 코드 일러스트 419pt(11-28 원본, 기수록), Objections to AI 405pt·Bitter Lesson Ate Your AI Factory 291pt(10-26)·Cognitive Surrender 100pt(05-05)·AI Prepping 92pt — 모두 의견/범위 밖, heretic 201pt(abliteration, 범위 밖)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "GeekNews RSS",
+   "latest_seen": "2026-12-03",
+   "note": "최신 20건(12-02 15:49~12-03 02:37 KST). AI 글: Folkbench 벤치마크 왜곡 분석(원본 확인 불가), '경쟁 우위의 해자'(의견), CellGemma(모델), Show GN Blyck·Kubeast·Stikeo·quiry(도구 소관), 코드 기반 AI 일러스트(기수록)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "arxiv.org/list/cs.CL/new, cs.AI/new",
+   "latest_seen": "2026-12-02",
+   "note": "Wednesday 2 Dec 목록 신규·교차 433건 중 코드/공개 언급 49건 선별 → Green CI·TPR-Bench·WITNESS·EnterpriseSim·AutoEmbed·Synonyms 판정 등 검토, 포함 1건(2612.02421)"
+  }
+ ],
+ "unavailable": [
+  {
+   "source": "reddit.com/r/LocalLLaMA/top.rss?t=day",
+   "reason": "404 Not Found — 미확인"
+  },
+  {
+   "source": "x.ai/news",
+   "reason": "403 경로 — docs.x.ai 릴리스 노트로 대체"
+  },
+  {
+   "source": "qwen.ai/research",
+   "reason": "미열람 — HF Qwen 조직 최신 생성 모델로 대체(12-02 신규 없음)"
+  },
+  {
+   "source": "www.lumine2-ai.org",
+   "reason": "extract 실패(본문 없음) — HF 모델 카드로 대체"
+  },
+  {
+   "source": "recursive.com 공식 발표 글",
+   "reason": "블로그/뉴스 경로 404 — HF 모델 카드·docs.recursive.com 릴리스 안내로 대체"
+  },
+  {
+   "source": "HN 창 12-02T18:10Z~12-03T12:00Z",
+   "reason": "실행 시점이 창 종료 전이라 미도래"
+  },
+  {
+   "source": "GeekNews 12-02 00:00~15:49 KST 구간",
+   "reason": "RSS가 최신 20건만 제공"
+  },
+  {
+   "source": "GitHub 릴리스 API(gh api / releases.atom)",
+   "reason": "클라우드 GitHub 제한(403) — git ls-remote·태그 clone·npm/PyPI·릴리스 HTML(extract.py web 폴백)·체인지로그 페이지로 대체"
+  },
+  {
+   "source": "github.com/mastra-ai/mastra 릴리스 페이지",
+   "reason": "extract.py가 내비게이션만 반환 — @mastra/core 1.87.0 노트 미확인으로 제외"
+  },
+  {
+   "source": "github.com/evalstate/fast-agent 릴리스 페이지",
+   "reason": "extract.py 본문 없음 — 0.10.74~76 노트 미확인"
+  },
+  {
+   "source": "Gemini CLI v0.72.0 docs/changelogs/latest.md",
+   "reason": "태그·main 모두 v0.71.0까지만 갱신 — 릴리스 페이지(extract.py)로 노트 확인"
+  },
+  {
+   "source": "HN 창 12-02T18:06Z~12-03T12:00Z",
+   "reason": "실행 시점이 창 종료 전이라 미도래"
+  },
+  {
+   "source": "GeekNews KST 12-02 00:00~15:49 구간",
+   "reason": "RSS가 최신 20건만 제공"
+  },
+  {
+   "source": "reddit.com r/mcp, r/ClaudeAI, r/ClaudeCode top.rss?t=week (+ /top/.rss?t=day, /new/.rss)",
+   "reason": "429·404('Not Found' 빈 피드) 반복, 20초 간격 3회 재시도 모두 실패. 미확인"
+  },
+  {
+   "source": "HN 창 2026-12-02T16:35Z~12-03T12:00Z",
+   "reason": "실행 시점(12-02 18:10Z경)이 창 종료 전이라 아직 오지 않음"
+  },
+  {
+   "source": "GeekNews 12-02 00:00~15:49 KST 구간",
+   "reason": "RSS가 최신 20건만 제공"
+  },
+  {
+   "source": "GitHub 릴리스 API·당일 레포 검색(gh search)·★ 수",
+   "reason": "클라우드 GitHub 제한. git 익명 읽기·npm/PyPI·MCP 레지스트리로 대체"
+  },
+  {
+   "source": "smithery.ai, glama.ai, mcp.so",
+   "reason": "미열람. MCP 레지스트리 전수 확인과 awesome-mcp-servers 커밋으로 대체"
+  },
+  {
+   "source": "extract.py: npmjs.com 패키지 페이지, raw.githubusercontent.com CHANGELOG",
+   "reason": "success=false(본문 없음). npm 레지스트리 time 필드와 git clone 파일로 날짜·내용 확인"
+  },
+  {
+   "source": "reddit.com/r/ClaudeAI, r/LocalLLaMA, r/MachineLearning (top.rss?t=week&limit=100)",
+   "reason": "429·404 반복(20초 간격 3회씩) — 미확인"
+  },
+  {
+   "source": "HN 창 12-02T18:07Z~12-03T12:00Z",
+   "reason": "실행 시점이 창 종료 전이라 미도래"
+  },
+  {
+   "source": "GeekNews 12-02 00:00~15:49 KST 구간",
+   "reason": "RSS가 최신 20건만 제공"
+  },
+  {
+   "source": "news.hada.io 개별 글 HTML",
+   "reason": "403 — Folkbench 글(id=38260) 원본 URL 확인 불가"
+  },
+  {
+   "source": "미국 현지 12-02 오후 이후 발행분(Simon Willison·Anthropic·OpenAI 등)",
+   "reason": "수집 시점 12-02 18:07Z(PT 10:07)라 당일 나머지 발행분 미반영"
+  }
+ ],
+ "candidates": [
+  {
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+   "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "발표일 2026-12-02 (RSS 17:00Z, Gemini API 릴리스 노트 December 2, 2026, deprecations 표 출시일 December 2, 2026)",
+   "reason": "최근 14일·과거 수집 기록에 Gemini 4 Live 없음. 하이라이트 후보"
+  },
+  {
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate (DeepMind)",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발표일 2026-12-02 (datePublished; RSS pubDate 11-18은 오기)",
+   "reason": "blog.google 공식 글과 동일 발표 — 중복"
+  },
+  {
+   "url": "https://docs.z.ai/guides/llm/glm-5.4",
+   "title": "GLM-5.4 Model API (glm-5.4)",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "공개일 2026-12-02 (OpenRouter 등록 12-02 04:47Z, Mistral Cloud day-zero 공지 12-02 05:19Z, extract 12-02)",
+   "reason": "11-23 발표 항목(z.ai/blog/glm-5.4)은 Coding Plan 전용·API 'Coming Soon'이었음 — API 공개는 새 변경. 가중치는 HF 미공개"
+  },
+  {
+   "url": "https://mistral.ai/news/glm-5-4/",
+   "title": "GLM-5.4 is now available on Mistral Cloud, on day zero",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "GLM-5.4 API 공개 항목에 관련링크로 병합"
+  },
+  {
+   "url": "https://openrouter.ai/z-ai/glm-5.4",
+   "title": "Z.ai: GLM 5.4 (OpenRouter)",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "등록 2026-12-02",
+   "reason": "GLM-5.4 API 공개 항목에 관련링크로 병합"
+  },
+  {
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "title": "Introducing MolmoWeb 2",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "발표일 2026-12-02 (피드 15:59Z, extract 12-02)",
+   "reason": "HF 모델 레포는 11-26/11-30 생성(비공개 추정) 후 12-02 발표. 웹 에이전트지만 가중치 공개가 핵심이라 모델 섹션(DR Tulu 2와 같은 분류)"
+  },
+  {
+   "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+   "title": "Recursive Flint 1.1",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "공개일 2026-12-02 (HF createdAt 04:30Z, docs 'As checked on 2026-12-02')",
+   "reason": "Flint 1.0(10-21)은 누적 데이터에 없음. 공식 발표 글은 못 찾아 모델 카드를 링크로. ♥18, unsloth·ggml-org GGUF 당일 생성"
+  },
+  {
+   "url": "https://mistral.ai/news/content-authenticity/",
+   "title": "Content authenticity and detection tools for generative AI transparency",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "발표일 2026-12-02 (RSS 10:43Z, 문서 '2 December 2026부터 제공')",
+   "reason": "API 파라미터·탐지 엔드포인트 신설"
+  },
+  {
+   "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+   "title": "Keyrings and TextOrca: watermark and detector",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "워터마크 방식 연구 글 — 기법·연구 소관, 마킹 항목에 관련링크로만"
+  },
+  {
+   "url": "https://huggingface.co/LumineResearch/Lumine2",
+   "title": "Lumine 2: generalist game agent (Qwen3.5-9B 기반)",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "공개일 2026-12-02 (HF createdAt 00:04Z, ♥116)",
+   "reason": "게임 플레이 특화 연구 에이전트 — 일반 개발 활용 제한적, 기법·연구 섹션 판단 대상"
+  },
+  {
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+   "title": "AWS AI Factories now bring Anthropic and OpenAI models to customers' own data centers",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발표일 2026-12-02",
+   "reason": "전용 온프레미스 AI Factory 고객 한정 — 일반 사용자 접근 불가"
+  },
+  {
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "title": "Bringing dots to more people in ChatGPT",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "소비자 ChatGPT 기능 확대 — API 무관"
+  },
+  {
+   "url": "https://deepmind.google/models/gemma/cellgemma/",
+   "title": "CellGemma (HN 496pt)",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발표일 2026-12-01",
+   "reason": "날짜 범위 밖(12-01 회차에서 생명과학 특화로 제외)"
+  },
+  {
+   "url": "https://huggingface.co/ggml-org/Ergo-GGUF",
+   "title": "ggml-org/Ergo-GGUF",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "생성 2026-12-02",
+   "reason": "12-01 수록 Amazon Ergo의 GGUF 변환 — 재배포"
+  },
+  {
+   "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF",
+   "title": "granite-vision-5.0-4b-GGUF",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "생성 2026-12-01T22:49Z",
+   "reason": "원 모델 10-14 생성 — 기존 모델의 양자화 변환"
+  },
+  {
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "title": "EVA-Bench Goes Multilingual",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "벤치마크 분석 글 — 기법·연구 소관"
+  },
+  {
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+   "title": "Codex CLI 0.173.0",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (공식 체인지로그 '2026-12-02', 릴리스 페이지 02 Dec 02:16, npm 12-02T02:23Z)",
+   "reason": ""
+  },
+  {
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.119",
+   "title": "Copilot CLI 1.0.119",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (changelog '1.0.119 - 2026-12-02', npm latest 12-02T12:49Z)",
+   "reason": ""
+  },
+  {
+   "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.2",
+   "title": "Qwen Code 0.29.2",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (KST; npm 12-02T00:19Z, 중국 출처 KST 기준 선례)",
+   "reason": "정식(npm latest). 0.29.2-preview.0은 프리릴리스"
+  },
+  {
+   "url": "https://code.visualstudio.com/updates/v1_149",
+   "title": "VS Code 1.149",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (Release date: December 2, 2026)",
+   "reason": "Stable 출시(전 회차는 Insiders 노트라 제외)"
+  },
+  {
+   "url": "https://zed.dev/releases/stable/1.31.0",
+   "title": "Zed 1.31.0",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (zed.dev stable 'Dec 02, 2026')",
+   "reason": ""
+  },
+  {
+   "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
+   "title": "CrewAI 1.15.48",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (PyPI 12-02T17:27Z, 릴리스 02 Dec 17:27)",
+   "reason": "기능 4건(도구 승인 대기 등)"
+  },
+  {
+   "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0",
+   "title": "Pydantic AI 2.78.0",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (PyPI 12-02T17:49Z)",
+   "reason": "기능 다수(pax acp·Hatchet·Ergo 등)"
+  },
+  {
+   "url": "https://github.com/agno-agi/agno/releases/tag/v3.3.0",
+   "title": "Agno 3.3.0",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (PyPI 12-02T14:16Z)",
+   "reason": "마이너 릴리스, Breaking·마이그레이션 필요"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+   "title": "Claude Code 2.1.334",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-01 (공식 체인지로그 'December 1, 2026', npm 12-01T18:55Z = PT 12-01 / KST 12-02 03:55)",
+   "reason": "날짜 범위 밖(현지 12-01) — 전 회차 실행 후 게시됐으나 기간 확장 금지 규칙에 따라 제외"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.334",
+   "title": "Claude Agent SDK TS 0.3.334",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm 2026-12-01T18:58Z",
+   "reason": "Claude Code 2.1.334 동기화 릴리스 — 해당 항목 세부·관련링크에 흡수"
+  },
+  {
+   "url": "https://kiro.dev/changelog/ide/introducing-kiro-reviewer-preview",
+   "title": "Kiro reviewer (Preview) — IDE 1.6.8·CLI 3.8.1",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "발표일 2026-12-01 (kiro.dev 체인지로그·feed.atom 'Dec 1, 2026')",
+   "reason": "날짜 범위 밖(현지 12-01) — 전 회차 실행 후 게시됐으나 기간 확장 금지 규칙에 따라 제외"
+  },
+  {
+   "url": "https://kiro.dev/changelog/models/amazon-ergo-preview",
+   "title": "Amazon Ergo Preview Begins Rolling Out in Kiro",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "발표일 2026-12-01",
+   "reason": "모델 롤아웃 — Amazon Ergo는 모델 섹션 기수록, 날짜 범위 밖(12-01)"
+  },
+  {
+   "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.22",
+   "title": "Antigravity CLI 1.5.22",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-01 (태그 커밋 12-02T07:20Z = PT 12-01 23:20 / KST 12-02 16:20)",
+   "reason": "날짜 범위 밖(현지 12-01) — 전 회차 실행 후 게시됐으나 기간 확장 금지 규칙에 따라 제외"
+  },
+  {
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+   "title": "Gemini CLI 0.72.0",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 PT 2026-12-01 (npm 12-02T05:47Z)",
+   "reason": "버그 수정만(5건) 패치"
+  },
+  {
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+   "title": "OpenAI Agents SDK (Python) 0.26.2",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "PyPI 2026-12-01T18:48Z",
+   "reason": "버그 수정만 패치·날짜 범위 밖(12-01)"
+  },
+  {
+   "url": "https://github.com/langchain-ai/langgraphjs/releases/tag/@langchain/langgraph@1.7.6",
+   "title": "LangGraph.js 1.7.6",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스 01 Dec 18:23",
+   "reason": "Patch Changes 2건(메시지 id 부여)·날짜 범위 밖(12-01)"
+  },
+  {
+   "url": "https://docs.factory.ai/changelog/cli-updates",
+   "title": "Factory Droid 1.25.0",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "체인지로그 'December 2, 2026', npm 12-02T03:18Z",
+   "reason": "Windows arm64 터미널 등 버그 수정 위주"
+  },
+  {
+   "url": "https://docs.devin.ai/desktop/changelog",
+   "title": "Devin Desktop (December 2, 2026)",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "체인지로그 'December 2, 2026'",
+   "reason": "관리자 브라우저 탭 제한·폴더 추가 요청 등 소폭 + 수정"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@mastra/core",
+   "title": "Mastra core 1.87.0",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm 2026-12-02T12:38Z",
+   "reason": "릴리스 노트 확인 실패(릴리스 페이지 추출 실패)"
+  },
+  {
+   "url": "https://pypi.org/project/fast-agent-mcp/",
+   "title": "fast-agent-mcp 0.10.74~0.10.76",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "PyPI 2026-12-02",
+   "reason": "연속 패치, 노트 미확보"
+  },
+  {
+   "url": "https://pypi.org/project/inspect-ai/0.3.294/",
+   "title": "Inspect AI 0.3.294",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "PyPI 2026-12-01T23:04Z",
+   "reason": "평가 프레임워크 정례 패치·날짜 범위 밖"
+  },
+  {
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
+   "title": "Chrome DevTools MCP 1.15.0",
+   "section": "스킬·MCP",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (CHANGELOG '(2026-12-02)', 릴리스 커밋 12:44Z, npm 12:57Z, MCP 레지스트리 12:58Z)",
+   "reason": "Codex 플러그인 설치 경로가 새로 생김(매니페스트 커밋 11-25, 1.14.0은 11-24라 이번에 처음 배포), 유휴 브라우저 종료 옵션 추가"
+  },
+  {
+   "url": "https://github.com/vercel-labs/skills/releases/tag/v1.10.0",
+   "title": "skills CLI 1.10.0 (vercel-labs/skills)",
+   "section": "스킬·MCP",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-02 (태그 커밋 05:05Z, npm 05:07Z = KST 14:07. 커밋 시간대 +0900, PST로는 12-01 21:07)",
+   "reason": "install·sync 명령 정식화, 보안 감사에 걸린 업데이트는 설치 전 확인. 80개 에이전트 공용 스킬 설치 도구. 누적 데이터에 이 CLI 릴리스 항목 없음"
+  },
+  {
+   "url": "https://github.com/apify/apify-mcp-server/blob/master/CHANGELOG.md",
+   "title": "Apify MCP Server 0.23.1",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-02 (CHANGELOG, npm 12:17Z)",
+   "reason": "패치 릴리스. call-actor-task 도구 1개 추가와 버그 수정이라 체감 변경이 작음"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@mastra/mcp",
+   "title": "@mastra/mcp 2.12.0",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-02 (npm 12:15Z)",
+   "reason": "Mastra 프레임워크 전용 패키지의 정기 릴리스. 변경 내용 원문 미확인"
+  },
+  {
+   "url": "https://github.com/punkpeye/fastmcp",
+   "title": "fastmcp (TypeScript) 4.30.4·4.30.5",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "태그 2026-12-01 22:28/22:31 -0800 (npm 12-02 06:31Z)",
+   "reason": "현지 날짜 12-01이고 버그 수정 패치뿐"
+  },
+  {
+   "url": "https://pypi.org/project/fastmcp/3.4.12/",
+   "title": "FastMCP 3.4.12",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-02 (PyPI 02:12Z)",
+   "reason": "구 3.x 라인 백포트 패치(최신 4.2.6)"
+  },
+  {
+   "url": "https://github.com/anthropics/skills",
+   "title": "claude-api 스킬 업데이트(Claude Fable 5.2, API 2026-10-21)",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "커밋 2026-12-01 18:11 -0500",
+   "reason": "날짜 범위 밖(12-01). 모델 발표에 딸린 스킬 갱신이라 모델 섹션 담당과 겹침"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official",
+   "title": "code-modernization 플러그인 1.2.0 머지",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "머지 2026-12-01 19:39 -0800",
+   "reason": "날짜 범위 밖(현지 12-01)"
+  },
+  {
+   "url": "https://github.com/aws/tools-for-devops-agent",
+   "title": "AWS Ops Agent Tools — AI 워크로드 운영 스킬",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "What's New 2026-12-02 발표, 저장소의 12-02 커밋은 이름 변경뿐",
+   "reason": "스킬은 이전부터 공개돼 있음. Ops Agent 기능 확장 발표 자체는 도구·에이전트 섹션 담당"
+  },
+  {
+   "url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-02T00:00:00Z",
+   "title": "MCP 레지스트리 12-02 첫 등재 645개",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "레지스트리 첫 게시 2026-12-02",
+   "reason": "전부 소규모 SaaS 래퍼·개인 서버. 다른 주목 신호(HN·GeekNews·Reddit)나 벤더급 신규 공식 서버 없음"
+  },
+  {
+   "url": "https://www.anthropic.com/research/finding-logic-bugs",
+   "title": "Finding logic bugs without general-purpose bug oracles",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "공식 연구 글, 4개 기법 비교 수치·0-day 사례·권고 절차 명확"
+  },
+  {
+   "url": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/",
+   "title": "Benchmarking MoE Training on Ironwood, Part 2: Pursuing peak performance",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "공식 엔지니어링 블로그, Part 1(11-30 수록)의 후속으로 새 기법(batch-split 스케줄 등)·수치·MaxText 구현 공개"
+  },
+  {
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "한국어 포함 9개 언어 음성 에이전트 평가 확장, 오픈 레포(ServiceNow/eva)·언어 추가 절차 제공"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.02421",
+   "title": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "공개일 2026-12-02 (arXiv 12-02 목록, 제출 12-01)",
+   "reason": "코드·데이터 공개(MIT/CC BY 4.0), 리뷰 턴 프롬프트·계약 검사 CI 등 바로 적용할 대응책과 수치 제시"
+  },
+  {
+   "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+   "title": "Wellbeing and AI use: a study of 2,000 Claude users",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "사회 영향 관찰 연구 — 실무 기법·절차 아님"
+  },
+  {
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "title": "Introducing MolmoWeb 2",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "타 섹션 소관 — 오픈 웹 에이전트 모델 공개(모델·API)"
+  },
+  {
+   "url": "https://deepmind.google/models/gemma/cellgemma/",
+   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "HN 12-02 495pt",
+   "reason": "타 섹션 소관 — 모델 발표(모델·API)"
+  },
+  {
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "title": "Bringing dots to more people in ChatGPT",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "소비자 챗봇 기능 확대 — 연구·기법 아님(필요 시 타 섹션 판단)"
+  },
+  {
+   "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+   "title": "How Ramp builds with AI",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "팟캐스트 인터뷰, 재현 가능한 절차·명령 없음"
+  },
+  {
+   "url": "https://anil.recoil.org/notes/ai-prepping",
+   "title": "AI 'prepping' for the medium term",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-02",
+   "reason": "의견 글(디지털 신원·정보 소비 조언)"
+  },
+  {
+   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+   "title": "The Bitter Lesson Ate Your AI Factory",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-10-26",
+   "reason": "날짜 범위 밖·의견 글(HN 12-02 291pt)"
+  },
+  {
+   "url": "https://addyosmani.com/blog/cognitive-surrender/",
+   "title": "Cognitive Surrender",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-05-05",
+   "reason": "날짜 범위 밖·의견 글(HN 12-02 100pt)"
+  },
+  {
+   "url": "https://eugenrochko.com/robots",
+   "title": "Objections to \"AI\"",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "HN 12-02 405pt",
+   "reason": "의견 글"
+  },
+  {
+   "url": "https://github.com/Vinay-Umrethe/heretic",
+   "title": "Repository Is Maintained by the New Official Heretic Community",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "HN 12-02 201pt",
+   "reason": "모델 가중치 수정(abliteration) 도구 — 수집 범위 밖"
+  },
+  {
+   "url": "https://news.hada.io/topic?id=38260",
+   "title": "벤치마크 점수는 왜 왜곡되기 시작하나 — 지수 개편과 Terminal-Bench 2.1 이후의 급락",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "GeekNews 2026-12-03 02:37 KST",
+   "reason": "작성팀 자가 게시 분석 글, 원본 URL 확인 불가(HTML 403)"
+  },
+  {
+   "url": "https://news.hada.io/topic?id=38261",
+   "title": "경쟁 우위의 해자가 가라앉고 있다",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "GeekNews 2026-12-03 02:37 KST",
+   "reason": "의견 글"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.01056",
+   "title": "Proceeding After Seeing: When Coding Agents Act on Users' False Claims About the Code",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2026-12-02 (arXiv 목록)",
+   "reason": "결과는 실무적이나 코드·데이터 공개 링크 없음"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.01175",
+   "title": "Show, Don't Tell: Making Execution Evidence a Prerequisite for Tool Use",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2026-12-02 (arXiv 목록)",
+   "reason": "코드 공개 링크 없음"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.01881",
+   "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2026-12-02 (arXiv 목록)",
+   "reason": "오픈소스라 하나 abs·초록에 레포 링크 없음 — 코드 공개 확인 불가"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.01133",
+   "title": "AUTOEMBED: Can Coding Agents Train Text Embedding Models?",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2026-12-02 (arXiv 목록)",
+   "reason": "연구용 벤치마크, 일반 실무 적용 절차 불명확"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00597",
+   "title": "One Construct, Many Names: Synonyms Yield Divergent LLM Judgements",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2026-12-02 (arXiv 목록)",
+   "reason": "분석 연구·데이터셋 공개, 적용 절차 불명확"
+  }
+ ],
+ "verification": "포함 19건: 각 섹션 수집에서 extract.py·공식 체인지로그·npm/PyPI time·git 태그 커밋으로 날짜 확인, 요약의 수치·명령은 원문 텍스트와 문자열 대조. GitHub 릴리스 API는 클라우드 제한으로 git 익명 읽기·레지스트리로 대체. 수집 시점(12-02 18:10Z경)이 미국 12-02 오후 이전이라 당일 늦은 발행분은 미반영"
+}
