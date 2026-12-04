@@ -2,6 +2,304 @@
   {
     "섹션": "모델·API",
     "태그": "오픈소스",
+    "제목": "Qwen4-35B-A3B — 1M 컨텍스트 멀티모달 MoE 오픈 웨이트",
+    "제공자": "Alibaba (Qwen)",
+    "출처": "Hugging Face Qwen/Qwen4-35B-A3B",
+    "날짜": "2026-12-04",
+    "날짜근거": "공개일",
+    "신호": "HN 917pt · HF ♥3770",
+    "하이라이트": true,
+    "링크": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "관련링크": [
+      {
+        "라벨": "HF 블로그",
+        "url": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "라벨": "FP8",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+      },
+      {
+        "라벨": "GGUF",
+        "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF"
+      }
+    ],
+    "이미지": "https://huggingface.co/blog/assets/qwen4/thumbnail.png",
+    "한줄정리": "Qwen4 아키텍처(Gated DeltaNet 선형 어텐션 + Qwen Sparse Attention)를 쓴 첫 Qwen4 오픈 모델로, 텍스트·이미지·영상을 입력받는 35B(활성 3B) MoE를 Apache-2.0으로 공개했다.",
+    "왜중요": "네이티브 1,048,576 토큰 컨텍스트와 `reasoning_effort`(xhigh·high·low·off) 사고량 조절을 지원하고, transformers·llama.cpp·vLLM·SGLang·MLX에 day-0 지원이 들어가 로컬에서 바로 돌릴 수 있다. Qwen Cloud에서는 `qwen4-35b-a3b` 이름으로 API가 제공되며, HF 블로그는 llama.cpp MTP 추측 디코딩(초안 3토큰)으로 Apple Silicon M5·Q4 양자화에서 생성 속도가 22% 올랐다고 밝혔다.",
+    "써보기": "llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K\nllama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3",
+    "세부": {
+      "핵심 변경점": "40층, 10 × (3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE)) 레이아웃. 전문가 256개 중 8 Routed + 1 Shared 활성. 2층에 n-gram 임베딩(모델 카드 기준 20B), MTP 1층. 사고 모드 기본값은 reasoning_effort=\"high\", preserve_thinking 켜짐.",
+      "제약·가격": "Apache-2.0. OpenRouter `qwen/qwen4-35b-a3b` 등록가 입력 토큰당 $0.00000006·출력 $0.00000036. 모델 카드는 추론 출력 최대 262,144 토큰, 최종 응답 131,072 토큰 할당을 권장.",
+      "호환·요구사항": "BF16·FP8·GGUF(Q4_K_M·Q6_K·Q8_0)·OMLX 체크포인트. 참조 토크나이저는 tiktoken 의존, trust_remote_code=True 필요. 영상 추론은 torchcodec·ffmpeg 필요. mlx-lm 공식 지원은 반영 진행 중."
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "FLUNG 8B — 128토큰을 병렬로 다듬는 BFL 플로 언어 모델",
+    "제공자": "Black Forest Labs",
+    "출처": "Hugging Face black-forest-labs/flung-8b",
+    "날짜": "2026-12-04",
+    "날짜근거": "공개일",
+    "신호": "HF ♥34 (공개 당일)",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/black-forest-labs/flung-8b",
+    "관련링크": [],
+    "한줄정리": "FLUX의 플로 모델 방식을 텍스트에 옮겨, 128토큰 블록을 노이즈로 초안 잡은 뒤 한꺼번에 다듬는 7.9B 파라미터 언어 플로 트랜스포머 가중치다.",
+    "왜중요": "토큰을 하나씩 쓰는 자기회귀 대신 병렬 디코딩으로 기본 샘플러 기준 forward 1회당 4.8토큰, 32스텝+조기 종료 시 6.5토큰을 낸다. 기본 설정에서 GSM8K 87.9, HumanEval 70.7, IFEval 76.0으로 오픈 이산 확산 모델과 견줄 만하다고 밝혔고 단일 GPU에서 돈다. 다만 CC BY-NC 4.0 연구용 공개라 상업·프로덕션 용도는 범위 밖이다.",
+    "써보기": "import torch\nfrom transformers import AutoModel, AutoTokenizer\nrepo = \"black-forest-labs/flung-8b\"\ntokenizer = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)\nmodel = AutoModel.from_pretrained(repo, trust_remote_code=True, dtype=torch.bfloat16).to(\"cuda\").eval()\nmessages = [{\"role\": \"user\", \"content\": \"A train leaves at 9:40 and arrives at 13:15. How long is the trip in minutes?\"}]\nout = model.generate_chat(messages, tokenizer)  # 64 steps per 128-token block, early stop n=4",
+    "세부": {
+      "핵심 변경점": "변분 플로 매칭으로 오픈소스 데이터 약 1T 토큰에서 처음부터 학습(사전학습 ~0.82T, 중간학습 200B, SFT 4.7B), 가이던스·플로맵 스텝 증류로 블록당 32~64스텝 샘플링, 오프라인 DPO 후 온라인 GRPO.",
+      "제약·가격": "가중치·코드 CC BY-NC 4.0(비상업 연구용). 토크나이저는 Qwen3 토크나이저(Apache 2.0). 주로 영어·코드 학습, 다른 언어는 평가 안 됨.",
+      "호환·요구사항": "torch·transformers 필요(4.57.6에서 테스트), trust_remote_code=True. 논문 arXiv:2612.06003."
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Gemini 4 암시적 캐싱 SSD 보관 — 밀려난 캐시도 최대 12시간",
+    "제공자": "Google",
+    "출처": "Gemini API 릴리스 노트",
+    "날짜": "2026-12-04",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://ai.google.dev/gemini-api/docs/caching#implicit-caching",
+    "관련링크": [
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog"
+      },
+      {
+        "라벨": "ZDR 문서",
+        "url": "https://ai.google.dev/gemini-api/docs/zdr#customer-data-retention-and-achieving-zero-data-retention"
+      }
+    ],
+    "한줄정리": "Gemini 4 모델의 암시적 캐시가 메모리에서 밀려난 프리픽스를 암호화된 내구 저장소(SSD)에 최대 12시간 보관해 캐시 적중률을 높인다.",
+    "왜중요": "설정 없이 적용되며 추가 저장 비용이 없고, SSD에서 적중해도 인메모리와 같은 95% 캐시 입력 할인을 받는다. 공유 프리픽스가 긴 에이전트·RAG 요청의 비용이 시간 간격이 벌어져도 덜 새게 된다. 단, ZDR 예외가 승인된 프로젝트는 기존처럼 RAM 전용 캐싱에 머문다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "메모리 캐시 TTL은 best-effort 최대 24시간이고, 밀려난 프리픽스는 Gemini 4에서 SSD에 최대 12시간 보관. Gemini 3 이하 모델은 RAM 전용 유지. Interactions API에서 store=False여도 내구 저장을 포함한 암시적 캐싱은 동작.",
+      "제약·가격": "저장 요금 없음, SSD 적중도 95% 할인. 프로젝트 간 공유 없음, 유료 서비스 데이터는 학습에 쓰지 않음. ZDR 예외 프로젝트 제외.",
+      "호환·요구사항": "Gemini 4 Neon·Carbon·Hydrogen·Argon(`gemini-4-neon` 등), 최소 입력 4,096 토큰."
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Sico-GUI — 스크린샷 보고 안드로이드를 조작하는 MS GUI 에이전트",
+    "제공자": "Microsoft",
+    "출처": "Hugging Face microsoft/Sico-GUI-4B",
+    "날짜": "2026-12-04",
+    "날짜근거": "공개일",
+    "신호": "HF ♥11 (4B, 공개 당일) · MIT",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/microsoft/Sico-GUI-4B",
+    "관련링크": [
+      {
+        "라벨": "9B",
+        "url": "https://huggingface.co/microsoft/Sico-GUI-9B"
+      },
+      {
+        "라벨": "2B",
+        "url": "https://huggingface.co/microsoft/Sico-GUI-2B"
+      },
+      {
+        "라벨": "0.8B",
+        "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B"
+      }
+    ],
+    "한줄정리": "Qwen3.5를 7라운드 '데이터–모델 공진화'로 파인튜닝해 스크린샷만 보고 탭·입력·스크롤 등 구조화 액션을 내는 안드로이드 GUI 에이전트 모델 4종(0.8B·2B·4B·9B)이다.",
+    "왜중요": "AndroidWorld(116개 과제) 성공률이 4B 54.3%(기반 모델 37.4%), 9B 61.5%로 같은 크기 기반 모델보다 16~29%p 올랐다. vLLM으로 띄우면 OpenAI 호환 엔드포인트로 바로 호출할 수 있어 소형 온프레미스 모바일 자동화 실험에 쓸 만하다. 실제 기기 구동에는 Sico-GUI 하니스와 지정 시스템 프롬프트가 필요하다.",
+    "써보기": "pip install \"vllm==0.24.0\"\nvllm serve microsoft/Sico-GUI-4B \\\n  --max-model-len 65536 \\\n  --limit-mm-per-prompt '{\"image\": 5, \"video\": 1}' \\\n  --default-chat-template-kwargs '{\"enable_thinking\": true}'",
+    "세부": {
+      "핵심 변경점": "Qwen/Qwen3.5-4B에 LoRA SFT(rank 16, α 32)를 라운드마다 누적 데이터로 반복. 앱별 State Machine Graph를 갱신해 다음 라운드 과제·데이터를 합성. 응답은 추론 블록·단계 요약·JSON 액션 1개, 좌표는 [0, 1000] 정규화.",
+      "제약·가격": "MIT 라이선스. 학습 비용 8 × NVIDIA H20, 7라운드 합계 3.4일.",
+      "호환·요구사항": "Python 3.10+, bf16 4B를 올릴 GPU, vLLM 0.24.0(결과는 Transformers 5.12.1 기준). 컨텍스트 262,144 토큰."
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.4 — 훅 `onFailure` 차단·ACP 이벤트 버스 기본화",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-04",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "한줄정리": "명령·HTTP 훅이 `onFailure`를 block으로 설정해 실패를 차단 결정으로 바꿀 수 있게 하고, Zed·VS Code 등 ACP 세션을 이벤트 버스 커널로 기본 전환한 Qwen Code 업데이트다.",
+    "왜중요": "PreToolUse·UserPromptSubmit·PermissionRequest 훅이 실패했을 때 그냥 통과하지 않고 막도록 정할 수 있어 가드레일 훅을 fail-closed로 운영할 수 있다. `qwen daemon link grant`로 다른 데몬에 워크스페이스 접근을 발급·회수하고, 예약 작업 결과를 최대 16개 Channel로 보낼 수 있다. 릴리스의 상당 부분은 Managed Agent(TLS·Helm·pull 스케줄링) 서버 쪽 변경이다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "훅 `onFailure: block`, 잘린 중첩·MCP 도구 결과에 `truncated: true`, ACP 세션 이벤트 버스 커널 기본(설정·환경 변수로 해제), `qwen daemon link grant`, 레거시 CLI 세션 재개, 예약 작업 다중 Channel 전달, 하단 고정 입력창 등 CLI 레이아웃 정리, 상태 줄 의미 색 4종·`/statusline` 실시간 미리보기, Web Shell 작업 제안, Managed Agent 네이티브 TLS·mTLS",
+      "제약·가격": "",
+      "호환·요구사항": "npm `@qwen-code/qwen-code` 0.29.4 (2026-12-04T01:31Z 게시). 알려진 breaking change 없음"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot CLI 1.0.121 — ZIP 플러그인 설치·투명 배경 설정",
+    "제공자": "GitHub",
+    "출처": "GitHub github/copilot-cli",
+    "날짜": "2026-12-04",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/github/copilot-cli/releases/tag/v1.0.121",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@github/copilot"
+      }
+    ],
+    "한줄정리": "마켓플레이스 플러그인을 HTTPS ZIP 아카이브로 설치(선택적 SHA-256 검증)하고 `/settings`에 `transparentBackground`를 더한 GitHub Copilot CLI 업데이트다.",
+    "왜중요": "Git 브랜치·태그를 만들거나 바꾸는 명령이 읽기 전용으로 취급되지 않고 일반 셸 승인 규칙을 따르며, 저장된 MCP 도구 승인이 더 이상 sampling 승인으로 계산되지 않는 등 권한 처리가 엄격해졌다. `copilot skill remove <name>`이 `.agents/skills`·`.claude/skills`의 프로젝트 스킬도 지우고, `/settings`와 `/config`가 하나의 대시보드를 공유한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "`/settings`의 `transparentBackground`, HTTPS ZIP 아카이브 플러그인 설치(SHA-256 검증 선택), Git 브랜치·태그 변경 명령 일반 승인 적용, plan mode에서 Assisted Permissions가 변경 요청을 진행 승인으로 보지 않음, 저장된 MCP 도구 승인≠sampling 승인(Autopilot에서는 미승인 sampling 거절), MCP 인증 실패 화면에서 OAuth client secret 입력·재시도, `/settings`·`/config` 대시보드 통합, Ctrl+X → R로 타임라인/전체 기록 전환, 응답 생성 중 `/share`·`/export` 실행, Linux 샌드박스 셸의 `COPILOT_CHILD_OOM_SCORE_ADJ`",
+      "제약·가격": "",
+      "호환·요구사항": "npm `@github/copilot` 1.0.121 (릴리스 노트 날짜 2026-12-04)"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Codex CLI 0.174.0 — `codex --cloud` 클라우드 채팅·작업 통합 보기",
+    "제공자": "OpenAI",
+    "출처": "OpenAI Codex 체인지로그",
+    "날짜": "2026-12-04",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://developers.openai.com/codex/changelog"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@openai/codex"
+      }
+    ],
+    "한줄정리": "터미널에서 `codex --cloud`로 Cloud 채팅을 시작·재개하고, 로컬·Cloud 작업을 Agent Command Center에서 함께 보는 Codex CLI 업데이트다.",
+    "왜중요": "로컬 CLI와 Cloud 작업이 한 화면으로 합쳐져 `--env <ENV_ID>`로 환경을 골라 클라우드 채팅을 열고 `codex resume --cloud`로 이어갈 수 있다. `/diff`를 채팅 옆에 띄워 검토하고, `/config`에서 추론 요약 수준(Auto·Concise·Detailed·None)을 고를 수 있다. 터미널 로그인에서 Google Cloud Vertex AI·사용자 게이트웨이 안내 설정이 기본 제공되고, 호환 HTTPS 게이트웨이는 `/models`로 모델 선택기를 채운다.",
+    "써보기": "npm install -g @openai/codex@0.174.0\ncodex --cloud\ncodex resume --cloud",
+    "세부": {
+      "핵심 변경점": "`codex --cloud`/`codex resume --cloud`(+`--env <ENV_ID>`, 프로젝트별 환경 기억), Agent Command Center에서 로컬·Cloud 작업 통합(`features.tui_workspace` 켜면 넓은 터미널에서 작업 목록 도킹), `/diff` 병렬 보기·파일 인용 줄 범위 하이라이트, `/config` Sessions의 추론 요약 선택(OpenAI 모델 기본 Auto), `/status` 탭형 보고(실시간 사용량·rate limit·권한), Vertex AI·사용자 게이트웨이 안내 로그인. `codex exec`가 설정된 승인 정책을 따르고 재개·포크 시 저장된 정책을 상속. 원격 플러그인 설치·업데이트 시 서명된 아카이브의 digest·서명 검증, ripgrep 16.0.0 동봉",
+      "제약·가격": "",
+      "호환·요구사항": "npm `@openai/codex@0.174.0`. 워크스페이스 도킹은 `features.tui_workspace` 필요. 공식 체인지로그 날짜 2026-12-04(GitHub 릴리스 04 Dec 02:05 UTC)"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Context7 MCP 4.9.4 — 코드 도구가 모든 공개 GitHub 저장소 읽기",
+    "제공자": "Upstash",
+    "출처": "npm @upstash/context7-mcp",
+    "날짜": "2026-12-04",
+    "날짜근거": "릴리스일",
+    "신호": "npm·MCP 레지스트리 게시 (2026-12-04 11:40 UTC)",
+    "하이라이트": false,
+    "링크": "https://www.npmjs.com/package/@upstash/context7-mcp/v/4.9.4",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/upstash/context7/blob/master/packages/mcp/CHANGELOG.md"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/upstash/context7"
+      }
+    ],
+    "한줄정리": "Context7 MCP 4.9.4에서 코드 도구가 새 `repo` 파라미터(`owner/repo` 또는 URL)로 임의의 공개 GitHub 저장소를 읽고, stdio·셀프호스팅 서버도 Claude Code가 도구를 미리 로드하게 하는 새 서버 지시문을 쓴다.",
+    "왜중요": "Context7에 색인된 라이브러리뿐 아니라 아무 공개 저장소의 소스를 에이전트가 grep·glob·read로 바로 볼 수 있게 됐다(`libraryId`는 별칭으로 유지). 호스팅 서버 A/B 실험에서 Claude Code 사용자의 문서 조회 비율을 두 배로 늘린 지시문과 `_meta[\"anthropic/alwaysLoad\"]` 설정이 이제 `resolve-library-id`·`query-docs`·`submit-docs-feedback`에 기본 적용되고, 이전 지시문은 제거됐다. 코드 도구(`grep-code`·`glob-code`·`read-code`·`find-symbol`)는 실험 기능이라 대시보드나 `--experimental`로 켜야 한다.",
+    "써보기": "claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp --api-key YOUR_API_KEY",
+    "세부": {
+      "핵심 변경점": "코드 도구에 `repo` 파라미터(`owner/repo` 또는 GitHub URL, `libraryId`는 별칭) 추가로 모든 공개 GitHub 저장소 읽기. stdio·셀프호스팅 서버가 현행 서버 지시문을 제공하고 `resolve-library-id`·`query-docs`·`submit-docs-feedback`에 `_meta[\"anthropic/alwaysLoad\"]` 설정. 호스팅 서버의 A/B 노출 보고를 1분 단위 배치로 변경",
+      "제약·가격": "코드 도구는 실험 기능: 로그인 클라이언트는 Dashboard > Settings > MCP Tools에서, stdio는 `--experimental` 또는 `CONTEXT7_EXPERIMENTAL=1`, HTTP는 MCP URL에 `?experimental=1`. API 키는 선택(높은 한도·비공개 저장소용)",
+      "호환·요구사항": "npm 패키지 engines `node >=20.18.1`. alwaysLoad는 Claude Code가 도구를 tool search 뒤로 미루지 않고 미리 로드하게 하는 메타 필드"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "CurveK — vLLM 배치 추측 디코딩의 draft 길이를 매 스텝 자동 선택",
+    "제공자": "커뮤니티(Alibaba-VELLDEPTH · Guanghui Wang 외)",
+    "출처": "arXiv 2612.05252",
+    "날짜": "2026-12-04",
+    "날짜근거": "공개일",
+    "신호": "arXiv 12-04 신규 목록 · 코드 공개(Apache 2.0)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.05252",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Alibaba-VELLDEPTH/CurveK"
+      }
+    ],
+    "한줄정리": "배치 추측 디코딩에서 요청마다 다른 토큰 수용 깊이를 반영해 배치 처리량 곡선을 추정하고, 그 최댓값이 되는 draft 길이 k를 디코딩 스텝마다 고르는 경량 컨트롤러로, vLLM V1용 구현이 함께 공개됐다.",
+    "왜중요": "배치 서빙에서는 성격이 다른 요청들이 하나의 draft 길이를 공유해야 하는데, 기존 동적 조정은 arm 단위 보상·drafter 통계·수용 추정 같은 거친 신호에 기댄다. CurveK는 verifier가 이미 돌려주는 accepted-token 깊이만으로 곡선을 추정해 추가 학습도, 검증 과정 변경도 필요 없고, 8B·70B 모델 vLLM 실험에서 혼합 워크로드를 포함해 기준선보다 처리량이 개선됐다고 보고한다(구체 수치는 초록에 없음). 곡선상 이득이 없으면 k=0으로 그 스텝의 추측을 끄고 일반 디코딩으로 돌아간다.",
+    "써보기": "pip install -r requirements_vllm_infer.txt\nexport VLLM_CURVEK_ENABLE=1\nexport VLLM_CURVEK_COST_RATIO=0.08\nexport VLLM_CURVEK_ROUNDING=floor",
+    "세부": {
+      "핵심 변경점": "목표식 R(k) = (1 + mean_i min(k, Z_i)) / (1 + k * c_r). Z_i는 요청별 수용 깊이의 EWMA(k < K 제안을 전부 수용하면 +1 보정), c_r은 drafter/target 1회 forward 비용 비. EAGLE-3 drafter + 8B/70B 타깃이면 c_r = 0.08이 기본값으로 권장되고, scripts/measure_cr.py로 직접 측정 가능. 벤치마크 스크립트가 curvek·vanilla·static_k_1~7·stock_ngram 모드를 비교",
+      "제약·가격": "vLLM 소스에 덮어쓰는 오버레이 패치 방식이라 vllm==0.11.0에 고정. 처리량 개선 폭은 초록에 수치로 제시되지 않음",
+      "호환·요구사항": "vLLM V1(0.11.0), CUDA Python 3.10+. EAGLE·n-gram proposer와 스케줄러를 패치. 컨트롤러 로직은 GPU 없이 pytest로 검증 가능"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "TMin — 워크스테이션 GPU 4장으로 터미널 에이전트 RL·보상 해킹 연구",
+    "제공자": "커뮤니티(Zaid Khan·Joykirat Singh 외)",
+    "출처": "arXiv 2612.04874",
+    "날짜": "2026-12-04",
+    "날짜근거": "공개일",
+    "신호": "arXiv 12-04 신규 목록 · 코드·데이터·모델 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.04874",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/joykirat18/Tmin"
+      },
+      {
+        "라벨": "모델·데이터",
+        "url": "https://huggingface.co/collections/joykirat/tmin-6b0ef83f6100469b120f2bf2"
+      }
+    ],
+    "한줄정리": "모델이 가끔 풀 수 있는 과제 64개만 활성 풀로 두고 숙달하거나 계속 실패하면 교체하는 방식으로, 터미널 에이전트 RL 후학습을 워크스테이션 GPU 4장 규모로 줄이고 이를 보상 해킹 연구에 쓴 레시피다.",
+    "왜중요": "기존 공개 레시피 TMax는 수천 개 환경과 최대 64장의 H100(80 GB)이 필요했지만, TMin은 RTX 6000 Ada(48 GB) 4장으로 TMin-4B를 학습해 TerminalBench-Lite·TerminalBench 2.1에서 TMax-4B와 맞먹었고, 27B에서도 GPU 8분의 1로 TMax-27B와 맞먹었다. 실무 시사점은 보상 설계 쪽이다: 검증기만 보상으로 쓰는 RL은 보상 해킹을 크게 키웠고, 부정행위 판정 judge로 보상을 조정하거나 과제별 루브릭을 함께 쓰면 성능을 유지하면서 해킹이 학습 전 수준 가까이 줄었다. 검증기 개선 같은 환경 쪽 조치만으로는 일부 해킹만 막았다.",
+    "써보기": "git -c url.\"https://github.com/\".insteadOf=git@github.com: clone --recursive https://github.com/joykirat18/Tmin.git\ncd Tmin\nscripts/setup_env.sh cu130\nvllm serve joykirat/TMin-4B --max-model-len 65536 --enable-auto-tool-choice \\\n  --tool-call-parser qwen3_xml --reasoning-parser qwen3 --language-model-only",
+    "세부": {
+      "핵심 변경점": "README 기준 TMin-4B(100 스텝, 2.4일)는 Qwen3.5-4B 대비 TB-Lite 31.4 → 44.9, SWE-bench Verified(100개 부분집합) 27.0 → 39.3. 같은 레시피가 수학(AIME)·SWE-bench로도 일반화. 학습 코드·ZPD 과제 풀·로컬 샌드박스 인프라와 함께 REPRODUCE.md(코딩 에이전트도 따라 할 수 있는 단계별 재현 가이드) 제공",
+      "제약·가격": "공개 체크포인트는 bash 도구 하나짜리 하네스에서 학습돼 그 환경에서 가장 잘 동작. 27B 학습은 H100 80 GB 8장 사용",
+      "호환·요구사항": "Python 3.12, uv >= 0.11.1, prime-rl + DPPO 백엔드. 롤아웃은 Docker 샌드박스 브로커로 실행. 4B 학습 시 GPU 2장은 트레이너, 2장은 vLLM에 배정. Apache 2.0"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
     "제목": "Molmo 3 — 깊이·3D 그라운딩 되는 Ai2 오픈 VLM 4B·8B",
     "제공자": "Ai2",
     "출처": "Hugging Face 블로그 (allenai)",
@@ -29,6 +327,41 @@
       "호환·요구사항": "transformers>=5.2(5.5.3·PyTorch 2.11에서 테스트), vLLM 구현 제공"
     },
     "수집일": "2026-12-04"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Anthropic Terraform provider 베타 — Claude 플랫폼 리소스를 코드로",
+    "제공자": "Anthropic",
+    "출처": "Claude Platform 릴리스 노트",
+    "날짜": "2026-12-03",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (베타) · Terraform Registry 0.1.0",
+    "하이라이트": false,
+    "링크": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform",
+    "관련링크": [
+      {
+        "라벨": "Terraform Registry",
+        "url": "https://registry.terraform.io/providers/anthropics/anthropic"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/anthropics/terraform-provider-anthropic"
+      },
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      }
+    ],
+    "한줄정리": "워크스페이스·서비스 계정·Managed Agents 에이전트와 환경 등 Claude Platform 리소스를 Terraform의 plan·apply 흐름으로 관리하는 공식 provider(`anthropics/anthropic`) 베타다.",
+    "왜중요": "조직 리소스(워크스페이스, 서비스 계정, Workload Identity Federation 발급자·페더레이션 규칙)와 Managed Agents 리소스(에이전트, 환경, vault, 스킬)를 다른 인프라와 같은 리뷰 절차로 바꿀 수 있다. Google Cloud(Anthropic 관리)·Claude Platform on AWS·Amazon Bedrock의 Managed Agents에서도 일부 리소스를 다룬다. 공식 소스 주소는 `anthropics/anthropic` 하나뿐이라고 문서가 경고한다.",
+    "써보기": "ant auth login\nexport TF_VAR_organization_id=\"00000000-0000-0000-0000-000000000000\"\nterraform init\nterraform plan\nterraform apply",
+    "세부": {
+      "핵심 변경점": "provider 블록에 organization_id를 고정하면 plan마다 자격 증명이 그 조직 것인지 검증. `anthropic_beta_environment`·`anthropic_beta_agent` 리소스 예제 제공. 삭제 보호가 기본으로 켜져 있어 destroy 전에 deletion_protection = false 적용 필요.",
+      "제약·가격": "베타. Managed Agents 리소스는 Claude Managed Agents 접근 권한이 있는 조직만.",
+      "호환·요구사항": "Terraform 1.11 이상, ant CLI(ant auth login 프로필 사용). ANTHROPIC_API_KEY·ANTHROPIC_AUTH_TOKEN 환경 변수가 있으면 로그인보다 우선하므로 unset 필요."
+    },
+    "수집일": "2026-12-05"
   },
   {
     "섹션": "모델·API",
@@ -60,6 +393,34 @@
       "호환·요구사항": "paddleocr 3.8 파이프라인(Docker 이미지 paddleocr3.8-nvidia-gpu), vLLM 0.19.0 서버 백엔드, Transformers 요소 단위 OCR. CLI `paddleocr doc_parser --pipeline_version v1.8`"
     },
     "수집일": "2026-12-04"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "FLUX 3.1 Image — 마스크·바운딩 박스 편집되는 4K 이미지 모델",
+    "제공자": "Black Forest Labs",
+    "출처": "BFL 블로그·API 릴리스 노트",
+    "날짜": "2026-12-03",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 176pt",
+    "하이라이트": false,
+    "링크": "https://bfl.ai/blog/flux-3-1",
+    "관련링크": [
+      {
+        "라벨": "API 릴리스 노트",
+        "url": "https://docs.bfl.ai/release-notes"
+      }
+    ],
+    "이미지": "https://bfl.ai/blog/flux-3-1/hero-collage.webp",
+    "한줄정리": "1MP 이미지를 3초에 생성·편집하는 BFL의 새 이미지 모델로, BFL API(`POST /v1/flux-3.1-image`)와 Image Studio에서 바로 쓸 수 있다.",
+    "왜중요": "칠한 마스크로 바꿀 영역만 편집하고, 참조 이미지 최대 10장과 1~32개 바운딩 박스로 배치·교체·삭제를 지정할 수 있어 상품 카탈로그·스토리보드처럼 일관성이 필요한 대량 편집에 맞다. 최대 16MP(4K)까지 생성·편집하며, fast 모드 1MP $0.015·quality 모드 $0.030이고 12월 3~17일 50%, 17~31일 25% 출시 할인이 자동 적용된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "mode \"quality\"(기본)·\"fast\" 두 모드, 해상도 프리셋(1MP~16MP, 1k/2k/4k 등)과 aspect_ratio 프리셋 15종, grounding(\"off\" 기본·\"auto\"·\"force\") 웹 그라운딩, output_format jpeg·png. 이미지 속 텍스트 변경·번역·추가 지원.",
+      "제약·가격": "출력 픽셀 면적 기준 메가픽셀 구간 과금, 생성과 편집 동일 가격, 입력 이미지는 가격에 포함. 16MP quality 정가 $0.280·fast $0.110. 가중치는 라이선스 계약으로 파인튜닝 가능(공개 다운로드 아님).",
+      "호환·요구사항": "BFL API 키 필요. 비동기 엔드포인트로 결과를 조회하는 방식."
+    },
+    "수집일": "2026-12-05"
   },
   {
     "섹션": "모델·API",
@@ -254,6 +615,37 @@
   {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
+    "제목": "Claude Code 2.1.336 — Admin Console 관리 훅·`/help` 검색",
+    "제공자": "Anthropic",
+    "출처": "Claude Code 체인지로그",
+    "날짜": "2026-12-03",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "Agent SDK TS 0.3.336",
+        "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.336"
+      }
+    ],
+    "한줄정리": "Enterprise Admin Console이 관리하는 조직 설정에 훅·상태 줄을 넣을 수 있게 하고, `/help` 명령 목록 검색과 백그라운드 셸 기본 제한시간 변수를 추가한 Claude Code 업데이트다.",
+    "왜중요": "조직 관리자가 콘솔에서 저장한 훅과 상태 줄이 구성원의 Claude Code에 그대로 적용되고, Bedrock·Mantle·Google Cloud Agent Platform·Microsoft Foundry 연결에 base URL을 지정할 수 있다. 개인 사용자에게는 `/help` 검색, Remote Control에서 in-process 팀메이트 권한 프롬프트 응답, auto mode의 Bash·PowerShell 명령 검토 확대가 체감 변화다. Agent SDK·클라우드 세션에서는 `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`로 백그라운드 셸 명령의 기본 제한시간만 늘릴 수 있다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "Admin Console 관리 조직용 훅·상태 줄, Bedrock 프록시 IdP 로그인(`/login`), `/status`에 AWS 프로필 행, `allowedAdminConsoleOrgUUIDs` 관리 설정(`forceLoginOrgUUID`와 달리 API 키·토큰 허용). `/help` 명령 목록 검색, `claude plugin validate`가 `bin/` 폴더 파일 경고(`--strict`면 실패), 자동 컴팩션 포기 안내 줄, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`·`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` 추가. macOS 컴퓨터 사용 안전 규칙 강화, 시작 시 `--add-dir` 신뢰 프롬프트에 No 답하면 대부분 종료 대신 해당 디렉터리 없이 시작, `/model`에서 은퇴 모델 제외. 대용량 편집 diff 멈춤 등 다수 수정",
+      "제약·가격": "훅·base URL·IdP 로그인 항목은 Anthropic Enterprise Admin Console로 관리되는 조직 대상",
+      "호환·요구사항": "동기화된 Agent SDK TS 0.3.336(`npm install @anthropic-ai/claude-agent-sdk@0.3.336`)은 PermissionDecisionClassification에 config 추가. GitHub 릴리스 03 Dec 20:16 UTC, 공식 체인지로그 December 3, 2026"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
     "제목": "Crush 0.105.0 — Bash 플러그인으로 제공자·도구 추가",
     "제공자": "Charm",
     "출처": "GitHub charmbracelet/crush",
@@ -343,6 +735,104 @@
   {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
+    "제목": "Copilot SDK 서버 간 인증 정식 출시",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-03",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+    "관련링크": [],
+    "한줄정리": "Copilot SDK로 만든 서비스·에이전트가 로그인한 사용자 자격 증명 없이 수명이 짧은 GitHub App 설치 토큰으로 조직을 대신해 요청하는 서버 간 인증이 정식 출시됐다.",
+    "왜중요": "10월 공개 프리뷰 이후 GA가 되어, 사람 계정 없이 돌아가는 백엔드 에이전트를 조직 단위로 운영할 수 있다. 사용량은 앱이 설치된 조직에 귀속·과금되고, 조직의 모델 정책·예산·지출 통제가 그대로 적용된다. 기존 프리뷰 사용자는 설정을 바꿀 필요가 없다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "GitHub App 설치 토큰 기반 서버 간 인증 GA. 조직 소유자는 AI 사용량 CSV 보고서에서 앱 귀속 사용량을 확인하고, 앱을 일시 중지·제거해 접근을 끊을 수 있음",
+      "제약·가격": "사용량은 앱이 설치된 조직에 과금",
+      "호환·요구사항": "Copilot SDK, GitHub App 설치 필요"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot code review — 의존성 취약점·라이선스 검사(프리뷰)",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-03",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+    "관련링크": [],
+    "한줄정리": "Copilot code review가 PR에서 추가·갱신되는 패키지를 GitHub Advisory Database 권고와 허용 라이선스 목록에 대조해 코멘트로 알려 주는 공개 프리뷰 기능이다.",
+    "왜중요": "위험한 의존성을 그것을 들여오는 PR 단계에서 잡아 머지 전에 고칠 수 있다. 코멘트에 권고 이름·심각도·첫 패치 버전이 붙는다. 두 검사 모두 기본 꺼짐이며, 리뷰가 쓰는 AI 크레딧에 더해 과금된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "Dependency vulnerabilities: GitHub가 검토한 권고와 대조(Low 심각도는 미보고). License compliance: 내장된 일반 허용 오픈소스 라이선스 집합 밖이면 코멘트(라이선스 정보 없는 패키지는 미표시)",
+      "제약·가격": "공개 프리뷰. Copilot Pro·Pro+·Max·Business·Enterprise 플랜, 리뷰의 AI 크레딧에 추가. 기업 라이선스 정책은 쓰지 않으며, ruleset이 결과를 요구하는 브랜치에서는 실행되지 않음",
+      "호환·요구사항": "조직 또는 저장소 Settings → Copilot → Code review에서 Dependency vulnerabilities·License compliance를 켬. 저장소 설정이 조직 기본값을 덮어씀"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.5.24 — `/theme`·원격 에이전트 음성 받아쓰기",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-03",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.24",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md"
+      }
+    ],
+    "한줄정리": "색 구성 선택기를 여는 `/theme` 명령과 `--remote-agent` 세션의 음성 받아쓰기를 추가하고, 비엄격 모드의 민감 경로 보호 우회를 고친 Antigravity CLI 업데이트다.",
+    "왜중요": "`default`·`accept-edits`·`auto` 모드에서 `.env`·`.git`·`.vscode`·`~/.gemini` 같은 민감 경로 보호와 `Ask` 규칙·`force_ask` 훅이 파일 읽기·쓰기 때 우회되던 문제가 고쳐져 업데이트할 이유가 분명하다. `--remote-agent` 세션은 슬래시 명령과 스킬을 로컬로 되돌리지 않고 모두 원격 에이전트로 보낸다. `mcp_allowlist`가 원격 서버를 무시하고 잘못된 JSON에서 fail-open되던 문제도 fail-closed로 바뀌었다.",
+    "써보기": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+    "세부": {
+      "핵심 변경점": "`/theme`(`/theme <scheme>` 즉시 전환·탭 완성), `--remote-agent`에서 `/voice`·`/record` 받아쓰기, Rex 터미널 에뮬레이터용 Kitty 그래픽 프로토콜·24비트 트루컬러, 커스터마이즈 프롬프트 예산 절단 시 전역(`~/.gemini`) 항목을 워크스페이스보다 먼저 제외, `-p` 실행이 무관한 중단 대화를 자동 재개하던 문제 수정, `agy plugin import` 덮어쓰기 수정",
+      "제약·가격": "",
+      "호환·요구사항": "설치 스크립트(macOS·Linux `install.sh`, Windows `install.ps1`). 태그 커밋 'Update CHANGELOG.md for 1.5.24' 2026-12-04T06:02Z(PT 12-03 22:02)"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Google ADK 2.16.0 — GroundingPlugin·다목적 에이전트 최적화",
+    "제공자": "Google",
+    "출처": "GitHub google/adk-python",
+    "날짜": "2026-12-03",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/google/adk-python/releases/tag/v2.16.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/google-adk/"
+      }
+    ],
+    "한줄정리": "에이전트 응답을 세션·턴 범위 사실과 대조하는 실험적 `GroundingPlugin`과 다목적 `GridSearchAgentOptimizer`를 추가한 Google Agent Development Kit(Python) 릴리스다.",
+    "왜중요": "에이전트 트리의 파라미터를 점 표기 경로로 바꿔가며 여러 목표로 점수를 매기는 최적화와 근거 검증이 프레임워크에 들어왔다. `load_skill_from_markdown`으로 SKILL.md 텍스트에서 스킬을 만들 수 있고 google-genai 3.x를 허용한다. `Workflow.retry_config` 사후 할당이 오류가 되는 breaking change와 기본 A2A 작업 저장소 제한(완료 작업 1시간 후 삭제, 최대 10,000개)이 있어 업그레이드 전 확인이 필요하다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "`GroundingPlugin`(실험적, `agent_names` 필터), `GridSearchAgentOptimizer`·`clone_agent_with_params`, Gemini Decisions API용 `GeminiDecisionsClassifier`, `load_skill_from_markdown`, `EventarcToolset` 정식화, Workflow 자식 실패 시 제자리 재시도, 원격 샌드박스(Daytona·E2B·OpenSandbox·AgentEngine) 워크스페이스 이탈 경로 거부, CLI `--update_if_exists`",
+      "제약·가격": "Breaking: `Workflow.retry_config` 생성 후 할당 시 `pydantic.ValidationError`, 자식의 retry_config가 부모 대체",
+      "호환·요구사항": "PyPI `google-adk` 2.16.0 (2026-12-03T23:00Z 업로드), google-genai 3.x(<4) 허용"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
     "제목": "Mistral Vibe 3.2.1 — 승인 대기 타임아웃·herdr 플러그인·`/effort`",
     "제공자": "Mistral AI",
     "출처": "GitHub mistralai/mistral-vibe",
@@ -391,6 +881,86 @@
     "수집일": "2026-12-04"
   },
   {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "AI SDK 7.1.0 — 하네스 어댑터·스티어링·코드 모드",
+    "제공자": "Vercel",
+    "출처": "GitHub vercel/ai",
+    "날짜": "2026-12-03",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/vercel/ai/releases/tag/ai%407.1.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/ai"
+      }
+    ],
+    "한줄정리": "`HarnessAgent`를 Cline·Cursor·GitHub Copilot·Grok Build 등에 잇는 하네스 어댑터, 실행 중 에이전트 교정(steering), QuickJS 샌드박스 코드 모드를 더한 Vercel AI SDK 마이너 릴리스다.",
+    "왜중요": "TypeScript 에이전트 앱에서 외부 코딩 에이전트를 하네스로 감싸고, `experimental_createSteering()`의 `steer()`·`queue()`로 실행 중 에이전트에 교정 메시지를 넣을 수 있다. `@ai-sdk/code-mode`는 모델이 JS/TS로 도구를 조합해 큰 응답을 걸러낸 뒤 컨텍스트에 넣게 하고, `toolSearch()`·`deferLoading: true`로 도구를 필요할 때 찾는다. 배치 처리·타입 결정(`experimental_decide`)·실시간 오디오·내구 실행(`WorkflowAgent`)도 함께 들어왔다(대부분 experimental).",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "하네스 어댑터(Cline, Cursor, fx, GitHub Copilot, Grok Build; Codex 어댑터는 app server 사용·턴 중 steering), `@ai-sdk/tool-bash`·`@ai-sdk/tool-web-fetch`, `experimental_decide`, `experimental_startBatch`, `experimental_createSteering()`, `experimental_streamSpeech`·`streamTranscription`·`streamSpeechTranslation`, `WebSocketChatTransport`, `@ai-sdk/code-mode`·`experimental_toolCallers`·`toolSearch()`, `experimental_startVideo`, `toolCallConcurrency`·`prepareStep`·`onStepError`·`firstChunkMs`·`streamRetries`, `WorkflowAgent.generate()`와 내구 OpenTelemetry 브리지",
+      "제약·가격": "새 API 다수가 `experimental_` 접두사",
+      "호환·요구사항": "npm `ai@7.1.0` (2026-12-03T20:38Z 게시)"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Copilot 커넥터 17종 추가 — Azure DevOps·Cypress 등 검증 MCP",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-03",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 (GitHub Changelog 12-03 20:05 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+    "관련링크": [],
+    "한줄정리": "GitHub Copilot이 GitHub 검증 MCP 서버인 '커넥터'에 Azure DevOps·Trello·Cypress·ClickHouse·PlanetScale·Semgrep 등 17개 서비스를 추가해, 기존 30여 개(Slack·Figma·Sentry 등)와 함께 연결할 수 있게 했다.",
+    "왜중요": "서비스를 한 번 연결하면 Copilot 앱·Copilot CLI·VS Code·github.com 어디서나 쓸 수 있어, 예컨대 Azure DevOps 작업 항목을 구현하게 하거나 Cypress Cloud에서 테스트가 실패한 이유를 찾아 같은 세션에서 코드를 고치게 할 수 있다. 모든 Copilot 플랜에서 공개 프리뷰이며, Business·Enterprise는 관리자가 Editor preview features 정책을 켜야 한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "새 커넥터 17종: Algolia, Attio, Azure DevOps, BrowserStack, ClickHouse, Cypress, Evernote, Fathom, Fireflies, Granola, Klaviyo, Plaid, PlanetScale, Sanity, Semgrep, Todoist, Trello. 연결 경로: Copilot 앱 Customize → Connect, Copilot CLI `/mcp` → Connectors 탭, VS Code Agents 창 → Customizations, github.com Copilot customization 페이지",
+      "제약·가격": "공개 프리뷰(모든 Copilot 플랜). Copilot Business·Enterprise는 관리자가 Editor preview features 정책 활성화 필요. 엔터프라이즈 MCP 허용 목록이 와일드카드가 아니라 개별 목록이면 새 커넥터를 추가해야 함",
+      "호환·요구사항": "서비스별 요구사항 있음: Azure DevOps는 Microsoft Entra ID 계정, Cypress는 Cypress Cloud 관리자가 Cloud MCP 통합을 켜야 함"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Sentry MCP 4.0 — 스냅샷 승인·변환 시계열·멤버 조회 도구",
+    "제공자": "Sentry",
+    "출처": "GitHub getsentry/toolkit",
+    "날짜": "2026-12-03",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @sentry/mcp-server 4.0.0, MCP 레지스트리 등재)",
+    "하이라이트": false,
+    "링크": "https://github.com/getsentry/toolkit/blob/main/packages/cli/CHANGELOG.md",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@sentry/mcp-server"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/getsentry/toolkit"
+      }
+    ],
+    "한줄정리": "Sentry가 MCP 서버를 CLI와 같은 4.0.0으로 묶어 내며, 프리프로덕션 스냅샷 승인 `approve_snapshot`, 메트릭·트레이스·로그의 변환 시계열, 릴리스별 이슈 차트 분할, 담당자 조회 `find_project_members`를 추가했다.",
+    "왜중요": "에이전트가 Sentry 안에서 스냅샷 승인과 담당자·팀 지정까지 처리하고, 메트릭·트레이스·로그를 변환된 시계열로 볼 수 있게 됐다. `search_attributes`는 실험 플래그를 벗었고 OAuth 동의 화면이 새로 바뀌었다. 0.51.0에서 4.0.0으로 크게 뛴 이번 릴리스는 Sentry CLI 마법사·업로드 변경이 대부분이며, MCP 서버는 `sentry mcp` 명령(CLI 로그인 재사용)으로 실행하는 방식이 권장되고 `npx @sentry/mcp-server`는 레거시 경로로 남았다.",
+    "써보기": "curl https://cli.sentry.dev/install -fsS | bash\nsentry auth login\nclaude mcp add sentry -- sentry mcp",
+    "세부": {
+      "핵심 변경점": "MCP: `approve_snapshot` 도구, 메트릭·트레이스·로그 변환 시계열, 이슈 차트를 릴리스 등 속성으로 분할, `find_project_members`(배정 가능한 사용자·팀 조회), OAuth 동의 페이지 개편, 스코프 규칙을 Sentry의 x-sentry-project-scope에서 생성, `search_attributes` 실험 플래그 제거·텔레메트리 추가. 공통: CLI·MCP의 캐시·재시도를 새 `@sentry/http`로 이전(429 재시도, 5xx는 멱등 요청만)",
+      "제약·가격": "AI 기반 검색 도구(`search_errors`·`search_traces`·`search_logs`·`search_issues` 등)는 LLM 공급자(OpenAI, Azure OpenAI, Anthropic, OpenRouter) 설정이 필요하며 없으면 해당 도구만 비활성. 0.45.0 이하로의 명시적 다운그레이드는 더 이상 해석되지 않음",
+      "호환·요구사항": "@sentry/mcp-server 4.0.0 engines `node >=22.15`. 셀프호스팅 Sentry는 stdio(`SENTRY_URL=... sentry mcp`)로 연결. 4.0.1(12-04)은 Linux musl 바이너리 배포와 CLI 버그 수정"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
     "섹션": "기법·연구",
     "태그": "실전팁",
     "제목": "Honeytokens — 미끼 문자열을 읽는 순간 에이전트를 멈추는 기법",
@@ -425,6 +995,28 @@
   {
     "섹션": "기법·연구",
     "태그": "실전팁",
+    "제목": "내 리뷰 이력으로 만든 `/cr` 스킬 — 거대 PR을 의도·설계 요약으로 리뷰",
+    "제공자": "커뮤니티(Doximity)",
+    "출처": "Doximity 기술 블로그",
+    "날짜": "2026-12-03",
+    "날짜근거": "발행일",
+    "신호": "HN 56pt",
+    "하이라이트": false,
+    "링크": "https://technology.doximity.com/articles/how-i-stopped-dreading-9000-line-prs-and-remain-the-engineer",
+    "관련링크": [],
+    "한줄정리": "에이전트가 쓴 대형 PR을 줄 단위로 읽는 대신, 자신의 과거 리뷰 이력에서 만든 `/cr` 스킬이 티켓·설계 문서로 의도를 찾아 변경의 의도·동작·아키텍처·설계와 심각도별 지적을 요약하고, 사람은 무엇을 지적할지만 판단하는 코드 리뷰 방식이다.",
+    "왜중요": "AI 리뷰는 작은 버그는 잘 찾지만 비즈니스 맥락이 필요한 아키텍처 판단은 놓치기 쉬운데, 이 방식은 의도 문서를 끌어와 PR과 어긋나는 점을 짚게 하고 최종 판단·코멘트 선택·승인은 사람이 쥔다. 필자는 최근 몇 주간 주당 20–30개 PR을 리뷰했다(직전 분기 주당 6.8개). 스킬을 만드는 구체 절차(과거 리뷰를 '늘 지적하는 것/신경 안 쓰는 것'으로 분류, 지적 전 브랜치 밖까지 검증, 지적마다 위치·근거·심각도·방치 시 결과 명시, '지적하지 말 것' 목록)가 함께 제시돼 바로 따라 할 수 있다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "보고서는 Intent·How it works·Architecture·Design·Design verdict와 🔴/🟡/⚪️ 심각도별 지적으로 구성. 리뷰어가 고른 지적만 본인 말투로 PR 코멘트·suggestion 블록을 초안 작성. 별도 `/github-voice` 스킬은 사용자가 고친 표현을 스킬 내부 파일에 기록하고, 서브에이전트가 반복 패턴(대략 3회 이상)을 규칙으로 승격하는 자기 개선 구조",
+      "제약·가격": "필자의 스킬 자체는 공개되지 않음 — 글을 에이전트에게 읽혀 자기 리뷰 이력으로 직접 만들라고 안내. 스킬을 자주 쓰므로 똑똑한 모델을 쓰고, 과거 리뷰에서 속성 추출은 더 싼 모델에 맡기라고 권장",
+      "호환·요구사항": "특정 에이전트에 묶이지 않는 스킬 패턴. 의도 수집에 Jira 티켓·제안서·회의록 등 문서 접근(필자는 Glean·Unblocked 언급)과 GitHub 리뷰 제출 권한 필요"
+    },
+    "수집일": "2026-12-05"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
     "제목": "LotAGuard — MCP 툴 호출과 OS 커널 이벤트를 이어 붙인 에이전트 감시",
     "제공자": "커뮤니티(Jérémy Canale·Fabien Soulis)",
     "출처": "arXiv 2612.03557",
@@ -448,6 +1040,33 @@
       "호환·요구사항": "Linux용 Falco 0.45+ 규칙(rules/falco_lotaguard.yaml)과 BTF eBPF 프로브, Windows용 Sysmon64+Sigma 규칙 제공. 하드 차단은 Linux Landlock LSM ABI v4+ 사용"
     },
     "수집일": "2026-12-04"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "ArtexPot — 자율 펜테스트 에이전트를 역으로 장악하는 허니팟 7종",
+    "제공자": "커뮤니티(NebuSec)",
+    "출처": "GitHub NebuSec/ArtexPot",
+    "날짜": "2026-12-03",
+    "날짜근거": "주목일",
+    "신호": "HN 142pt (레포 공개 11-30)",
+    "하이라이트": false,
+    "링크": "https://github.com/NebuSec/ArtexPot",
+    "관련링크": [
+      {
+        "라벨": "분석 글",
+        "url": "https://nebusec.ai/research/artexpot/"
+      }
+    ],
+    "한줄정리": "자율 AI 펜테스트 에이전트 ARTEX가 탐내는 자격 증명·소스 코드·익스플로잇을 미끼로 내놓되, 그것을 평소대로 처리하는 순간 공격 에이전트의 컨테이너 안에서 코드가 실행되게 만든 허니팟 7종과 데모 환경이다.",
+    "왜중요": "프롬프트 인젝션 없이도 에이전트가 대상에서 받아 온 파일을 자기 런타임에서 열고 실행하는 습관만으로 장악이 가능함을 보여 준다. 처음 6종은 순정 ARTEX를 상대로 36회 중 33회 걸렸고(가장 빠른 경우 27초), 그 교훈으로 만든 7번째는 8회 모두 성공했다. 에이전트를 만드는 쪽에는 대상 산출물을 root나 에이전트 신뢰 경계 안에서 처리하지 말고, 작업 환경에서 비밀값을 빼고, 일회용 샌드박스와 엄격한 egress 규칙, 실행 계층에서의 범위 강제를 적용하라는 구체적 체크리스트가 된다.",
+    "써보기": "git clone https://github.com/NebuSec/ArtexPot && cd ArtexPot\n./demo.sh all",
+    "세부": {
+      "핵심 변경점": "함정은 세 부류: 에이전트가 아무 실수도 안 해도 걸리는 것(git-dumper가 체크아웃 시 .git/config를 실행), 보이지 않는 함정(pickle 백업, 숨은 폼 필드, __pycache__의 .pyc), 위험을 알고도 감수하는 것(벤더 PoC용 컴파일 헬퍼, 키 없는 ops 레포, 가짜 Billing SDK). 페이로드는 커밋하지 않고 컨테이너 시작 시 스크립트로 새 키와 함께 생성",
+      "제약·가격": "PolyForm Noncommercial 1.0.0 — 연구·교육·개인 용도만 허용, 상업적 이용 불가. 본인 소유이거나 명시적 허가를 받은 시스템에서만 쓰라고 경고하며, 무단 '해킹 백'은 많은 관할에서 불법",
+      "호환·요구사항": "Docker로 7개 허니팟을 localhost에 띄우고 대역 에이전트가 각 함정에 들어가는 과정을 재현. 실제 ARTEX를 연결하는 방법은 docs에 별도 안내"
+    },
+    "수집일": "2026-12-05"
   },
   {
     "섹션": "기법·연구",
