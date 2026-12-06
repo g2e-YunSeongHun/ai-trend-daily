@@ -1,5 +1,126 @@
 [
   {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Qwen4-35B-A3B GSQ-RCO — 텐서별 혼합 정밀도 저비트 GGUF",
+    "제공자": "커뮤니티(ISTA-DASLab)",
+    "출처": "Hugging Face ISTA-DASLab",
+    "날짜": "2026-12-06",
+    "날짜근거": "공개일",
+    "신호": "HF ♥304 · 트렌딩 11위",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "관련링크": [
+      {
+        "라벨": "GSQ 코드",
+        "url": "https://github.com/IST-DASLab/GSQ"
+      },
+      {
+        "라벨": "RCO 코드",
+        "url": "https://github.com/IST-DASLab/RCO"
+      },
+      {
+        "라벨": "평가 가이드",
+        "url": "https://github.com/IST-DASLab/GSQ-RCO-eval"
+      }
+    ],
+    "한줄정리": "Qwen4-35B-A3B를 GSQ(양자화)와 RCO(텐서별 양자화 타입 배정)로 IQ2_S(2.75 bpw)~IQ3_S(3.50 bpw) 네 가지 크기의 비균일 GGUF로 만든 ISTA DASLab의 양자화본이다.",
+    "왜중요": "카드 기준 IQ3_XXS(GPU 14.03 GB)가 원본 BF16(69.06 GB) 과제 평균 84.97의 99.6%(84.59)를 유지하고, 가장 작은 IQ2_S(11.88 GB)도 96.8%를 유지해 16GB급 GPU에서 Qwen4-35B-A3B를 돌릴 선택지가 된다. 다만 n-gram 테이블(BF16 40.96 GB, Q8_0 21.76 GB)을 시스템 메모리에 따로 올려야 하고, Qwen4 지원이 들어간 llama.cpp가 필요하다.",
+    "써보기": "hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF \\\n  --include \"*IQ3_XXS*.gguf\" \"ngram/*BF16*\" --local-dir .\nln -s ngram/Qwen4-35B-A3B-ngram-BF16.gguf Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf\nllama-cli -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf \\\n  -p \"Explain mixed-precision quantization.\" -ngl 99",
+    "세부": {
+      "핵심 변경점": "텐서마다 다른 양자화 타입을 크기 예산 안에서 배정(빌드당 161개 선택). IQ2_S·Q2_K_XL·IQ3_XXS·IQ3_S 4종. MTP 레이어 포함으로 `--spec-type draft-mtp` 추측 디코딩 가능. 비전 프로젝터 mmproj(BF16) 제공",
+      "제약·가격": "Apache 2.0. 토큰 임베딩(1.02 GB)과 n-gram 테이블은 시스템 메모리에 상주",
+      "호환·요구사항": "Qwen4 지원 llama.cpp(ggml-org/llama.cpp#33626) 필요. n-gram 테이블을 빌드의 두 번째 파일 이름으로 링크하거나 `--ple` 옵션으로 직접 로드"
+    },
+    "수집일": "2026-12-07"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.5 — 세션 단위 JS REPL 도구 모드·격리 셸 프로필",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-06",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": true,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "한줄정리": "같은 라이브 세션의 호출들이 QuickJS 런타임 하나를 공유하는 JavaScript REPL 도구 모드와, Hosted Agent 세션용 격리 셸 프로필을 추가한 Qwen Code 업데이트다.",
+    "왜중요": "REPL 상태가 호출 사이에 유지되므로 에이전트가 JS로 중간 계산·데이터 가공을 이어갈 수 있다. 옵트인 confined Shell 프로필은 명령 실행을 격리하고, `/verify-pr`용 bwrap 샌드박스 백엔드(Linux, 옵트인)도 들어갔다. 확장 패키지가 서버별 MCP 신뢰를 선언하고 확장 서브에이전트에 `approvalMode`를 지정할 수 있으며, MiniMax 프리셋에 MiniMax-M4가 추가됐다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "세션 범위 JavaScript REPL Tool Mode(QuickJS 공유), Hosted Agent용 confined Shell 프로필, `/verify-pr` 라운드용 bwrap 샌드박스 백엔드(Linux, 옵트인), 확장 MCP 정의에 `description`·`discoveryTimeoutMs`, 서버별 MCP 신뢰 선언, 확장 서브에이전트 `approvalMode` 프런트매터, MiniMax 프리셋에 MiniMax-M4 추가",
+      "제약·가격": "confined Shell·bwrap 백엔드는 옵트인",
+      "호환·요구사항": "npm `@qwen-code/qwen-code` 0.29.5 (2026-12-06T15:34Z 게시)"
+    },
+    "수집일": "2026-12-07"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "에이전트 메모리의 쓴 교훈 — 원시 이벤트 로그를 SQL·FTS5로 검색",
+    "제공자": "커뮤니티(Hatchery / clavia-labs)",
+    "출처": "Hatchery 블로그",
+    "날짜": "2026-12-06",
+    "날짜근거": "주목일",
+    "신호": "HN 480pt (글 발행 12-02)",
+    "하이라이트": false,
+    "링크": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/clavia-labs/agent-memory-benchmarks"
+      },
+      {
+        "라벨": "평가 데이터",
+        "url": "https://huggingface.co/datasets/clavia-labs/agent-memory-benchmarks"
+      }
+    ],
+    "한줄정리": "인코딩·통합 단계 없이 에이전트가 자기 이벤트 로그에 SQL 쿼리와 SQLite FTS5 검색을 직접 돌리게 하는 메모리 방식이 Mem0·Graphon 같은 전용 메모리 시스템을 주요 메모리 벤치마크에서 이기거나 맞먹는다는 실험 글이다.",
+    "왜중요": "메모리를 미리 요약·압축하면 나중 질문에 필요한 정보를 잃는다는 주장을 DolphinBench·LongMemEval·BEAM 등으로 검증했다. DolphinBench에서 85.7%($4.73)로 Graphon 84.0%($11.84)·Mem0 70.7%($96.21)를 앞섰고, 강한 모델(Opus 5.5, GPT-6.1 Terra)에서는 유휴 시간 위키 정리(dreaming)를 더해도 이득이 사라졌다. 메모리 시스템을 따로 만들기 전에 로그 검색 도구부터 붙여볼 근거가 되며, 재현 코드가 공개돼 있다.",
+    "써보기": "bun run setup\nbun run smoke   # runs offline mock end-to-end tests across benchmarks",
+    "세부": {
+      "핵심 변경점": "세션 간 기억에는 sessions_list·sessions_search(FTS5)·sessions_read·sessions_query(읽기 전용 SQL) 4개 도구만 준다. 제안 설계는 불변 이벤트 로그 위의 계층형 뷰(L0 Hot Cache, L1 Index, L2 Event Log).",
+      "수치": "LongMemEval V1 94.6%(S)·92.2%(M), LongMemEval V2 79.8%, BEAM-10M 53.2%→67.0%, Continual Learning Bench 0.422→0.768(Opus 5.5)",
+      "제약·가격": "계층 설계의 구현·성능은 후속 글로 미뤘다. 작성사(Hatchery) 서비스 홍보 문구가 있다.",
+      "호환·요구사항": "재현 레포는 Bun(>=1.4.0)과 uv(Python 3.11+) 필요"
+    },
+    "수집일": "2026-12-07"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Deep Agents 0.7.45 — GPT-6.1 Sol·Kimi K3.1 Pro 위임 하네스 프로필",
+    "제공자": "LangChain",
+    "출처": "GitHub langchain-ai/deepagents",
+    "날짜": "2026-12-05",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/deepagents/0.7.45/"
+      }
+    ],
+    "한줄정리": "GPT-6.1 Sol과 Kimi K3.1 Pro용 선택적 위임(selective delegation) 하네스 프로필을 추가하고, 스킬 하나만 담은 스킬 소스도 불러올 수 있게 한 LangChain deepagents 업데이트다.",
+    "왜중요": "새 모델로 deep agent를 돌릴 때 모델에 맞춘 서브에이전트 위임 프로필을 바로 쓸 수 있다. 단일 스킬 디렉터리를 스킬 소스로 지정할 수 있어 스킬 배포·테스트가 간단해진다. `max_tokens`가 입력 예산 전체를 채울 때 출력 예약을 제한하는 등 안정성 수정도 포함됐다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "GPT-6.1 Sol·Kimi K3.1 Pro용 selective delegation 하네스 프로필, 단일 스킬 소스 로드, `max_tokens` 출력 예약 상한, 도구 결과 거부 미디어 복구",
+      "제약·가격": "",
+      "호환·요구사항": "PyPI `deepagents` 0.7.45 (2026-12-06T01:34Z UTC = PT 12-05 게시)"
+    },
+    "수집일": "2026-12-07"
+  },
+  {
     "섹션": "도구·에이전트",
     "태그": "오픈소스",
     "제목": "Freehand — 셸 하나와 자기 컨텍스트 제어만 주는 Microsoft 에이전트 하네스",
@@ -33,6 +154,37 @@
       "호환·요구사항": "macOS·Linux(WSL2 가능), 네이티브 Windows 미지원. Python 3.10+(설치 스크립트는 uv와 Python 3.12 사용). 레포 첫 커밋 2026-11-17, PyPI 0.1.0 12-02·0.1.2 12-04, arXiv 2612.02442 12-01 제출. 이전 HN 게시는 모두 10pt 미만, 12-05T05:29Z 게시가 256pt"
     },
     "수집일": "2026-12-06"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "AetherUX MCP — AI가 만든 UI를 헤드리스로 렌더·검증·자동 수정",
+    "제공자": "Google (google/aetherux)",
+    "출처": "GitHub google/aetherux",
+    "날짜": "2026-12-05",
+    "날짜근거": "릴리스일",
+    "신호": "npm·MCP 레지스트리 등재 (google 조직 레포)",
+    "하이라이트": false,
+    "링크": "https://github.com/google/aetherux/releases/tag/v0.1.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google/aetherux"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@aetherux/mcp"
+      }
+    ],
+    "한줄정리": "Jetpack Compose·SwiftUI·React·Flutter UI 코드를 Aether 런타임 없이 헤드리스로 렌더하고 검증·자동 수정하는 MCP 서버 `@aetherux/mcp`의 첫 릴리스다.",
+    "왜중요": "코딩 에이전트가 만든 UI를 사람이 직접 띄워 보지 않아도 `aether_render`(라이트·다크·큰 글씨·RTL 4패널)·`aether_validate`·`aether_fix`·`aether_fit` 등 6개 도구로 sub-100 ms 검증 루프를 돌릴 수 있다. 컴파일러 지적의 기계적 수정과 목업 PNG에 맞춘 `fontSize`·`padding` 등 수치 조정은 zero model tokens로 처리한다. README에 '공식 지원 Google 제품이 아님'이 명시돼 있다.",
+    "써보기": "{\n  \"mcpServers\": {\n    \"aether\": { \"command\": \"npx\", \"args\": [\"-y\", \"@aetherux/mcp\"] }\n  }\n}\nnpx @aetherux/mcp fonts install cjk emoji",
+    "세부": {
+      "핵심 변경점": "MCP 도구 6종: aether_inspect(PNG·Figma 내보내기 측정, 화면 감사), aether_validate(.kt·.swift·.tsx·.dart·.md·.a2ui 검사), aether_fix(기계적 수정), aether_fit(목업 PNG에 맞춰 수치 스타일 조정, playwright·swiftui·paparazzi·flutter 렌더러 선택), aether_render, aether_sim(탭·입력·내비게이션 스크립트 실행). 같은 검사를 `npx @aetherux/mcp render ...`로 스크립트·CI에서 실행 가능",
+      "제약·가격": "Apache 2.0. Aether 런타임을 쓰지 않는 앱은 `standalone: true`(CLI `--standalone`) 지정",
+      "호환·요구사항": "npm engines Node.js >=18. 릴리스 바이너리 linux-x64·linux-arm64·darwin-arm64. 단독 바이너리는 `sh install.sh --flavor mcp`"
+    },
+    "수집일": "2026-12-07"
   },
   {
     "섹션": "스킬·MCP",
