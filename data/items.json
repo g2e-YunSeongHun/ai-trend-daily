@@ -1,6 +1,270 @@
 [
   {
     "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Cohere Transcribe 2·Nano — 단어 타임스탬프 되는 오픈 음성 인식",
+    "제공자": "Cohere",
+    "출처": "Cohere 블로그",
+    "날짜": "2026-12-07",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · Apache 2.0 가중치",
+    "하이라이트": false,
+    "링크": "https://cohere.com/blog/transcribe-2",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://docs.cohere.com/v2/changelog/transcribe-2"
+      },
+      {
+        "라벨": "HF 가중치",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+      },
+      {
+        "라벨": "HF 가중치(Nano)",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+      }
+    ],
+    "이미지": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png?rect=0,72,3840,2016&w=1200&h=630&q=80&fit=crop&auto=format",
+    "한줄정리": "Cohere가 14개 언어를 받아쓰는 오픈 웨이트 음성 인식 모델 `cohere-transcribe-2.0`(2B)과 `cohere-transcribe-2.0-nano`(450M)를 Apache 2.0으로 공개하고 Audio Transcriptions API에도 올렸다.",
+    "왜중요": "이전 Cohere Transcribe(`cohere-transcribe-03-2026`)보다 영어 오류가 30% 적고, 영어 공개 데이터셋 7종 WER 4.39%로 Hugging Face Open ASR Leaderboard 오픈 웨이트 1위라고 밝혔다. 별도 정렬기 없이 단어별 시작·끝 시간을 돌려주고 `language=auto` 언어 자동 감지, `transcript_mode`로 있는 그대로/군더더기 제거 전사를 고를 수 있어 회의록·자막·받아쓰기에 바로 쓸 만하다. Cohere API는 무료지만 속도 제한이 있고, OpenRouter 분당 과금은 '곧' 제공 예정이며, 한국어·일본어·중국어도 지원 언어에 들어 있다.",
+    "써보기": "curl --request POST --url https://api.cohere.com/v2/audio/transcriptions \\\n  --header \"Authorization: Bearer $CO_API_KEY\" \\\n  --form model=cohere-transcribe-2.0 --form language=auto --form response_format=verbose_json \\\n  --form \"timestamp_granularities[]=word\" --form file=@./sample.wav",
+    "세부": {
+      "핵심 변경점": "Transcribe 2(2B)·Nano(450M) 두 크기. 단어 단위 타임스탬프, 언어 자동 감지, verbatim/clean 전사 모드. 새 아키텍처로 Transcribe 2는 실시간 대비 8,700배 이상, Nano는 20,000배 이상 처리량. 아랍어도 기존 전용 모델(Cohere Transcribe Arabic)보다 높은 성적",
+      "제약·가격": "Cohere API 무료·속도 제한. 무제한 운영은 Model Vault 전용 배포(레플리카당 NVIDIA H100 80GB 1장). OpenRouter 분당 과금은 출시 예정",
+      "호환·요구사항": "기존 요청은 `model`만 `cohere-transcribe-2.0` 또는 `cohere-transcribe-2.0-nano`로 바꾸면 된다. 가중치는 Hugging Face Transformers(main 브랜치, Python 3.11+)·vLLM에서 실행. 지원 언어: 영어·프랑스어·독일어·이탈리아어·스페인어·포르투갈어·그리스어·네덜란드어·폴란드어·중국어(북경어)·일본어·한국어·베트남어·아랍어"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Ling-3.2-flash — 560B·활성 25B 멀티모달 MoE 오픈 웨이트",
+    "제공자": "inclusionAI (Ant Group)",
+    "출처": "Hugging Face inclusionAI/Ling-3.2-flash",
+    "날짜": "2026-12-07",
+    "날짜근거": "공개일",
+    "신호": "공식 조직 HF 공개 · MIT 라이선스 · ♥17 (공개 당일)",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "관련링크": [
+      {
+        "라벨": "SGLang 쿡북",
+        "url": "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash"
+      },
+      {
+        "라벨": "ModelScope",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-3.2-flash"
+      }
+    ],
+    "이미지": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inclusionAI/Ling-3.2-flash.png",
+    "한줄정리": "inclusionAI가 텍스트·이미지·영상 입력을 1M 토큰 컨텍스트로 받는 총 560B·활성 25B 하이브리드 선형 MoE 모델 Ling-3.2-flash의 FP8 가중치를 MIT 라이선스로 공개했다.",
+    "왜중요": "기존 저장소 코드 다단계 작업 벤치마크 DeepSWE에서 72.1%를 풀어 이전 Ling-3.1-flash-1019(59.7%)보다 크게 올랐고, Terminal-Bench-Science 0.1은 4.3%에서 19.1%로, OmniDocBench 1.5는 92.1이라고 밝혔다. 문서 추출·장문 업무 문서 처리와 코딩 에이전트용 자체 호스팅 후보가 된다. 다만 권장 구성이 141GB급 GPU 8장(H20-3e/H200) 또는 Blackwell 4-GPU 노드라 개인 환경에서 돌리기는 어렵다.",
+    "써보기": "docker pull lmsysorg/sglang:ling-3.2-flash",
+    "세부": {
+      "핵심 변경점": "63 KDA + 9 Gated MLA(7:1) 하이브리드 구조, 라우팅 전문가 512개 중 8개 활성. MTP 가중치 포함(추론 시 기본 비활성). 사고 모드 기본 켜짐, 요청별 `\"chat_template_kwargs\": {\"enable_thinking\": false}`로 끔. AA-Briefcase v1.1 Elo 1,534(GLM-5.3-Flash 1,448)",
+      "제약·가격": "MIT 라이선스. 1M 컨텍스트는 YaRN 설정 필요. 권장 샘플링 temperature=1.0, top_p=0.95, top_k=20",
+      "호환·요구사항": "SGLang(전용 Docker 이미지 lmsysorg/sglang:ling-3.2-flash)·vLLM(`--tool-call-parser ling3 --reasoning-parser ling3`, `--trust-remote-code`) 지원. 8× 141GB급 GPU 또는 4-GPU Blackwell(B300/GB300) 권장, 80GB 카드는 `--tp 8`"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Agno 3.3.1 — MCP elicitation·MCP Tasks·능동형 Super Agent",
+    "제공자": "Agno",
+    "출처": "GitHub agno-agi/agno",
+    "날짜": "2026-12-07",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI agno 12-07 14:11Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/agno-agi/agno/releases/tag/v3.3.1",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/agno/3.3.1/"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/51e8fd7cda212ce32cc2cc703e7e737738ca33fbff2e29e3c8eeaa2e951c9c85/agno-agi/agno/releases/tag/v3.3.1",
+    "한줄정리": "`MCPTools(elicitation_handler=...)`로 MCP 서버가 도구 호출 중 사용자 입력을 요청할 수 있게 하고, `MCPTools(enable_tasks=True, task_timeout_seconds=...)`로 느린 도구를 MCP Tasks로 돌리게 한 Agno 패치 릴리스다.",
+    "왜중요": "MCP Tasks는 일반 요청 타임아웃을 넘겨 기다리고, 시간 초과나 실행 취소 시 `tasks/cancel`을 보낸다. `OSManager(proactive=True)`인 Super Agent는 결정이 필요한 Company 항목을 하나씩 Slack에 올리고, Company Goal이 GitHub 이슈·PR이나 Slack 채널 스레드를 출처로 읽어 Routine이 근거 링크와 함께 Task를 제안한다. 내장 Claude Agent는 Claude Code 백그라운드 작업을 기본으로 끄고 긴 포그라운드 Bash를 허용하는데, 샌드박스 이미지는 이 버전으로 다시 빌드해야 반영된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "`OSManager(proactive=True)`, Task의 사람 질문·대기 시간, GitHub·Slack Goal Source, `PATCH /company/sources/{source_id}`, `Goal(sync_on_deploy=True)`, Routine 서비스 계정 실행·`scheduler=True`, Super Agent에서 Routine 즉시 실행, 메모리 분리(`OSManager(learning=...)`·`wiki/rules.md`·`OSManager(notes=...)`), `AgentOSAuth`로 MCP 클라이언트 인증, 내장 MCP 로그인 이메일 요구(`require_email=False`로 이전 동작), `MCPTools(elicitation_handler=...)`, `MCPTools(enable_tasks=True, task_timeout_seconds=...)`, `Slack(reply_to_thread_after_mention=True)`",
+      "제약·가격": "`cron`이 공개 이름이 되고 `cron_expr`도 계속 허용(DB 마이그레이션 불필요). OpenTelemetry를 1.46 미만으로 고정",
+      "호환·요구사항": "PyPI `agno` 3.3.1. Claude Code 포그라운드 변경은 샌드박스 이미지 재빌드 필요"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.6 — 확장 서브에이전트 `maxTurns`·Auto Mode MCP 분류",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-07",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.6",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/07bea3deb28bf940b1e354e6ddf9a9fb002399c9ee7891c5887e4316454bdcca/QwenLM/qwen-code/releases/tag/v0.29.6",
+    "한줄정리": "확장 서브에이전트가 컴파일 시점에 검증되는 `maxTurns` 한도를 선언해 Turn당 모델 라운드 상한으로 적용받게 하고, Hosted Harness 안정성과 세션 복원 속도를 손본 Qwen Code 업데이트다.",
+    "왜중요": "Auto Mode에서 `trust: true`로 설정한 MCP 서버 호출도 다른 서버처럼 Auto Mode 분류기를 거치게 바뀌어, 신뢰 표시만으로 자동 승인되던 경로가 닫혔다. plan mode는 상태 변경 명령은 막되 Shell·Monitor 명령에 선택한 승인 정책을 유지한다. direct 모드에서 Jupyter 노트북 편집기를 기본 지연 로딩해 첫 요청 도구 목록이 약 1,128바이트 줄었고, 데스크톱 RPM 패키지가 dnf·rpm으로 설치된다. Breaking change는 없다고 밝혔다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "확장 서브에이전트 `maxTurns`, Auto Mode에서 `trust: true` MCP도 분류기 적용, plan mode 승인 정책 유지, `restoreAskUserQuestion` 시 ACP 미응답 질문 보존, 세션 카탈로그 스캔 64 KiB→최대 1 MiB, 콜드 복원 트랜스크립트 인덱스 캐시 재사용, Hosted Harness 큐·지연 응답 처리, Jupyter 편집기 지연 로딩, VS Code 컴패니언 blob URL 미리보기·Linux 시스템 Node 실행, 새 GitHub·GitLab 채널 기본 접근 Disabled",
+      "제약·가격": "",
+      "호환·요구사항": "npm `@qwen-code/qwen-code` 0.29.6 (2026-12-07T16:23Z 게시), linux-riscv64 session-scan 네이티브 패키지 추가"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Cursor 멀티플레이어 Cloud Agents — 팀이 함께 조종하는 `@Build`",
+    "제공자": "Cursor",
+    "출처": "Cursor 체인지로그",
+    "날짜": "2026-12-07",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": true,
+    "링크": "https://cursor.com/changelog/multiplayer-slack",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://cursor.com/changelog"
+      }
+    ],
+    "이미지": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png",
+    "한줄정리": "Slack·Microsoft Teams·Linear·GitHub·Jira의 채널·스레드·에픽·PR에서 `@Build`를 멘션하면 팀원 누구나 맥락을 더하거나 실행 중인 Cloud Agent를 조종할 수 있게 기본 동작을 바꾼 Cursor 업데이트다.",
+    "왜중요": "공유 공간에서 시작한 에이전트는 만든 사람 계정이 아니라 팀 소유 서비스 계정으로 돌고, 조종하는 사람의 인증·커밋 귀속·과금을 쓰며 승인 요청도 그 사람에게 비공개로 간다. 대신 멀티플레이어 에이전트는 개인 시크릿·개인 파일·개인 스킬을 더 이상 불러오지 않으므로, 이에 의존하던 워크플로는 팀·환경 수준 설정으로 옮겨야 한다. 설정의 Team Followups(공유 후속 요청)가 켜져 있어야 한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "스레드 내 멀티플레이어 steering, 즉시 응답·실시간 진행 상황, 짧은 응답과 관련 메시지에만 반응, 스레드 내 권한·확인 요청, 팀 소유 서비스 계정 실행, 조종자 기준 인증·귀속·과금",
+      "제약·가격": "개인 시크릿·파일·스킬 미로딩. 개인 self-hosted 머신·개인 환경·개인 전용 Cloud Agent 접근 제한 팀에서는 개인 계정으로 폴백. Automation·API 서비스 계정은 기존대로 팀 자격 증명·MCP 연결 사용",
+      "호환·요구사항": "Cloud Agents 설정의 Team Followups 활성화 필요. 같은 Cursor 팀 소속이며 저장소 접근 권한이 있는 팀원만 조회·조종 가능"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot CLI 1.0.122 — MCP `workspaceIndependent`·샌드박스 강제",
+    "제공자": "GitHub",
+    "출처": "GitHub github/copilot-cli",
+    "날짜": "2026-12-07",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@github/copilot"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/ed5d14c9da568562e380cfcd3ab7a2bec02aaf26f6a9f685225c1042acbf7e15/github/copilot-cli/releases/tag/v1.0.122",
+    "한줄정리": "MCP 설정에 `workspaceIndependent: true`를 넣어 로컬 MCP 서버 도구를 워크스페이스 간에 더 빨리 쓰게 하고, 조직이 샌드박스 강제를 조건으로만 allow-all 모드를 허용할 수 있게 한 GitHub Copilot CLI 업데이트다.",
+    "왜중요": "새 프롬프트가 백그라운드 서브에이전트의 셸 명령·권한 요청을 기다리지 않고, `/rewind`가 파일 변경을 해당 턴과 함께 묶어 되돌린다. `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES`로 로컬 OpenTelemetry 내보내기에 크기 기반 롤오버를 켤 수 있고(아카이브는 자동 삭제되지 않음), 내장 Browser Use가 0.3.0으로 올라갔다. 필수 managed-settings 갱신이 실패해도 정책상 제한된 동작은 계속 차단된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "조직 정책: 샌드박스 강제 시에만 allow-all 허용(외부 도구는 별도 승인), MCP `workspaceIndependent: true`, 백그라운드 서브에이전트에 막히지 않는 새 프롬프트, `/rewind` 파일 변경 턴 단위 유지, `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES`, Browser Use 0.3.0, plan mode 진입 시 plan 모델 적용 불가 경고, Copilot Fusion 등급 거부 시 폴백 사유 안내, 짧은 세션 ID로 `/resume`, MCP OAuth 토큰 처리 개선",
+      "제약·가격": "allow-all 샌드박스 강제는 조직 정책 설정",
+      "호환·요구사항": "npm `@github/copilot` 1.0.122 (2026-12-07T14:55Z 게시)"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Vercel MCP `open_sandbox_desktop` — 채팅 안에 Sandbox 데스크톱",
+    "제공자": "Vercel",
+    "출처": "Vercel 체인지로그",
+    "날짜": "2026-12-07",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client",
+    "관련링크": [
+      {
+        "라벨": "Vercel MCP 문서",
+        "url": "https://vercel.com/docs/agent-resources/vercel-mcp"
+      },
+      {
+        "라벨": "screen-relay 레포",
+        "url": "https://github.com/vercel-labs/screen-relay"
+      },
+      {
+        "라벨": "데스크톱 스트리밍 문서",
+        "url": "https://vercel.com/docs/sandbox/examples/desktop-streaming"
+      }
+    ],
+    "한줄정리": "Vercel 공식 MCP 서버가 `open_sandbox_desktop` 도구로 Vercel Sandbox의 라이브 데스크톱을 채팅 클라이언트 안에 MCP App으로 띄우고, 오픈소스 screen-relay로 같은 데스크톱을 브라우저로도 스트리밍할 수 있게 됐다.",
+    "왜중요": "사용자가 마우스·키보드로 데스크톱을 직접 조작하는 동안 에이전트가 같은 화면에서 스크린샷·클릭·입력·명령 실행을 해, 핸드오프 없이 컴퓨터 사용 작업을 함께 할 수 있다. 채팅 스레드마다 자체 데스크톱이 생기고, 멈춰도 파일이 유지되며 닫으면 데스크톱과 파일이 삭제된다. 채팅 클라이언트가 MCP Apps를 지원해야 하고, 데스크톱이 도는 동안 Vercel Sandbox 요금이 붙는다.",
+    "써보기": "npx add-mcp https://mcp.vercel.com\nsandbox login\nsandbox create --name desktop --timeout 30m -p 8080 --image vercel-labs/screen-relay/sandbox-desktop:latest\nsandbox exec desktop -- screen-relay up -d --public $(sandbox domain desktop 8080)",
+    "세부": {
+      "핵심 변경점": "Vercel MCP `open_sandbox_desktop` 도구(MCP App 렌더링), screen-relay 이미지 기반 Sandbox 데스크톱 브라우저 스트리밍(뷰어 링크에 접근 토큰 포함), 뷰어의 Release control/Take control로 에이전트에 제어권 이양, `screen-relay run`으로 앱 실행",
+      "제약·가격": "Vercel Sandbox 요금 적용. 뷰어 링크를 가진 누구나 데스크톱을 보고 조작할 수 있으므로 비공개 유지. 입력 제어는 한 번에 한 뷰어 또는 에이전트",
+      "호환·요구사항": "Sandbox CLI 4.12.0 이상, MCP Apps 지원 채팅 클라이언트, 뷰어는 Chrome·Edge·Safari. `uvx screen-relay` PyPI 런처도 Node.js 22 이상 필요"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Google 장기 시뮬레이션 평가 — 가상 시계와 판정 에이전트 스킬",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-07",
+    "날짜근거": "발행일",
+    "신호": "공식 엔지니어링 블로그",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/",
+    "관련링크": [],
+    "이미지": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/cover_image.2e16d0ba.fill-1200x600.png",
+    "한줄정리": "Google Health Coach 에이전트를 몇 주~몇 달 동안 시뮬레이션 사용자와 돌려 보고, 기간 전체를 판정 에이전트로 채점하는 평가 방법을 소개한 글.",
+    "왜중요": "메시지 하나나 짧은 대화만 채점하는 평가로는 놓치는 문제를 잡는다. 예전 대화를 잊거나, 반대로 안 좋았던 한 주를 계속 기억하거나, 알림을 엉뚱한 때 보내는 문제는 며칠~몇 주가 지나야 드러난다. 실서비스 코드(프롬프트·메모리·툴)를 그대로 쓰고 시스템 시계만 가상 시계로 바꾸며, 매 스텝 스냅샷을 남겨 40일째 생긴 오류도 바로 앞 시점부터 다시 돌려 볼 수 있다. 코드나 도구는 공개하지 않았고 설계만 설명한다.",
+    "세부": {
+      "핵심 변경점": "가상 시계가 워치 동기화·코치 메시지·사용자 답장 같은 다음 이벤트로 건너뛰어 한 주 분량을 몇 분 만에 재생한다. 코치와 시뮬레이션 사용자 사이에 정보 장벽을 둬서, 코치는 채팅이나 워치 데이터로만 사용자 상태를 알 수 있다. 사용자의 몸과 마음 상태는 스포츠과학·심리학 연구를 바탕으로 코드에서 추적한다. 생활 이벤트(마라톤, 시차가 큰 2주 여행, 독감 등)는 평이한 영어로 적으면 타임라인 일정으로 바뀐다. 판정자는 agent skill로 묶었다. 전체 로그를 한 프롬프트에 넣지 않고, 압축한 턴 인덱스를 훑다가 필요한 구간의 로그만 연다. 기준은 PM·엔지니어가 쓴 Markdown 가이드이며, 제품 소스는 읽지 않는다. 그 시점까지의 기록만 근거로 쓰고(no-hindsight), 모든 지적에 해당 메시지와 툴 호출을 인용해야 한다. 시뮬레이션 사용자가 일관됐는지는 별도 패스로 검사한다.",
+      "제약·가격": "코드·데이터 미공개. 글에 따르면 LLM 페르소나가 가끔 자기모순을 보이고, 코드로 추적하는 상태도 실제 생활의 복잡함을 근사할 뿐이다.",
+      "호환·요구사항": "Google은 판정 스킬을 Antigravity에서 돌리며, 파일 검색·읽기가 되는 다른 에이전트 환경에서도 같은 방식이 된다고 밝혔다."
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "UnderPar — 문제당 $3 상한 하네스의 델타 프롬프트·예산 장부",
+    "제공자": "커뮤니티(Xinyu Guo 외)",
+    "출처": "arXiv cs.AI",
+    "날짜": "2026-12-07",
+    "날짜근거": "공개일",
+    "신호": "arXiv 12-07 신규 목록 · 코드 공개(MIT)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.07926",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Xinyu-XC/underpar"
+      }
+    ],
+    "한줄정리": "Lean 4 증명을 짧고 싸게 다듬는 대회용 에이전트 하네스. 문제당 US$3 예산 안에서 Claude Opus 5.5 에이전트 3개를 돌리며, 델타 프롬프트·모델 없는 규칙 탐색·예산 장부를 쓴다.",
+    "왜중요": "델타 대화는 한 세션을 하나의 캐시 대화로 유지하고 이후 턴에는 새 정보만 덧붙이는 방식이다. 같은 47문제를 두 번 돌려 비교했더니 호출당 입력 토큰은 24% 많았지만 평균 입력 비용은 약 10% 낮았다. 표준 요금으로 청구된 미캐시 입력은 호출당 5,793에서 175 토큰으로 줄었다. 모델을 부르지 않는 규칙 기반 편집 탐색만으로도 평균 점수가 33.2에서 39.8로 올랐다. 호출을 보내기 전에 최대 비용을 예약하는 장부 방식은 비용 상한이 있는 다른 에이전트에도 옮겨 쓸 만하다. 다만 그대로 재현하려면 Lean 트리 약 100GB와 OpenRouter 키가 필요하다.",
+    "써보기": "python3.13 -m venv .venv && .venv/bin/pip install -r requirements.lock -e .\ncp env.example.sh env.sh\nsource env.sh\npython scripts/setup_trees.py --dest /path/to/lean_sources\nscripts/run.sh",
+    "세부": {
+      "핵심 변경점": "델타 프롬프트에서는 마지막 메시지에 캐시 표시를 달고, 이전 thinking은 다시 보내지 않는다. 예산 장부는 호출 전에 '프롬프트 바이트 × 최고 입력 단가 + max_tokens × 출력 단가'를 예약한다. 남은 예산에 맞지 않는 호출은 보내지 않고, 상한 근처에서는 `--fit-output 6000`으로 max_tokens를 줄인다. 응답 뒤에는 OpenRouter 청구액(`usage.cost`)과 정가 중 큰 값으로 정산한다. 에이전트 3개(speed·length·local)가 최대 8세션 × 14턴을 돌며, 시작 증명이 2000토큰 이상이면 medium effort, 나머지는 high effort로 돌린다. 리더보드 합산 점수는 84.71%.",
+      "제약·가격": "모델은 `anthropic/claude-opus-5.5` 하나, OpenRouter Messages 엔드포인트만 쓴다. 고정 단가(100만 토큰당)는 입력 $4, 출력 $20, 캐시 쓰기 $5, 캐시 읽기 $0.20.",
+      "호환·요구사항": "Linux x86_64, Python 3.13, elan 4.2.4. Lean 트리는 고정 커밋으로 받으며 수 시간이 걸리고 약 100GB가 필요하다. 벤치마크는 Lean Refactor Arena HF Space에서 받는다."
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "모델·API",
     "태그": "오픈소스",
     "제목": "Qwen4-35B-A3B GSQ-RCO — 텐서별 혼합 정밀도 저비트 GGUF",
     "제공자": "커뮤니티(ISTA-DASLab)",
@@ -62,6 +326,59 @@
     "수집일": "2026-12-07"
   },
   {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Basic Memory 1.1 — 스킬 over MCP·읽기 전용 모드·프로젝트 간 이동",
+    "제공자": "Basic Machines (basicmachines-co)",
+    "출처": "GitHub basicmachines-co/basic-memory",
+    "날짜": "2026-12-06",
+    "날짜근거": "릴리스일",
+    "신호": "PyPI·MCP 레지스트리 등재(1.1.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/basicmachines-co/basic-memory/releases/tag/v1.1.0",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/basicmachines-co/basic-memory/blob/main/CHANGELOG.md"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/basic-memory/1.1.0/"
+      }
+    ],
+    "한줄정리": "로컬 Markdown 노트를 지식 그래프로 쓰는 메모리 MCP 서버 Basic Memory가 1.1.0에서 MCP 도구를 한 작업당 하나로 나누고, 스킬 over MCP·읽기 전용 모드·프로젝트 간 이동을 추가했다.",
+    "왜중요": "번들 `memory-*` 스킬을 `skill://<name>/SKILL.md` 리소스로 제공하고 MCP 스킬 확장(SEP-2640)을 지원해, 지원 클라이언트가 스킬을 목록화·로드할 수 있다. `read_only`(`BASIC_MEMORY_READ_ONLY=true`)를 켜면 쓰기·삭제 도구가 숨겨져 에이전트에 메모리를 읽기 전용으로만 열어 줄 수 있다. `bm_project`·`bm_schema`가 각각 세 도구로 쪼개지고 별칭 없이 제거되는 등 호환성 변경이 있으므로, 업그레이드 후 MCP 클라이언트를 재시작하고 허용 목록·훅을 고쳐야 한다.",
+    "써보기": "uv tool install basic-memory\nclaude mcp add basic-memory -- uvx basic-memory mcp\nbm man tools-migration",
+    "세부": {
+      "핵심 변경점": "`bm_move(..., destination_project=\"research\")`로 노트·폴더를 다른 프로젝트로 이동, `type: skill` 노트를 `skill://<project>/<name>/SKILL.md`로 제공(기본 꺼짐, `bm project skills <project>`로 켬), 읽기 전용 모드, `bm_read` 줄 범위 읽기, CJK 등 공백 없는 문자 전문 검색 재시도, `semantic_embedding_timeout`(기본 30 s)",
+      "제약·가격": "로컬 설치는 AGPL v3 오픈소스. 클라우드 플랜은 별도 유료($19/mo부터)",
+      "호환·요구사항": "Python 3.12+. 호환성 변경: `bm_project`→`bm_project_list`·`bm_project_create`·`bm_recent`, `bm_schema`→`bm_schema_validate`·`bm_schema_infer`·`bm_schema_diff`, `memory://ai_assistant_guide` 리소스·노트 포맷팅 기능 제거, LiteLLM은 `basic-memory[litellm]` 옵션 extra로 분리, Claude Code 플러그인 `/basic-memory:bm-setup`→`/basic-memory:bm-claude-code-setup`. 1.1부터 자동 업데이트는 패치 릴리스만"
+    },
+    "수집일": "2026-12-08"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "MedGemma 2 로컬 Mac 앱 구축기 — Ollama `tools`·`format` 분리",
+    "제공자": "커뮤니티(Ashutosh)",
+    "출처": "ashutoshai.com",
+    "날짜": "2026-12-06",
+    "날짜근거": "주목일",
+    "신호": "HN 248pt · GeekNews 게재",
+    "하이라이트": false,
+    "링크": "https://ashutoshai.com/showcase/guides/local-family-medical-companion",
+    "관련링크": [],
+    "이미지": "https://ashutoshai.com/showcase/media/guides/local-family-medical-companion/og.jpg",
+    "한줄정리": "Apple Silicon Mac에서 Google MedGemma 2를 로컬 Ollama로 오프라인 실행해, 가족의 검사 결과 PDF·스캔을 정리하는 앱(KinDesk)을 만드는 7장짜리 가이드.",
+    "왜중요": "무료로 공개된 1장에 로컬 LLM 앱의 실전 함정 두 가지가 나온다. 첫째, 같은 Ollama `/api/chat` 호출에 `tools`와 JSON `format`을 함께 넣으면 디코딩이 충돌해 툴 호출이 조용히 빠지거나 JSON이 깨진다. 그래서 추출용 호출과 툴 호출을 코드 차원에서 분리한다. 둘째, Linux식 `RLIMIT_AS` 샌드박스를 macOS에 그대로 옮기면 python3가 시작하자마자 죽는다. 이 경우 AST 허용목록과 Seatbelt(`sandbox-exec`)로 대체한다. Mac 메모리 크기별 모델 선택 표도 있다. 2~7장은 이메일 등록 후 열람할 수 있고, 저자는 진단용 의료기기가 아니라고 명시한다.",
+    "세부": {
+      "핵심 변경점": "구성은 FastAPI + SQLite FTS5 백엔드(127.0.0.1 바인딩, 세션별 `X-KinDesk-Token` 헤더), 외부 요청 없는 로컬 React 19 UI, swiftc로 컴파일한 단일 Swift WKWebView 앱(2MB 미만)이다. 가족 구성원 분리는 서버에서 강제하며, LLM 툴은 member_id 인자를 받지 않는다.",
+      "제약·가격": "발행은 2026-12-04, HN 첫 제출은 12-06. 2~7장은 이메일 등록이 필요하고 열람 기간은 90일이다. MedGemma 2는 Google HAI-DEF 이용약관을 따른다(비진단 개발자 모델).",
+      "호환·요구사항": "12–16GB Mac은 `medgemma2:e4b`, 24–32GB는 `medgemma2:26b`(Q4 양자화 MoE), 64–128GB는 `medgemma2:26b-mlx-bf16`. 설정은 `num_ctx: 32768`, `keep_alive: \"30m\"`."
+    },
+    "수집일": "2026-12-08"
+  },
+  {
     "섹션": "기법·연구",
     "태그": "실전팁",
     "제목": "에이전트 메모리의 쓴 교훈 — 원시 이벤트 로그를 SQL·FTS5로 검색",
@@ -92,6 +409,28 @@
       "호환·요구사항": "재현 레포는 Bun(>=1.4.0)과 uv(Python 3.11+) 필요"
     },
     "수집일": "2026-12-07"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "LLM 허니팟 4주 기록 — 노출된 Ollama·vLLM·LiteLLM에 온 공격",
+    "제공자": "커뮤니티(Vectoral)",
+    "출처": "Vectoral 블로그",
+    "날짜": "2026-12-06",
+    "날짜근거": "주목일",
+    "신호": "HN 114pt",
+    "하이라이트": false,
+    "링크": "https://vectoral.com/blog/llm-honeypot-network",
+    "관련링크": [],
+    "이미지": "https://cdn.sanity.io/images/s4bbaney/production/d1d71bff82891b61a48d5b61fa62a2acbe4ce7a3-2000x800.png?w=1200&h=630&fit=crop&auto=format",
+    "한줄정리": "인증 없이 열린 것처럼 꾸민 LiteLLM·vLLM·Ollama 미끼 서버를 4주간 운영하며 들어온 요청 426,832건(11,312개 IP)을 분류한 글.",
+    "왜중요": "첫 악성 요청은 5시간 안에 도착했다. 요청의 76.5%는 모델 목록·버전·헬스 체크 같은 정찰이었고, 7.5%는 .env·.git/config·클라우드 자격 증명 같은 비밀 탐색, 1.4%는 MCP·에이전트 툴 서버 탐색이었다. 인증 없는 Ollama 관리 라우트로 /etc/shadow 같은 시스템 파일을 바탕으로 모델을 만들려는 시도와, 서빙 중인 모델을 바꿔치기하려는 시도도 있었다. 모델이 바뀌면 응답을 조작해 툴 호출을 바꿀 수 있다. 로컬 추론 서버를 외부에 열어 둔다면 인증부터 걸어야 한다는 근거 자료다.",
+    "세부": {
+      "핵심 변경점": "요청 분류: 정찰 76.5%, 비밀·설정 파일 탐색 7.5%, 다른 소프트웨어 대상 익스플로잇·프록시 시도 6.4%, 무단 모델 사용 5.8%, 탈옥·프롬프트 추출 1.8%, MCP·에이전트 툴 서버 탐색 1.4%, 모델·관리 라우트 변조 0.7%. 탈옥 시도는 약 33개 IP에서 왔다.",
+      "제약·가격": "발행은 2026-12-05, HN에는 12-05에 3pt로 처음 제출됐다가 12-06에 114pt를 받았다. 전체 데이터셋은 작성자에게 문의해야 받을 수 있다.",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-12-08"
   },
   {
     "섹션": "도구·에이전트",
