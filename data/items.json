@@ -2,6 +2,413 @@
   {
     "섹션": "모델·API",
     "태그": "신규출시",
+    "제목": "Nano Banana 3 — 레이어 분해·투명 배경 되는 Google 이미지 모델",
+    "제공자": "Google",
+    "출처": "Google 블로그 · Gemini API 체인지로그",
+    "날짜": "2026-12-08",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 223pt",
+    "하이라이트": true,
+    "링크": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "관련링크": [
+      {
+        "라벨": "모델 문서",
+        "url": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3"
+      },
+      {
+        "라벨": "이미지 생성 가이드",
+        "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+      },
+      {
+        "라벨": "가격",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3"
+      }
+    ],
+    "이미지": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png",
+    "한줄정리": "Google의 새 이미지 생성·편집 모델로, Gemini API 유료 티어에 `gemini-nano-banana-3`로 정식(GA) 출시됐다.",
+    "왜중요": "이미지를 3~6개 레이어로 분해하고, 객체를 투명 PNG로 잘라내고, 바이너리 마스크 영역만 편집하는 기능이 API 파라미터로 들어와 디자인 자산 파이프라인을 모델 호출만으로 꾸릴 수 있다. 편집 가능한 `image/svg+xml` 출력과 2K·4K·8K 업스케일, 깊이·표면 법선 맵 생성도 지원한다. 무료 티어는 없고 이미지 출력은 1M 토큰당 $30.00(1K 이미지 약 $0.0336, 8K 약 $0.3402)이며, 기존 `gemini-nano-banana-2.1`은 종료 일정 없이 유지된다.",
+    "써보기": "from google import genai\nfrom PIL import Image\nimport base64\n\nclient = genai.Client()\n\ninteraction = client.interactions.create(\n    model=\"gemini-nano-banana-3\",\n    input=\"Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme\",\n)\n\nwith open(\"generated_image.png\", \"wb\") as f:\n    f.write(base64.b64decode(interaction.output_image.data))",
+    "세부": {
+      "핵심 변경점": "네이티브 알파 투명도(`response_format.background`: auto·opaque·transparent), 3~6개 풀캔버스 레이어 분해, 단일·다중 객체 세그멘테이션, 밀집 인스턴스 분할·메트릭 깊이·3D 표면 법선 맵, 2K·4K·8K 직접 업샘플링, 레이어드 SVG 생성, 하드 마스크 편집, Google 웹·이미지 검색 그라운딩, thinking 레벨(minimal·medium 기본·high)",
+      "제약·가격": "유료 티어 전용(무료 티어 없음). 입력 1M 토큰당 $1.50, 텍스트·thinking 출력 $7.50, 이미지 출력 $30.00. 생성·편집 이미지에 SynthID 워터마크와 C2PA Content Credentials 포함",
+      "호환·요구사항": "Interactions API와 `generateContent` 모두 지원. 입력 토큰 한도 131,072, 출력 65,536. Batch API 지원, 함수 호출·구조화 출력·컨텍스트 캐싱 미지원. Google AI Studio·Antigravity·Adobe·Figma Weave·Comfy 등에서도 사용 가능"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Meta Muse Ember 1.1 — 작업당 비용 절반, 장문 할증 없앤 소형 모델",
+    "제공자": "Meta",
+    "출처": "Meta Superintelligence Labs 연구 블로그",
+    "날짜": "2026-12-08",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · OpenRouter 등록",
+    "하이라이트": false,
+    "링크": "https://research.meta.ai/blog/muse-ember-1-1",
+    "관련링크": [
+      {
+        "라벨": "OpenRouter",
+        "url": "https://openrouter.ai/meta/muse-ember-1.1:free"
+      }
+    ],
+    "이미지": "https://research.meta.ai/articles/muse-ember-1-1/social/muse-ember-1-1-social-v1.jpg",
+    "한줄정리": "Meta의 소형 실행용 모델 Muse Ember 후속판으로, Meta Model API에서 `muse-ember-1.1`로 바로 쓸 수 있다.",
+    "왜중요": "Meta는 에이전트·코딩·멀티모달 성능을 올리면서 작업당 비용은 약 절반으로 줄였다고 밝혔고, Terminal-Bench 4.1-AA는 41.9에서 54.0으로 올랐다. 큰 모델이 계획하고 Ember가 반복 하위 작업을 맡는 서브에이전트 구성에 맞춘 모델이다. 12월 15일까지 무료이고 이후 입력 1M 토큰당 $0.07, 출력 $0.35로 1.0보다 30% 낮으며, 캐시 입력 읽기는 50% 인하되고 긴 프롬프트 할증이 없다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "아키텍처 효율 개선으로 256K 컨텍스트에서의 생성 토큰당 비용이 1.0의 48K 수준. AutomationBench-AA 42.2, OSWorld 2.1 75.7(partial), Artificial Analysis Index 41(1.0은 36). FrontierCode 2.0.1-AA는 Claude Haiku 5.5(34.9)보다 낮은 29.7",
+      "제약·가격": "12월 15일까지 무료, 이후 입력 $0.07·출력 $0.35 (1M 토큰당), 신규 입출력 30% 인하, 캐시 입력 읽기 50% 인하, 장문 할증 제거",
+      "호환·요구사항": "Muse Code, Meta Model API(`muse-ember-1.1`), Google Cloud·Cloudflare·Oracle·OpenCode·OpenRouter·Vercel·Box에서 제공"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.339 — Code Mode `/fork`·계정 전환 확인 프롬프트",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "Agent SDK 0.3.339",
+        "url": "https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+      }
+    ],
+    "한줄정리": "Claude Code 2.1.339는 Bedrock·Vertex·Foundry의 `/model`에 Haiku 5.5를 추가하고, Code Mode에서 Remote Control·`/background`·`/fork`를 쓸 수 있게 한 릴리스다.",
+    "왜중요": "대화가 시작할 때와 다른 계정·조직으로 이어지려 하면 터미널에서 먼저 묻고(종료·로그인 변경·사본으로 계속), `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`로 이 대화상자를 끌 수 있다. auto mode 내장 안전 검사가 종료된다는 경고가 추가됐고, 검사를 돌릴 수 없을 때 거부하는 대신 묻는 경우가 늘었다. 모든 플랫폼 바이너리가 AOT 컴파일로 바뀌어 Linux·macOS에서는 스택 한도 540 KB 이상이 필요하고, Linux에서는 `vm.overcommit_memory=2` 등의 환경에서 시작이 실패할 수 있다.",
+    "써보기": "npm install -g @anthropic-ai/claude-code\nclaude --version",
+    "세부": {
+      "핵심 변경점": "`/plugin install <name>@<marketplace>`가 상세 화면 없이 바로 user scope로 설치, 열린 세션이 새로 설치한 플러그인을 자동 로드. Remote Control 세션에서 실행 중 명령의 실시간 출력 보기. Mods의 `$.model.complete`·`$.model.stream`에 messages·tools·`from` 옵션 추가. 작업 직후 worktree가 삭제되던 문제, CRLF/LF 혼합 파일을 Edit가 전부 바꾸던 문제 수정. Agent SDK(TypeScript) 0.3.339는 auto mode 검사를 쓸 수 없을 때 `canUseTool`로 넘기는 `askWhenAutoModeCannotCheck` 옵션 추가",
+      "제약·가격": "Remote Control은 기본으로 켜기 전에 터미널에서 묻도록 변경(관리자는 `remoteControlAtStartup`로 켤 수 있음)",
+      "호환·요구사항": "Linux·macOS 스택 한도 540 KB 이상. Linux에서 `vm.overcommit_memory=2`, 7 GB 미만 일부 `ulimit -d`, Rosetta 하 x64(캐시 켬)에서는 시작 실패 가능"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Droid 1.29.0 — 서브에이전트 `SubagentStop` 훅·기준 커밋 리뷰 지침",
+    "제공자": "Factory",
+    "출처": "Factory 체인지로그",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://www.npmjs.com/package/droid/v/1.29.0",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://docs.factory.com/changelog/release-notes"
+      },
+      {
+        "라벨": "droid-sdk npm",
+        "url": "https://www.npmjs.com/package/@factory/droid-sdk"
+      }
+    ],
+    "한줄정리": "Factory Droid CLI·데스크톱 1.29.0은 서브에이전트가 자기 턴이 끝날 때 `Stop` 대신 `SubagentStop` 훅을 실행하게 하고, CI 리뷰가 신뢰된 기준(base) 커밋에서 리뷰 지침을 읽을 수 있게 했다.",
+    "왜중요": "같은 날 나온 TypeScript SDK 0.12.0은 `@factory/droid-sdk/node`로 연 세션이 각자 `droid exec` 프로세스를 띄우는 대신 프로세스당 droid 하나를 공유하도록 바뀌어 세션 옵션·결과·오류 클래스가 달라졌다. `@factory/droid-sdk/exec`는 deprecated지만 최소 2027-03-01까지 유지돼 0.11 기반 코드를 당분간 돌릴 수 있다. 사설·인트라넷 주소 fetch는 긴 대기 없이 바로 실패한다.",
+    "써보기": "npm install -g droid",
+    "세부": {
+      "핵심 변경점": "CI 리뷰가 신뢰된 base 커밋에서 리뷰 지침 로드. 서브에이전트 턴 종료 시 `SubagentStop` 훅 실행. 컴퓨터에 SSH 키 설치는 소유자만 가능, Slack 토큰을 명령 출력·트랜스크립트·로그에서 전부 마스킹",
+      "제약·가격": "",
+      "호환·요구사항": "TypeScript SDK 0.12.0은 droid 1.0.0 이상에 연결. 마이그레이션 가이드는 Factory 문서의 TypeScript SDK 0.12 migration guide"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot CLI 1.0.123 — 프로그래매틱 도구 호출 옵트인·스킬 예산 경고",
+    "제공자": "GitHub",
+    "출처": "GitHub github/copilot-cli",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/github/copilot-cli/releases/tag/v1.0.123",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@github/copilot"
+      }
+    ],
+    "한줄정리": "GitHub Copilot CLI 1.0.123은 `/settings`에서 프로그래매틱 도구 호출(programmatic tool calling)을 켤 수 있게 하고, 스킬 정보가 프롬프트 예산을 넘어 잘리면 경고하는 릴리스다.",
+    "왜중요": "프로그래매틱 도구 호출은 기본 꺼짐이며 켠 뒤 Copilot CLI를 재시작해야 적용된다. 스킬 설명이 예산 초과로 줄거나 빠지면 `SKILL_CHAR_BUDGET`으로 한도를 조정하라고 안내해, 스킬을 많이 쓰는 환경에서 누락을 알아챌 수 있다. 폴더 신뢰 후 자동 MCP 재로드가 설정이 바뀌지 않은 실패 서버를 다시 시도하지 않고, 내부 세션 파일 접근에도 일반 권한 검사를 적용한다.",
+    "써보기": "npm install -g @github/copilot\n# 실행 후 /settings 에서 programmatic tool calling을 켜고 재시작",
+    "세부": {
+      "핵심 변경점": "메인 대화를 조종해도 서브에이전트가 셸 명령 완료를 계속 기다림. `/model` 선택기에서 활성 컨텍스트 창을 굵게 표시. 호스트 모드·세션 공유·SDK 호스트가 출력 폭주로 오프라인되던 문제 수정. `copilot -p` 출력에 실패한 도구 호출과 오류 메시지 표시",
+      "제약·가격": "프로그래매틱 도구 호출은 옵트인(기본 꺼짐)",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.5.26 — ACP의 MCP 도구 지연 로딩·`/credentials`",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.26",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google-antigravity/antigravity-cli"
+      }
+    ],
+    "한줄정리": "Google Antigravity CLI 1.5.26은 `agy acp`에서 클라이언트가 설정한 MCP 서버 도구를 기본적으로 `call_mcp_tool`로 지연 로딩하고, `--remote-agent` 세션에 `/credentials` 명령을 추가한 릴리스다.",
+    "왜중요": "이전에는 큰 MCP 서버를 붙이면 모든 도구 스키마가 프롬프트에 올라가 예산을 넘고 세션 중 도구가 빠질 수 있었다. 기본 단일 프로세스 모드의 `agy acp`도 HTTP MCP 서버(`mcpCapabilities.http`)를 지원해, ACP로 붙인 에디터에서 원격 MCP를 쓰기 쉬워졌다. 클라이언트가 준 MCP 환경 변수·HTTP 헤더·토큰이 저장된 대화와 포크에 남던 문제도 고쳤다.",
+    "써보기": "curl -fsSL https://antigravity.google/cli/install.sh | bash\n# --remote-agent 세션에서\n/credentials list",
+    "세부": {
+      "핵심 변경점": "즉시 스키마가 필요한 서버는 `_meta.antigravity.eagerMcpServers`, `_meta.antigravity.forceAllToolsEager`, 도구별 `_meta[\"antigravity/alwaysLoad\"]`로 옵트인. `/credentials`(별칭 `/creds`)로 클라우드 자격 증명을 마스킹 패널에서 추가·교체·삭제. `/resume`·`@conversation:`에서 원격 대화 검색. `run_workflow` Python 스크립트의 `agent()` 핸들에 `conversation_id` 속성 추가. 모델 스트림 유휴 타임아웃을 10분에서 5분으로 되돌림",
+      "제약·가격": "",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Microsoft Agent Framework 1.27.0 — 셸·체크포인트 경로 강화(파괴적 변경)",
+    "제공자": "Microsoft",
+    "출처": "GitHub microsoft/agent-framework",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/agent-framework/"
+      }
+    ],
+    "한줄정리": "Microsoft Agent Framework Python 1.27.0은 MCP 서버의 정보 흐름 레이블을 생성된 도구 결과에 보존하고, 셸·Docker 실행 경로와 체크포인트 ID 검증을 엄격하게 바꾼 릴리스다.",
+    "왜중요": "셸·Docker 런타임은 전체 경로를 요구하고 상대 PATH 항목을 거부하며, `confine_workdir`가 `disable_workdir_reset_on_each_call`로 바뀌어 기존 코드 수정이 필요하다. `FileCheckpointStorage`는 절대·루트·드라이브 접두 ID를 거부하므로 `./Round-A` 같은 상대 ID를 써야 한다. agent-framework-monty는 게스트 코드를 워커 프로세스에서 돌리고 기본 30초 실행 제한을 두며, Freehand에서 영감을 받은 하네스 예제도 추가됐다.",
+    "써보기": "pip install agent-framework",
+    "세부": {
+      "핵심 변경점": "MCP information-flow 레이블을 재시도·영속화·재생 간에도 유지. hosting 패키지들은 MCP 실패 시 예외 텍스트 대신 고정 문구의 오류 결과 반환. Foundry Models 임베딩을 OpenAI 호환 경로로 이동하고 Cohere 멀티모달 임베딩 클라이언트 추가. MCP 재로드 성공 시 보존된 도구 설명·스키마 갱신",
+      "제약·가격": "",
+      "호환·요구사항": "[BREAKING] `shell`, `AGENT_FRAMEWORK_SHELL`, `DockerShellTool(docker_binary=...)`에 전체 경로 필요. 더 긴 monty 제한은 `resource_limits={\"max_feed_duration_secs\": <seconds>}`. Hyperlight SDK 0.10.x 필요. 이전 버전으로 체크포인트된 declarative 외부 입력 대기 실행은 재개 불가"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Bright Data MCP 5.0 — 공식 SDK v2 전환, Marketplace 데이터셋 질의 도구",
+    "제공자": "Bright Data",
+    "출처": "GitHub brightdata/brightdata-mcp",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · npm `@brightdata/mcp` 5.0.0 · MCP 레지스트리 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/brightdata/brightdata-mcp/releases/tag/v5.0.0",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/brightdata/brightdata-mcp/blob/main/CHANGELOG.md"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@brightdata/mcp"
+      }
+    ],
+    "한줄정리": "웹 검색·수집용 Bright Data MCP 서버 5.0.0으로, fastmcp 대신 공식 MCP TypeScript SDK v2 위에서 돌고 Marketplace 데이터셋을 필드 값으로 걸러 받는 `list_marketplace_datasets`·`query_dataset`·`collect_dataset`이 추가됐다.",
+    "왜중요": "새 프로토콜(2026-07-28)과 현행(2025-11-25)을 stdio로 함께 지원하며 클라이언트 설정은 그대로다. 데이터셋 도구는 미리 수집된 레코드를 정확한 필터로 가져오며, `query_dataset`이 작업을 시작하고 `collect_dataset`이 호출당 최대 45초 기다린다(레코드마다 과금). 깨지는 변경이 있다: Node.js 20 이상 필요, `session_stats` 삭제, `scrape_as_markdown` 별칭 삭제(`web_fetch` 사용).",
+    "써보기": "claude mcp add --transport http brightdata \"https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN\"\n# 로컬 실행\nnpx @brightdata/mcp",
+    "세부": {
+      "핵심 변경점": "공식 SDK v2(`@modelcontextprotocol/server` 2.4.0) 기반, 데이터셋 질의 도구 3종, `list_dataset_fields`가 모든 Marketplace 데이터셋 ID 지원, 40,000자 초과 결과는 비공개 임시 파일로 저장",
+      "제약·가격": "계정당 매월 5,000건 무료 요청. 데이터셋 레코드는 건별 과금, 필터 API는 분당 5회",
+      "호환·요구사항": "Node.js 20 이상, zod 4, 도구 입력 스키마는 JSON Schema 2020-12. `TOOLS=scrape_as_markdown`은 더 이상 도구를 켜지 않음. Dockerfile·smithery.yaml 제거"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Grafana MCP 2.6.0 — 데이터 소스 차트를 MCP App으로 그리고 대시보드에 저장",
+    "제공자": "Grafana Labs",
+    "출처": "GitHub grafana/mcp-grafana",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · MCP 레지스트리 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/grafana/mcp-grafana/releases/tag/v2.6.0",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/grafana/mcp-grafana/blob/main/CHANGELOG.md"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/grafana/mcp-grafana"
+      }
+    ],
+    "한줄정리": "Grafana 공식 MCP 서버 2.6.0으로, MCP Apps를 지원하는 클라이언트에서 여러 데이터 소스의 인터랙티브 차트를 그리고 `save_chart`로 대시보드·노트북에 저장하는 기능이 기본으로 켜졌다.",
+    "왜중요": "채팅에서 메트릭을 차트로 탐색한 뒤 그대로 새 대시보드나 기존 대시보드에 저장할 수 있어, 관측 데이터 조회가 대화 안에서 끝난다. 기본 차트 도구가 쓰기 가능·잠재적 파괴적 동작으로 표시돼 클라이언트 권한 확인이 늘 수 있으며, 원치 않으면 `--disable-dsquery`로 끈다. Error Tracking 프로젝트·오류·소스맵을 다루는 옵트인 `errortracking` 카테고리, 호출자 권한에 맞춰 도구 목록을 거르는 `--filter-tools-by-permissions`, 서버 인증 토큰 다중 설정(무중단 교체)도 추가됐다.",
+    "써보기": "uvx mcp-grafana",
+    "세부": {
+      "핵심 변경점": "`dsquery` 기본 활성화와 `save_chart` 노출, 노트북 저장, Git Sync 관리 대시보드 저장(`ref` 지정), `errortracking` 카테고리, `--filter-tools-by-permissions`, `--server-auth-token` 다중 값",
+      "제약·가격": "저장에는 쓰기 권한 필요, 노트북 저장은 노트북 도구 활성화 필요. `--prometheus-enforced-matchers` 사용 시 암묵적 기본 카테고리에서는 `dsquery`가 꺼진 채 유지",
+      "호환·요구사항": "차트는 MCP Apps 지원 클라이언트에서 표시. 보안: on-behalf-of 토큰이 해당 요청에만 쓰이도록 수정. 릴리스 바이너리는 Go 1.27.4로 빌드"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "MCP TypeScript SDK 2.5 — OpenTelemetry 추적·확장 API·출력 타입 검사",
+    "제공자": "Model Context Protocol",
+    "출처": "GitHub modelcontextprotocol/typescript-sdk",
+    "날짜": "2026-12-08",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @modelcontextprotocol/server·client 2.5.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/%40modelcontextprotocol%2Fserver%402.5.0",
+    "관련링크": [
+      {
+        "라벨": "OpenTelemetry 문서",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/advanced/opentelemetry.md"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@modelcontextprotocol/server"
+      }
+    ],
+    "한줄정리": "공식 MCP TypeScript SDK v2의 `@modelcontextprotocol/server`·`client` 2.5.0으로, `openTelemetry: true` 옵션 하나로 모든 MCP 요청·알림에 OpenTelemetry 스팬과 지연 히스토그램을 남긴다.",
+    "왜중요": "`Client`·`Server`·`McpServer`가 MCP용 OpenTelemetry 시맨틱 컨벤션을 따라 스팬과 `mcp.client.operation.duration`/`mcp.server.operation.duration` 히스토그램을 내고, W3C 트레이스 컨텍스트를 `params._meta`로 전파(SEP-414)해 에이전트→MCP 서버 호출을 한 트레이스로 묶을 수 있다. 기본값은 꺼짐이라 업그레이드만으로는 바뀌는 것이 없고, Sentry의 `McpServer` 통합처럼 이미 MCP를 추적 중이면 중복 스팬을 피하라고 안내한다. 이 밖에 실험적 서버·클라이언트 확장 API(`{ id, setup(ctx) }`), `outputSchema` 기준 도구 결과 타입 검사, SDK 로그를 사용자 로거로 보내는 `logger` 옵션이 추가됐다.",
+    "써보기": "npm install @modelcontextprotocol/server\nnpm install @opentelemetry/api @opentelemetry/sdk-trace @opentelemetry/context-async-hooks @opentelemetry/core\n# 서버 생성 시 옵션 전달\nconst server = new McpServer({ name: 'weather', version: '1.0.0' }, { openTelemetry: true });",
+    "세부": {
+      "핵심 변경점": "`openTelemetry: true`(스팬·히스토그램·W3C 트레이스 컨텍스트 전파, SEP-414), 실험적 `extensions` 옵션과 `Protocol.use` 미들웨어, `ToolCallback`의 `outputSchema` 기반 타입 검사, `logger` 옵션, `structuredContent`만 반환한 도구 결과에 JSON 텍스트 블록 자동 추가",
+      "제약·가격": "OpenTelemetry는 기본 꺼짐. 스팬·속성 이름은 MCP 시맨틱 컨벤션이 확정될 때까지 실험적. 확장 API도 마이너 릴리스에서 바뀔 수 있음. 스팬은 도구 인자·결과는 기록하지 않지만 JSON-RPC 오류 메시지·리소스 URI는 기록",
+      "호환·요구사항": "`@opentelemetry/api`(`~1.9.0`)가 client·server의 새 의존성. 애플리케이션이 1.9 미만 API로 SDK를 등록하면 MCP 텔레메트리가 수집되지 않음. 엄격한 스키마로 커스텀 메서드 params를 검증하는 서버는 선택적 `_meta` 멤버 필요"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Gemini Enterprise 에이전트 M2M 접근 — 키 없는 최소 권한 패턴 3가지",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-08",
+    "날짜근거": "발행일",
+    "신호": "공식 발표 · 예제 레포·검증 스크립트 공개",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+    "관련링크": [
+      {
+        "라벨": "예제 레포",
+        "url": "https://github.com/madhav0407/gemini-enterprise-m2m-agent-samples"
+      },
+      {
+        "라벨": "문서",
+        "url": "https://cloud.google.com/gemini/enterprise/docs/share-custom-agents#share-with-service-account"
+      },
+      {
+        "라벨": "A2A 호출 문서",
+        "url": "https://cloud.google.com/gemini/enterprise/docs/invoke-agent-a2a"
+      }
+    ],
+    "이미지": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/banner-1600x900_2.2e16d0ba.fill-1200x600.png",
+    "한줄정리": "CI/CD·티켓 워크플로·다른 클라우드의 봇이 Gemini Enterprise 에이전트를 호출할 때, 프로젝트 API 게이트와 에이전트별 IAM 두 겹으로 허용 범위를 좁히고 정적 키 없이 인증하는 세 가지 패턴을 정리한 공식 가이드다.",
+    "왜중요": "한 앱에 IT·재무·HR 에이전트가 같이 있을 때 'All users' 공개나 넓은 프로젝트 역할, 정적 Service Account 키 같은 지름길 없이 봇마다 특정 에이전트만 부르게 할 수 있다(다른 제한 에이전트 호출은 403). Google Cloud 안은 전용 Service Account와 ADC, 외부(Entra ID·AWS·ServiceNow·GitHub Actions)는 Workload Identity Federation 직접 또는 Service Account 가장 방식을 고르는 기준을 준다. 에이전트별 IAM 정책 쓰기는 현재 Preview이며 Gemini Enterprise 사용 조직에 한정된다.",
+    "써보기": "ADMIN_TOKEN=\"$(gcloud auth print-access-token)\"\nAGENT_URL=\"https://discoveryengine.googleapis.com/v1alpha/projects/${PROJECT_ID}/locations/global/collections/default_collection/engines/${ENGINE_ID}/assistants/default_assistant/agents/${AGENT_ID}\"\ncurl -sS -H \"Authorization: Bearer ${ADMIN_TOKEN}\" \\\n  -H \"X-Goog-User-Project: ${PROJECT_ID}\" \\\n  \"${AGENT_URL}:getIamPolicy?options.requestedPolicyVersion=3\"",
+    "세부": {
+      "핵심 변경점": "Layer 1: 프로젝트에 Discovery Engine User, Layer 2: 에이전트에 roles/discoveryengine.agentUser. 패턴 1 Direct Google Identity, 패턴 2 Direct WIF(단일 subject 또는 attribute 그룹), 패턴 3 WIF + Service Account 가장(15분 같은 짧은 토큰 수명, 감사 로그 표준화). ADK·A2A·Workflow Builder 에이전트는 내장 A2A 엔드포인트(message:send)로 헤드리스 호출",
+      "제약·가격": "setIamPolicy는 정책 전체를 교체하므로 version·etag·기존 바인딩을 보존해야 함. 에이전트별 IAM 정책 갱신은 Preview. 연합 토큰은 X-Goog-User-Project 헤더 필수",
+      "호환·요구사항": "Gemini Enterprise, gcloud, 에이전트 공유 범위 Restricted 설정"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "CodeRouteBench — 코딩 요청별 최저가 대체 모델을 고르는 라우팅 벤치",
+    "제공자": "Sangfor AI Infra Research",
+    "출처": "arXiv 2612.10245",
+    "날짜": "2026-12-08",
+    "날짜근거": "공개일",
+    "신호": "arXiv 12-08 공개 · 코드(MIT)·데이터셋(CC BY 4.0) 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.10245",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/sangfor-ai-infra-research/CodeRouteBench"
+      },
+      {
+        "라벨": "데이터셋",
+        "url": "https://huggingface.co/datasets/SangforAI/CodeRouteBench"
+      }
+    ],
+    "한줄정리": "기업 코딩 요청 2,000건마다 기준 모델(Claude Opus 4.8) 품질에 도달하는 가장 싼 후보 모델을 라벨링해, 코딩 어시스턴트의 요청별 모델 라우팅 전략 13종을 비교한 벤치마크다.",
+    "왜중요": "89.2%의 요청에서 더 싼 후보 중 하나 이상이 기준 품질을 충족했고, 위반 예산 10%에서 가장 강한 학습형 라우터가 기준 모델 비용의 46%를 절감했다(위반 0% 오라클은 82.24%). 구조화된 몇 개 필드(작업 설명자)만으로도 텍스트 임베딩과 같거나 약간 나은 라우팅 신호를 줘, 요청 표현을 풍부하게 하는 것보다 간단한 메타데이터가 효과적이었다. 라벨링 파이프라인이 공개돼 자기 프롬프트로 '최소 충분 모델' 데이터를 만들어 볼 수 있다. 단, 요청 텍스트만으로 하는 라우팅은 여전히 어렵다고 저자들이 밝혔다.",
+    "써보기": "python -m pip install huggingface_hub -r evaluation/requirements.txt\nhf download SangforAI/CodeRouteBench --repo-type dataset --local-dir ../crb-data\nexport CRB_DATASET_DIR=\"../crb-data\"\npython evaluation/scripts/prepare.py\npython evaluation/scripts/run_all.py\npython evaluation/scripts/report.py",
+    "세부": {
+      "핵심 변경점": "14개 작업 범주와 범주별 루브릭을 자동 유도, 사람 주석과 91.7% 일치(Cohen's kappa 0.807). 학습형 라우터 AIQ 0.878. 라벨링은 classify → generate → judge → label 4단계, 호출마다 체크포인트로 재개 가능",
+      "제약·가격": "라벨링에는 자체 모델 API 접근 필요. 라우팅 평가는 모델 API를 호출하지 않지만 임베딩용 인코더 가중치(all-MiniLM-L6-v2, e5-base-v2)가 필요. 5%·10% 예산 수치는 배포 위험 보장이 아님",
+      "호환·요구사항": "평가: numpy, scikit-learn, sentence-transformers, pyyaml. 라벨링: pip install -e labeling (openai, pyyaml, tqdm)"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "MCP 코드 모드 4,459회 실측 — 코딩 에이전트 10종, 첫 턴 토큰 거의 그대로",
+    "제공자": "커뮤니티(zzunkie/Yardlet)",
+    "출처": "Yardlet 블로그",
+    "날짜": "2026-12-08",
+    "날짜근거": "주목일",
+    "신호": "GeekNews 게재(12-08) · 원문 12-03 발행 · 9일 4,459회 실측",
+    "하이라이트": false,
+    "링크": "https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/zzunkie/yardlet"
+      },
+      {
+        "라벨": "GeekNews",
+        "url": "https://news.hada.io/topic?id=38596"
+      }
+    ],
+    "이미지": "https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png",
+    "한줄정리": "코딩 에이전트 하네스 10종이 MCP 도구를 어떻게 싣는지 소스·바이너리·문서로 대조하고, MCP 서버 계층에 직접 구현한 코드 모드를 9일간 4,459회 실행해 직접 도구 호출과 비교한 실측 글이다.",
+    "왜중요": "도구 338개 환경에서 코드 모드로 tools/list를 89.9% 줄였지만 첫 턴 입력 토큰은 Claude Code -2.2%, Codex 0%로 거의 변하지 않았다. 10종 중 8종이 이미 지연 로딩이나 자체 코드 모드를 쓰기 때문이며, 실제 절감은 대화 중간에서 나타나 같은 텍스트 도구 기준 반환 크기가 2.6~3.9배 줄었고 MCP·브라우저 조회 집중 세션 18개의 순절감은 26.6%~33.1%였다(전체 137개 세션 합산은 2.1%~3.8%). 1인 운영 Mac Studio 로그 역산과 반복 작업 자연실험 결과로, 통제된 A/B 벤치마크는 아니라고 작성자가 밝혔다.",
+    "써보기": "# Claude Code 실험적 로컬 코드 모드 (v2.1.323+, 대화형 터미널 한정)\nCLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1",
+    "세부": {
+      "핵심 변경점": "하네스별 기본 MCP 모드 표(Codex·OpenCode·Pi는 네이티브 코드 모드, Claude Code·Grok Build·Hermes·Kiro CLI·Cursor Agent는 지연 직접 호출, Kimi Code는 즉시 직접 호출). Antigravity ACP는 스킬·하위 에이전트·MCP가 2만 토큰 공유 예산을 나눠 써서 파라미터 설명 몇백 바이트 증가로 핵심 도구 12개가 오류 없이 사라짐. Codex는 9일간 외부 코드 모드 래퍼(run_yardlet_script)를 0회 호출",
+      "제약·가격": "코드 모드는 승인을 브로커 내부 호출 단위로 따로 해야 하고, 이미지·UI 렌더 도구는 샌드박스에 부적합. 메타 도구에 alwaysLoad: true를 빠뜨리면 이중 지연으로 턴이 낭비됨",
+      "호환·요구사항": "권장 기준: 네이티브 코드 모드가 있는 Codex·OpenCode·Pi는 래퍼 중첩 금지, Claude Code는 커넥터 도구 30개 이상일 때, 즉시 로딩 하네스(Antigravity ACP, Kimi Code)는 코드 모드"
+    },
+    "수집일": "2026-12-09"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
     "제목": "Cohere Transcribe 2·Nano — 단어 타임스탬프 되는 오픈 음성 인식",
     "제공자": "Cohere",
     "출처": "Cohere 블로그",
