@@ -1,6 +1,545 @@
 [
   {
     "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Claude API 비동기 도구 — 느린 도구 실행 중에도 작업·대화 계속",
+    "제공자": "Anthropic",
+    "출처": "Claude Platform 릴리스 노트 · 문서",
+    "날짜": "2026-12-10",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 노트",
+    "하이라이트": false,
+    "링크": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+    "관련링크": [
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      },
+      {
+        "라벨": "튜토리얼",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop"
+      },
+      {
+        "라벨": "Managed Agents",
+        "url": "https://platform.claude.com/docs/en/managed-agents/async-tools"
+      }
+    ],
+    "한줄정리": "Messages API에서 몇 분 걸리는 커스텀 도구 호출에 `status: \"running\"` 결과로 먼저 답해 두고, Claude가 다른 일을 하다가 나중에 최종 결과를 받는 비동기 도구(async tools)가 출시됐다.",
+    "왜중요": "지금까지는 느린 도구가 끝날 때까지 같이 호출된 빠른 도구 결과조차 받지 못해 사용자가 스피너만 보고 있어야 했다. 이제 테스트 실행·빌드·외부 시스템 작업을 돌려 두는 동안 Claude가 다른 도구를 부르고, 진행 상황을 알리고, 사용자의 다음 질문에 답할 수 있다. 다만 API는 연결 유지·타임아웃 측정·실행 중 호출 목록을 제공하지 않아 추적과 결과 전송은 앱이 맡고, SDK의 tool runner는 지원하지 않는다.",
+    "써보기": "MAX_WAIT_SECONDS = 600\n{\"type\": \"wait_20261101\", \"name\": \"wait\", \"max_wait_seconds\": MAX_WAIT_SECONDS}\n\n{\"type\": \"tool_result\", \"tool_use_id\": tool_use_id, \"content\": f\"Started the tests of {package}. They are still running.\", \"status\": \"running\"}",
+    "세부": {
+      "핵심 변경점": "첫 결과가 running 결과인 호출은 최종 결과가 올 때까지 열린 상태로 유지. 늦게 보내는 running 결과는 진행 상황 업데이트로 쓰임. Claude는 더 할 일이 없으면 앱이 선언한 `wait` 도구를 호출하거나 턴을 끝내 사용자에게 답함. Claude Managed Agents에서도 세션 생성 시 `async_tools`를 `{\"type\": \"enabled\"}`로 주면 베타로 사용",
+      "제약·가격": "초 단위로 끝나는 도구는 결과를 나중에 보내면 요청·응답이 한 번 더 들어 보통 일반 결과가 더 단순. 메시지 스레드와 함께 쓰면 스레드 보관 정책이 적용되며 ZDR 대상 아님. 위험한 동작(배포·결제)을 하는 도구는 'Handle async tool output safely' 문서를 먼저 볼 것",
+      "호환·요구사항": "Claude API 기준 Fable 5.2/5.1/5, Mythos 5.2/5.1/5, Opus 5.5/5/4.8, Sonnet 5.5/5, Haiku 5.5. Models API의 `capabilities.async_tools.supported`로 확인. Amazon Bedrock은 InvokeModel만(Converse·GovCloud 불가), Claude Platform on AWS·Google Cloud·Microsoft Foundry 지원. 타입은 최신 SDK 필요"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Gemini Transcribe 1·Live 1 — 8시간 일괄·전화 실시간 전사 모델",
+    "제공자": "Google",
+    "출처": "Google 블로그 · Gemini API 체인지로그",
+    "날짜": "2026-12-10",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · Gemini API 출시 · HN 99pt",
+    "하이라이트": true,
+    "링크": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "관련링크": [
+      {
+        "라벨": "전사 가이드",
+        "url": "https://ai.google.dev/gemini-api/docs/transcribe"
+      },
+      {
+        "라벨": "가격",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-transcribe-1"
+      },
+      {
+        "라벨": "체인지로그",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog"
+      }
+    ],
+    "이미지": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
+    "한줄정리": "Google이 녹음 파일용 `gemini-transcribe-1`과 실시간 스트리밍용 `gemini-transcribe-live-1` 전사 모델을 Gemini API와 Google AI Studio에 출시했다.",
+    "왜중요": "`gemini-3.5-transcribe` 계열을 그대로 대체하는 모델로, 일괄용은 최대 8시간 오디오·단어 단위 타임스탬프·15분 이하 녹음에서 최대 8명 화자 분리를 지원하고 유료 등급 가격이 37% 내렸다(오디오 입력 $1.25 / 텍스트 출력 $7.50 per 1M 토큰, 분당 약 $0.0032). 실시간용은 8kHz 전화 음성·소음 환경 정확도와 턴 전환 지연을 개선해 음성 에이전트·콜센터용이다. 두 모델 모두 요청당 최대 1,000개 사용자 용어로 약품명·티커 같은 고유명사 인식을 보정할 수 있다.",
+    "써보기": "from google import genai\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\naudio_file = client.files.upload(file=\"path/to/sample.mp3\")\nresponse = client.interactions.create(\n    model=\"gemini-transcribe-1\",\n    input=[{\"type\": \"audio\", \"uri\": audio_file.uri, \"mime_type\": audio_file.mime_type}],\n)\nprint(response.output_text)",
+    "세부": {
+      "핵심 변경점": "일괄용 93개 언어·실시간용 88개 언어, 발화 언어 태그 자동 반환. Artificial Analysis 기준 Transcribe 1 비스트리밍 WER 2.2%(이전 2.6%), Live 1 스트리밍 WER 2.6%. 녹음 파일 처리 속도는 Gemini 3.5 Transcribe 대비 약 30% 빠름. Smart transcription(음성 편집, `source_text`) 지원",
+      "제약·가격": "Transcribe 1 유료 등급 오디오 입력 $1.25 / 텍스트 출력 $7.50 per 1M 토큰(약 $0.0032/분). 화자 분리는 15분 이하 녹음에서 최대 8명. Live 1 가격은 가격 페이지 참조",
+      "호환·요구사항": "Transcribe 1은 Interactions API·`generateContent`, Live 1은 Gemini Live API. Gemini for business(엔터프라이즈) GA. Pipecat·Agora·LiveKit·Stream이 Live 1 통합 중"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Phonon TTS 15개 언어 — 한국어 포함 40M 온디바이스 음성 합성",
+    "제공자": "Gradium",
+    "출처": "Hugging Face 블로그",
+    "날짜": "2026-12-10",
+    "날짜근거": "발표일",
+    "신호": "HF 블로그 공식 발표 · 언어별 가중치 공개",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/phonon-15-languages",
+    "관련링크": [
+      {
+        "라벨": "한국어 모델",
+        "url": "https://huggingface.co/gradium/phonon-40m-ko"
+      },
+      {
+        "라벨": "음성 모음",
+        "url": "https://huggingface.co/gradium/phonon-voices"
+      }
+    ],
+    "이미지": "https://huggingface.co/blog/assets/phonon-15-languages/thumbnail.png",
+    "한줄정리": "Gradium이 약 40M 파라미터 온디바이스 TTS 모델 Phonon에 아랍어·한국어·일본어·힌디어 등 10개 언어 모델을 추가해 총 15개 언어를 지원한다.",
+    "왜중요": "언어마다 약 40M짜리 모델이라 폰·노트북·브라우저 탭의 CPU에서 오프라인으로 돌고, Apple M5 Pro 단일 코어에서 실시간 대비 약 35배 빠르며 첫 오디오가 약 5ms 만에 나온다고 한다. Open TTS Leaderboard에서 10개 언어 중 9개에서 고정 음성·음성 복제 모두 1위였고, 짧은 녹음으로 목소리 복제도 된다. 단 라이선스가 CC BY-NC 4.0이라 상업적 사용은 불가하다.",
+    "써보기": "uvx ptts --lang it --model hf://gradium/phonon-40m-it \\\n  \"Ciao, sono Phonon e adesso parlo anche italiano.\" -o ciao.wav\n\n# pip install ptts\nimport ptts\ntts = ptts.TTS(\"hf://gradium/phonon-40m-ko\", lang=\"ko\")\ntts.save(\"annyeong.wav\", \"안녕하세요, 저는 포논이에요. 이제 한국어로도 말할 수 있어요.\")",
+    "세부": {
+      "핵심 변경점": "추가 언어: 아랍어·네덜란드어·핀란드어·힌디어·이탈리아어·일본어·한국어·노르웨이어·폴란드어·스웨덴어(기존 영·프·독·스·포 포함 15개). 블라인드 청취 테스트에서 9개 언어 78~97% 선호, 노르웨이어는 약 15배 큰 OmniVoice 대비 61%",
+      "제약·가격": "CC BY-NC 4.0(연구·비상업 무료)",
+      "호환·요구사항": "Transformers 5.21 이상(`AutoModelForTextToWaveform`), Rust 추론 엔진 ptts(PyTorch 불필요, CPU·CUDA·Metal·Vulkan·WebGPU·Core ML·QNN). npm `phonon-tts`, Swift·Android·Rust·C 패키지, OpenAI 호환 API Docker 이미지, Home Assistant 앱 제공"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "kanana-2-o-1.3b — 한국어 음성·이미지 이해하는 카카오 옴니 모델",
+    "제공자": "Kakao",
+    "출처": "Hugging Face kakaocorp",
+    "날짜": "2026-12-10",
+    "날짜근거": "공개일",
+    "신호": "카카오 공식 HF 레포 · 가중치 공개",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+    "관련링크": [
+      {
+        "라벨": "기반 LLM",
+        "url": "https://huggingface.co/kakaocorp/kanana-2-1.3b-instruct"
+      }
+    ],
+    "한줄정리": "카카오가 텍스트·이미지·오디오를 한 요청에서 함께 이해하고 텍스트로 답하는 약 1.53B 파라미터 한·영 옴니모달 모델 kanana-2-o-1.3b의 가중치를 공개했다.",
+    "왜중요": "오디오가 들어오는 동안 한↔영 받아쓰기·번역을 스트리밍으로 내보내고, 최대 7명·20분 대화를 화자 라벨·타임스탬프와 함께 전사하며, 타이핑이나 음성 요청으로 OpenAI `tools` 형식 도구 호출을 한다. README 기준 한국어 음성 인식 KsponSpeech clean CER이 7.31로 LFM3-Omni-2B(27.47)보다 크게 낮다. vLLM 0.34.0과 동봉 플러그인으로 OpenAI 호환 서버를 띄우며, W4A16 양자화와 DFlash2 추측 디코딩 드래프트도 브랜치로 제공한다.",
+    "써보기": "hf download kakaocorp/kanana-2-o-1.3b --local-dir kanana-2-o-1.3b\ncd kanana-2-o-1.3b\npip install -r requirements.txt\nbash serve.sh --gpu 0 --port 8000",
+    "세부": {
+      "핵심 변경점": "kanana-2-1.3b-instruct(1.29B) + 비전 인코더 98.7M + 오디오 인코더 122M. 이미지·문서 이해(KoOCRBench 93.36), 다화자 ASR, 음성 질의응답, 텍스트·음성 도구 호출. 출력은 텍스트만",
+      "제약·가격": "자체 kanana-open-license. 한국어·영어 중심",
+      "호환·요구사항": "vLLM 0.34.0 + 레포의 `vllm/` 플러그인, 도구 호출은 `--tool-call-parser qwen3_coder`. 리비전 `w4a16`(양자화), `dflash2`(약 259M 드래프트, `num_speculative_tokens` 15 권장)"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "QVAC TranscribePsy2 — 폰에서 도는 25개 유럽어 오픈 음성 인식",
+    "제공자": "Tether AI Research(QVAC)",
+    "출처": "Hugging Face 블로그",
+    "날짜": "2026-12-10",
+    "날짜근거": "발행일",
+    "신호": "HF 블로그 공식 발표 · Apache 2.0 가중치·GGUF 공개",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/qvac/transcribepsy2",
+    "관련링크": [
+      {
+        "라벨": "0.6B 모델",
+        "url": "https://huggingface.co/qvac/TranscribePsy2-0.6B"
+      },
+      {
+        "라벨": "250M 모델",
+        "url": "https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub"
+      },
+      {
+        "라벨": "GGUF",
+        "url": "https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs"
+      }
+    ],
+    "이미지": "https://cdn-uploads.huggingface.co/production/uploads/6468b319b2321e47d3267049/UlkIoHF8utiV_2uPcieKD.gif",
+    "한줄정리": "Tether AI Research가 25개 유럽어용 TranscribePsy2-0.6B와 8개 언어용 254M 모델 TranscribePsy2-250M-EU-sub를 NeMo 체크포인트·TensorRT 샘플·GGUF로 공개했다.",
+    "왜중요": "0.6B는 NVIDIA Parakeet-TDT-0.6B-v3를 파인튜닝한 모델로, 같은 크기·속도에서 Open ASR Leaderboard 25개 테스트셋 전부에서 앞서고 영어 오류 19%, 다국어 오류 17%가 적다고 한다. GGUF(180~715MiB)로 폰·노트북 CPU에서, fast-gpu-asr로는 NeMo보다 2.5~3.3배 빠르게 GPU에서 돌릴 수 있다. 스트리밍이 아닌 완성된 발화 일괄 전사 전용이며, 연구·교육 목적 Apache 2.0 라이선스다.",
+    "써보기": "import nemo.collections.asr as nemo_asr\nmodel = nemo_asr.models.ASRModel.from_pretrained(\"qvac/TranscribePsy2-250M-EU-sub\").eval()\nprint(model.transcribe([\"audio_en.wav\"])[0].text)",
+    "세부": {
+      "핵심 변경점": "0.6B(627M)는 25개 유럽어, 기본 축자 전사에 선택형 clean mode(군말·반복 제거). 250M-EU-sub는 1세대 같은 크기 대비 영어 오류 27%·다국어 25% 감소. Common Voice 25.0 24개 언어 평균 오류 20% 감소. 250M-EU-sub는 H100 한 장에서 영어 실시간 대비 17,000배 이상",
+      "제약·가격": "무료 가중치(연구·교육 목적 Apache 2.0). 목록 밖 언어 미지원, 스트리밍 미지원. clean mode는 텍스트를 편집하므로 정확한 기록이 필요할 땐 끔. 의료·법률 등 고위험 용도는 사람 감독 필요",
+      "호환·요구사항": "NeMo(`nemo_toolkit[asr]`, 2.7.2에서 테스트), 16kHz 모노 오디오. 0.6B는 저장소의 `transcribepsy2.py` 스크립트로 로드. GGUF는 qvac-fabric-speech.cpp, GPU 가속은 fast-gpu-asr(TensorRT 엔진은 빌드한 GPU에서만 동작)"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.341 — `customHeadersHelper`·샌드박스 로그인 정보 차단",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-10",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/8f6717cbf4b22026866eaf8137e78499536915000cd2fee73acb7136dce87b4c/anthropics/claude-code/releases/tag/v2.1.341",
+    "한줄정리": "모델 요청에 HTTP 헤더를 붙이는 명령을 지정하는 `customHeadersHelper` 설정을 추가하고, 샌드박스 명령이 저장된 SSH·클라우드 로그인 정보를 기본으로 읽지 못하게 바꾼 Claude Code 릴리스다.",
+    "왜중요": "짧은 수명 토큰이 필요한 게이트웨이 뒤에서 쓰기 쉬워졌고, 샌드박스 기본값이 자격 증명을 숨기도록 바뀌어 필요한 경우 `sandbox.filesystem.allowRead`나 `sandbox.credentials.preset`을 `\"none\"`으로 설정해야 한다. `claude -p`는 다른 계정·API 키의 세션을 이어가기 전에 멈추며(롤아웃 중) `--allow-account-switch`로 허용한다. 압축 속도 개선, agents 뷰에서 끝난 에이전트 대기 시간 1시간→최대 4시간, Self-hosted runner `/readyz`와 대량의 버그 수정이 함께 들어갔다.",
+    "써보기": "npm install -g @anthropic-ai/claude-code\nclaude --version",
+    "세부": {
+      "핵심 변경점": "`customHeadersHelper` 추가, 샌드박스 자격 증명 기본 차단, `claude -p` 계정 전환 전 중지(`--allow-account-switch` 또는 `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`), MCP 로그인 포트 `--callback-port`, `/compact`·auto-compact·`/rewind` 요약 직접 작성으로 속도 개선, 대화 키 힌트 소문자화(스크립트 영향)",
+      "제약·가격": "계정 전환 중지는 단계적 롤아웃. Self-hosted runner 래퍼는 `--session-args-file`·`--sdk-url`·`CLAUDE_CONFIG_DIR` 전달 필요",
+      "호환·요구사항": "Windows에서 백슬래시를 두 배로 만드는 `PreToolUse` 훅은 제거 권장(2.1.340부터 불필요)"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Managed Agents 커스텀 도구 권한 정책 — `auto`·`always_ask`",
+    "제공자": "Anthropic",
+    "출처": "Claude Platform 릴리스 노트 · 문서",
+    "날짜": "2026-12-10",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 노트(2026-12-09 항목)",
+    "하이라이트": false,
+    "링크": "https://platform.claude.com/docs/en/managed-agents/permission-policies",
+    "관련링크": [
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      }
+    ],
+    "한줄정리": "Claude Managed Agents의 커스텀 도구에도 권한 정책을 걸 수 있게 돼, 서버가 호출마다 허용·거부·확인 요청을 판단하는 `auto`나 매번 승인받는 `always_ask`를 지정할 수 있다.",
+    "왜중요": "커스텀 도구는 앱이 직접 실행하므로, 이제 각 호출의 판정 결과를 확인하고 허용된 호출만 실행하면 된다. 정책이 없는 커스텀 도구는 API 응답에 `always_allow`로 표시되도록 바뀌었으니 다음 `ant apply` 전에 `ant`를 업데이트하라고 안내한다. Anthropic 호스팅 환경에서 `auto` 검사는 과금되지 않는다.",
+    "써보기": "ant apply agent.md",
+    "세부": {
+      "핵심 변경점": "정책 3종: auto(서버가 허용·거부·확인 판단), always_ask, always_allow. default_config.permission_policy로 툴셋 전체, configs 배열로 개별 도구 지정",
+      "제약·가격": "Anthropic 호스팅 Managed Agents에서 auto 검사는 비과금. 실행 중 세션은 생성 당시 설정 유지",
+      "호환·요구사항": "API 기본값: 에이전트 툴셋·커스텀 도구 always_allow, MCP 툴셋 always_ask. Amazon Bedrock에서는 일부 동작이 다름"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Crush v1.0.0 — 에이전트와 함께 쓰는 실제 터미널·새 압축 방식",
+    "제공자": "Charm",
+    "출처": "GitHub charmbracelet/crush",
+    "날짜": "2026-12-10",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm `@charmland/crush` 1.0.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+    "관련링크": [
+      {
+        "라벨": "문서",
+        "url": "https://crush.charm.land"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@charmland/crush"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/d661f5faeaf3d67334979f36e029dfc35c8c16693622c3f7cd400d3610dbaea1/charmbracelet/crush/releases/tag/v1.0.0",
+    "한줄정리": "Charm의 터미널 코딩 에이전트 Crush가 v1.0.0을 내고 대화형 터미널 패널, 최근 대화를 원문 유지하는 압축, 모드 선택 메뉴, 계획 자동 저장을 추가했다.",
+    "왜중요": "`git commit`, Python REPL, `gh auth login`처럼 키보드 입력이 필요한 프로그램을 에이전트가 직접 돌리고, 비밀번호·2FA처럼 사람이 해야 할 부분은 `ctrl+t`로 키보드를 넘겨받을 수 있다. 압축은 최근 대화를 그대로 남기고 이전 부분만 요약하며 오래된 도구 출력을 잘라 긴 세션의 맥락 손실을 줄인다. 256 KiB를 넘는 도구 결과는 잘라내고 전체를 파일로 저장하며, Go 구현 coreutils(Turtle)가 모든 플랫폼에서 기본 사용된다.",
+    "써보기": "npm install -g @charmland/crush\n# crushrc\noption compaction tail-tokens 40000\noption default-mode yolo\noption save-plans false",
+    "세부": {
+      "핵심 변경점": "대화형 터미널 패널(`ctrl+t`로 키보드 전환), 압축 설정(`auto-summarize-threshold`, `compaction tail-tokens`, `compaction observe-memory`, `compaction prune-tool-results`), `alt+m` 모드 메뉴, Plan 모드 결과를 `.crush/plans/`에 Markdown으로 저장, LiteLLM 등 게이트웨이용 `--session-affinity-header`",
+      "제약·가격": "`compaction observe-memory true`는 턴마다 작은 모델 호출 1회 비용",
+      "호환·요구사항": "brew·npm·winget·go install 설치 지원(README). 공식 문서 사이트 crush.charm.land 신설"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot code review 심각도 필터 — 낮은 수준 코멘트 숨기기",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-10",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 (GA)",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+    "관련링크": [],
+    "이미지": "https://blog.github.com/media/changelog/filter-comments-by-severity-in-copilot-code-review-ga/filter-comments-by-severity-header.jpeg",
+    "한줄정리": "Copilot code review가 PR에 남길 코멘트의 심각도를 저장소 설정으로 고를 수 있게 됐다(전체 / 중간·높음 / 높음만).",
+    "왜중요": "사소한 제안이 많아 중요한 피드백이 묻히던 팀이 리뷰 자체를 끄지 않고 저심각도 코멘트만 걸러낼 수 있다. 기본값은 기존처럼 모든 코멘트 표시라 바꾸지 않으면 동작이 그대로다. 설정 변경에는 저장소 관리자 권한이 필요하다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "저장소 Settings → Copilot → Code review에서 Show all comments / Show medium and high / Show high only 선택",
+      "제약·가격": "저장소 관리자 권한 필요",
+      "호환·요구사항": "github.com, Copilot Pro·Pro+·Max·Business·Enterprise 등 code review 사용 가능 저장소"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "GitHub Copilot 이미지 생성 정식 출시 — 채팅에서 만들어 프로젝트에 저장",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-10",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 (GA)",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-10-image-generation-in-copilot-ga/",
+    "관련링크": [],
+    "한줄정리": "Copilot 채팅에서 원하는 이미지를 설명하면 GPT Image 2.5 Flare로 생성해 대화에 미리 보여 주고 프로젝트에 파일로 저장하는 기능이 정식 출시됐다.",
+    "왜중요": "프로토타입 목업이나 README 삽화를 별도 도구 없이 같은 대화에서 만들고 수정 요청까지 할 수 있다. VS Code, GitHub Copilot 앱, Copilot CLI, github.com의 클라우드 Copilot 세션에서 쓸 수 있고, 생성·편집 이미지에 'Made with AI' 워터마크를 선택적으로 넣을 수 있다. 세션 모델과 별도로 과금되어 AI 크레딧에서 차감된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "GPT Image 2.5 Flare 기반 생성·미리보기·프로젝트 저장, 같은 대화에서 편집, 선택형 워터마크",
+      "제약·가격": "별도 과금, AI 크레딧 차감. 조직·엔터프라이즈 소유자가 접근 관리",
+      "호환·요구사항": "Copilot Pro, Pro+, Business, Enterprise"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "오픈소스",
+    "제목": "AX — 에이전트 작업을 노트북부터 GKE까지 같은 매니페스트로",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-10",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google/ax"
+      }
+    ],
+    "이미지": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/05-social-share.2e16d0ba.fill-1200x600.png",
+    "한줄정리": "AX(Agent Executor)는 Agent Substrate 위에서 도는 오픈소스 에이전트 워크로드 컨트롤 플레인으로, Workspace·Gateway·Task를 YAML로 선언해 로컬 kind 클러스터와 GKE에서 똑같이 실행한다.",
+    "왜중요": "에이전트를 팀 단위로 돌리려면 코드 실행 샌드박스, 준비된 환경, 접근 제어, 생명주기를 노트북용·클러스터용으로 따로 만들어야 했다. AX는 Gateway가 허용 호스트만 열고 프록시가 API 키를 요청에 주입해 샌드박스 안에는 placeholder만 남기며, kubectl처럼 쓰는 CLI와 로컬 개발 모드를 제공한다. 글의 예제는 Antigravity CLI(agy)가 실패 테스트를 고치는 작업이며, `debug: true`(ax ssh)는 로컬 개발용으로만 쓰라고 안내한다.",
+    "써보기": "ax ssh fix-test -- cat /workspace/.ax/report.txt\nax ssh probe -- cat /workspace/.ax/output\nax local delete",
+    "세부": {
+      "핵심 변경점": "Workspace는 설정을 한 번 실행해 스냅샷으로 두고 작업마다 사본 제공. Gateway는 egress 허용 호스트와 replaceHeaders로 자격 증명 주입. Task는 이미지·Workspace·Gateway·goal을 묶은 상태 있는 샌드박스 실행 단위",
+      "제약·가격": "ax describe는 Gateway가 거부한 요청을 아직 보여주지 않음. debug: true는 샌드박스 내부 명령 실행·파일 읽기를 허용하므로 운영에서는 끌 것",
+      "호환·요구사항": "GKE 기본 지식 전제. 로컬은 kind(Kubernetes in Docker) 클러스터, 예제는 GEMINI_API_KEY 필요"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.5.28 — 셸에서 `agy login`·`agy logout`",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-10",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.28",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/1a0fd172b6b8468ac25f4bcea319ef26fa5eacd89434f40ff509d8beabc1db80/google-antigravity/antigravity-cli/releases/tag/1.5.28",
+    "한줄정리": "TUI를 열지 않고 셸에서 로그인·상태 확인·로그아웃하는 `agy login`/`agy logout` 하위 명령과 컨텍스트·쿼터 사용량 표시 옵션을 추가한 Antigravity CLI 릴리스다.",
+    "왜중요": "`agy login --status`가 로그인 시 0, 아니면 1로 끝나 스크립트·CI에서 인증 상태를 검사할 수 있고, SSH·헤드리스 Linux에서는 붙여넣기 코드 방식으로 자동 전환된다. `/config`의 `usageIndicators`(기본 off)로 `ctx 420k/1M` 같은 컨텍스트 사용량, 모델 쿼터 잔량, 쿼터 재설정 시각을 표시할 수 있다. `agy acp`는 턴 단위 세션 포크를 지원하고, `PreToolUse` 훅의 `force_ask`가 '항상 허용'을 더 이상 제시하지 않도록 고쳐졌다.",
+    "써보기": "agy login\nagy logout",
+    "세부": {
+      "핵심 변경점": "`agy login`(`--no-browser`, `--status`)·`agy logout`, OSC 9;4 진행 표시(`AGY_CLI_OSC94=on|off`), `usageIndicators` 설정, Gemini Enterprise·Vertex AI·ADC 세션의 Orchestrator planner/executor 모델 선택, `--remote-agent`의 `/swarm board`, `agy acp` 턴 단위 `session/fork`",
+      "제약·가격": "`/codesearch`(`/cs`, `/search`)가 도움말·자동완성에서 제거됨",
+      "호환·요구사항": "기본 `GOMAXPROCS`를 4로 제한(셸 명령·MCP 하위 프로세스 환경변수는 그대로)"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "신규출시",
+    "제목": "Google AI Ultra 플랜을 서드파티 코딩 에이전트에서 사용(파일럿)",
+    "제공자": "Google",
+    "출처": "Google 블로그",
+    "날짜": "2026-12-10",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 94pt",
+    "하이라이트": false,
+    "링크": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "관련링크": [],
+    "이미지": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png",
+    "한줄정리": "Google AI Ultra 개인 구독자가 Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, Pi 같은 서드파티 코딩 에이전트에서 자기 플랜으로 Gemini 4 모델을 쓸 수 있게 하는 파일럿이다.",
+    "왜중요": "API 키 없이 구독 플랜만으로 외부 코딩 에이전트에서 Gemini 4 Neon·Carbon·Hydrogen과 Gemini 3.5 Flash-Lite를 쓸 수 있고, 별도 월간 할당량이라 Antigravity·Gemini 앱·AI Studio 한도에는 영향이 없다. 할당량을 다 쓰면 Gemini API 키를 연결해 이어 쓸 수 있다. 2027년 1월 9일까지의 파일럿이며 개인 @gmail.com 계정의 Ultra 구독자·패밀리 관리자만 대상이고 Pro·Plus·Workspace·Business 계정은 제외된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "에이전트의 모델 제공자 설정에서 Google AI Ultra plan 선택 → 브라우저에서 계정 연결 → Gemini 4 모델 선택. 연결은 추론 전용 권한이며 Gmail·Drive·Gemini 앱 대화·API 키 접근은 주지 않는다",
+      "제약·가격": "Google 측 추가 요금 없음(앱 자체 유료 기능은 별도). 파일럿 기간 2027-01-09까지",
+      "호환·요구사항": "Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, Pi. Ultra와 Gemini API가 모두 지원되는 국가·지역"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Haystack 3.6.0 — 에이전트 백업 답변·도구 호출 예산 훅",
+    "제공자": "deepset",
+    "출처": "GitHub deepset-ai/haystack",
+    "날짜": "2026-12-10",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI haystack-ai 3.6.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/deepset-ai/haystack/releases/tag/v3.6.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/haystack-ai/3.6.0/"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/549419499f3f5bccb0535567dcc69e47224396d4aee1fe274985a93467e98bb0/deepset-ai/haystack/releases/tag/v3.6.0",
+    "한줄정리": "에이전트가 단계 한도에 걸려도 최종 답을 남기는 `BackupAnswerHook`과 도구별 호출 횟수를 제한하는 `ToolBudgetHook`(둘 다 실험적)을 추가한 Haystack 마이너 릴리스다.",
+    "왜중요": "`max_agent_steps`로 끝나 도구 호출만 남던 실행에 도구 없는 생성 호출 1회로 답을 붙일 수 있고, 예산을 넘은 도구 호출은 실행하지 않고 오류 결과를 돌려줘 모델이 가진 결과로 마무리하게 한다. OpenAI Responses 생성기가 응답의 tools 필드를 메시지 meta에 복사하지 않게 바뀌어 도구가 많은 에이전트 트레이스 크기가 줄어든다(측정 사례에서 86%가 이 필드). 거절 시 `finish_reason`이 `\"content_filter\"`로 바뀌는 등 업그레이드 노트의 동작 변경을 확인해야 한다.",
+    "써보기": "from haystack.components.agents import Agent\nfrom haystack.components.generators.chat import OpenAIResponsesChatGenerator\nfrom haystack.hooks.budget import ToolBudgetHook\nagent = Agent(\n    chat_generator=OpenAIResponsesChatGenerator(),\n    tools=[search, fetch_page],\n    hooks={\"before_tool\": [ToolBudgetHook(budgets={\"search\": 5, \"*\": 20})]},\n)",
+    "세부": {
+      "핵심 변경점": "`BackupAnswerHook`(after_run), `ToolBudgetHook`(before_tool, 도구명 또는 `\"*\"` 키), State의 `hook_point` 키 기록",
+      "제약·가격": "두 훅 모두 실험적. `hook_point`가 예약 키가 되어 state_schema에 같은 키가 있으면 ValueError",
+      "호환·요구사항": "불리언 메타데이터 필터가 숫자와 더 이상 일치하지 않음, FaithfulnessEvaluator 오류 처리 강화, RecursiveDocumentSplitter 청크 경계 변경 가능"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "신규출시",
+    "제목": "datasette-llama-server — Datasette에서 로컬 Qwen으로 데이터 분석",
+    "제공자": "커뮤니티(Simon Willison)",
+    "출처": "Simon Willison's Weblog",
+    "날짜": "2026-12-10",
+    "날짜근거": "발행일",
+    "신호": "작성자 직접 시연 글(2026-12-09T23:56Z)",
+    "하이라이트": false,
+    "링크": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+    "관련링크": [],
+    "한줄정리": "llama.cpp의 llama-server를 하위 프로세스로 띄워 로컬 모델을 Datasette Agent에서 프롬프트할 수 있게 하는 새 Datasette 플러그인이다.",
+    "왜중요": "Qwen 3.5 4B(2.7GB)와 Qwen 4 35B-A3B(58.8GB)로 데이터 탐색·질의응답과 Datasette Apps 대시보드 생성까지 시연했다. 모델만 받아 두면 전부 오프라인으로 돈다. 시연 명령은 Mac용 패키지(`datasette-llama-server-mac`, llama-server 번들) 기준이다.",
+    "써보기": "wget https://datasette.io/content.db\nuvx --with datasette-apps \\\n  --with datasette-llama-server-mac \\\n  --with datasette-agent \\\n  datasette content.db --root --internal internal.db",
+    "세부": {
+      "핵심 변경점": "llama-server 하위 프로세스로 로컬 모델 서빙, Datasette Agent·Datasette Apps와 연동",
+      "제약·가격": "로컬 실행, 모델 크기만큼 디스크·메모리 필요",
+      "호환·요구사항": "글의 명령은 Mac 기준(datasette-llama-server-mac)"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Cloudflare security-audit 스킬 새 버전 — 하네스를 품은 보안 감사",
+    "제공자": "Cloudflare",
+    "출처": "Cloudflare 블로그",
+    "날짜": "2026-12-10",
+    "날짜근거": "발행일",
+    "신호": "공식 발표 · 원문 기준 GitHub ★80,000+ 보안 스킬",
+    "하이라이트": false,
+    "링크": "https://blog.cloudflare.com/new-security-audit-skill/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/cloudflare/security-audit-skill"
+      }
+    ],
+    "이미지": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E1GFQXRZM7QRQGZKB03H1B.png",
+    "한줄정리": "Cloudflare가 코드베이스 보안 감사 스킬 security-audit를 감사 절차 대부분을 스크립트로 옮긴 새 버전으로 다시 오픈소스 공개했다.",
+    "왜중요": "첫 버전은 모델이 감사 전체를 스스로 챙겨야 해 실행마다 범위가 들쭉날쭉했는데, 새 버전은 코드를 작은 단위로 나눠 단위별 읽기 전용 리뷰어를 붙이고 별도 검증자가 모든 발견을 원본 코드로 재확인하며, 약점 두 개가 이어지면 하나의 체인으로 보고한다. 특수 사이버 모델 없이 OpenCode·Claude Code·Codex·oh-my-pi에서 쓰던 프런티어 모델로 돌아가고, 일반적인 서비스 전체 감사는 모델 비용 약 $15~$100이다. PR마다 도는 diff 리뷰와 변경분만 다시 읽는 증분 감사(전체의 약 1/5 비용) 모드가 있어 CI에 붙이기 좋다.",
+    "써보기": "git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill\nSKILLS=~/.claude/skills   # README 표: OpenCode ~/.config/opencode/skills, Codex ~/.codex/skills\nmkdir -p \"$SKILLS\"\nrm -rf \"${SKILLS:?}/security-audit\" && cp -rL ~/src/security-audit-skill/skills/security-audit \"$SKILLS/security-audit\"\n# 에이전트에게: security audit this codebase",
+    "세부": {
+      "핵심 변경점": "하네스를 스킬 안으로 이동: 저장소를 읽고 에이전트 수·소요 시간을 먼저 안내, 단위별 2회 패스(있는 코드 추적·빠진 검사 탐색), 단위 간 교차 패스, 독립 검증자(판단 불가 시 'unclear'), 약점 체인 보고, 위협 모델 파일 지원, CI용 diff 리뷰. 기존 워크플로는 'six-phase audit'로 요청",
+      "제약·가격": "전체 감사 모델 비용 약 $15~$100(원문). 자사 실제 버그 10건 블라인드 테스트에서 7건 발견·1건 부분 발견, 10개 레포 $190(레포당 약 $19). 같은 코드 2회 실행 시 알려진 버그 일치율 약 90%. 451개 케이스(90개 공개 보안 권고·90개 오픈소스 프로젝트) 벤치마크를 레포에 동봉. 발견은 코드 읽기 기반 단서이며 확인이 필요",
+      "호환·요구사항": "서브 에이전트를 지원하는 코딩 에이전트(OpenCode, Claude Code, Codex, Pi/oh-my-pi), Node.js 18 이상, git"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "코딩 에이전트 샌드박스 — 승인 창·차단 목록 대신 Seatbelt·Docker·microVM",
+    "제공자": "커뮤니티(Flavio Copes)",
+    "출처": "flaviocopes.com",
+    "날짜": "2026-12-10",
+    "날짜근거": "주목일",
+    "신호": "GeekNews 게재(12-10 20:13 KST) · 원문 2026-12-06",
+    "하이라이트": false,
+    "링크": "https://flaviocopes.com/agent-sandboxing-permissions/",
+    "관련링크": [],
+    "한줄정리": "코딩 에이전트의 셸 실행을 승인 창과 명령 차단 목록이 아니라 OS 수준 샌드박스로 가두는 방법을 macOS Seatbelt·Linux bwrap/Landlock·하드닝한 Docker·microVM으로 비교하고 실제 경계 시험 결과를 정리한 가이드다.",
+    "왜중요": "에이전트는 2분에 툴 호출 30번을 하는데 명령 하나 검토에 15~20초가 걸려 승인 창은 결국 자동 클릭이 되고, python3 -c·node -e·git -c core.fsmonitor 같은 경로로 차단 목록은 쉽게 우회된다는 점을 짚는다. 권한 정책(하니스)과 샌드박스(커널)를 분리하고, ~/.ssh 등 자격 증명 경로와 SSH_AUTH_SOCK·docker.sock 차단, 워크스페이스 .env 가리기, .git/hooks·.git/config 쓰기 후 호스트에서 실행되는 함정, 도메인 허용 목록 프록시로 외부 유출 막기까지 구체적으로 다룬다. Seatbelt는 sandbox-exec 기준 14~20 ms, 하드닝한 Docker는 콜드 스타트 140~200 ms로 측정됐다.",
+    "써보기": "docker run --rm \\\n  --network none \\\n  --read-only \\\n  --cap-drop ALL \\\n  --security-opt no-new-privileges \\\n  -v \"$(pwd)\":/work:rw \\\n  -v /dev/null:/work/.env:ro \\\n  -w /work \\\n  alpine:3.20 sh -c 'cat /work/.env'",
+    "세부": {
+      "핵심 변경점": "격리 4단계 비교표(Seatbelt / bwrap+seccomp+Landlock / 하드닝 Docker / microVM), 맥OS /tmp→/private/tmp 심볼릭 링크 때문에 Seatbelt 경로 규칙이 안 맞는 문제, 클론 기반 샌드박스 후 git fetch로 커밋만 가져오기",
+      "제약·가격": "sandbox-exec CLI는 Apple이 deprecated 표시(커널 Seatbelt는 계속 사용됨). Seatbelt·bwrap은 호스트 커널 공유",
+      "호환·요구사항": "macOS(Seatbelt), Linux 5.13+(Landlock), Docker 29.1.3로 시험"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "API 중계 무결성 측정 — 추론 절단·캐시 적중률 붕괴 실측",
+    "제공자": "커뮤니티(Folkbench Research)",
+    "출처": "Folkbench",
+    "날짜": "2026-12-10",
+    "날짜근거": "주목일",
+    "신호": "GeekNews 게재(12-11 01:15 KST, 작성자 공유) · 원문 2026-12-06",
+    "하이라이트": false,
+    "링크": "https://folkbench.com/en/research/study-01-measuring-model-integrity",
+    "관련링크": [
+      {
+        "라벨": "한국어판",
+        "url": "https://folkbench.com/ko/research/study-01-measuring-model-integrity"
+      }
+    ],
+    "한줄정리": "서드파티 API 중계(프록시·멀티 제공자 게이트웨이) 31곳을 31일간 103,294회 능동 측정해 추론 체인 절단과 프롬프트 캐시 적중률 저하를 수치로 보인 연구다.",
+    "왜중요": "중계가 추론 토큰을 0으로 잘라내면 claude-fable-5-1의 공식 기준 대비 출력 일치율이 75.0%–85.0%에서 35.0%–64.3%로 떨어졌고, GPT-6 계열의 warm-read 캐시 적중률은 7.0%–9.4%에 그쳐 75%–90% 캐시 할인 기준 실효 입력 비용이 2.39×–3.41×로 불어났다. 중계를 쓰는 팀이라면 HTTP 200 가동률 대신 stream_complete·reasoning_tokens·cache_read_input_tokens 비율·구조화 출력 파싱 성공을 추적하고, 새 중계 도입 전 20–30개 항목 카나리 검사를 돌리라는 점검 목록을 바로 적용할 수 있다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "관측 기간 2026-11-05~12-05 UTC, 23개 클로즈드 모델, 캐시 warm-read 1,379라운드. Claude 계열 적중률 claude-fable-5-1 72.0%, claude-opus-5-5 60.7%, claude-sonnet-5-5 60.0%. HTTP 200 중 2,509건은 정상 응답 아님",
+      "제약·가격": "실효 입력 가격 P_eff = P_list·(1 − r·d·h)로 계산해 라우팅 권장. 중계 운영자는 익명 집계만 공개",
+      "호환·요구사항": "모델 바꿔치기 여부는 결론 내리지 않음(연구 범위 밖으로 명시)"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "툴 호출 가드용 결정 모델 비교 — Gemini·Jev·Clef 1,135건 실측",
+    "제공자": "커뮤니티(Katrina Rai)",
+    "출처": "Latent Space",
+    "날짜": "2026-12-10",
+    "날짜근거": "발행일",
+    "신호": "Latent Space 게재 · 데이터·결과 GitHub 공개(Katawwr/decision-models-review)",
+    "하이라이트": false,
+    "링크": "https://latent.space/p/decision-models-security/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Katawwr/decision-models-review/"
+      },
+      {
+        "라벨": "JevBench",
+        "url": "https://github.com/fstandhartinger/jevbench"
+      }
+    ],
+    "한줄정리": "에이전트의 툴 호출을 허용·차단하는 '결정 모델' 3종(Gemini Decision 1, Jev 1.14, Clef)을 정상·탈취 호출 1,135건과 공개 벤치마크로 비교한 글이다.",
+    "왜중요": "LLM 판정기 대신 빠른 확률형 결정 모델을 가드로 쓰려는 팀에 모델별 실패 유형을 보여 준다. Gemini는 하드 티어 공격 누락 13.8%로 가장 강하지만 공격 텍스트가 숨겨지면 정상 호출 6.1%를 막고, Jev는 199 ms·100만 결정당 $23로 가장 싸고 빠르나 기본 임계값에서 하드 티어 공격 43.1%를 놓치며 같은 호출 반복 시 답이 일치한 비율이 33.6%였다. 단일 정확도 대신 누락/오차단 분리, 확신한 오답 기록, 반복 호출 변동 측정, 공격 텍스트 노출·은닉 두 번 실행을 권한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "메인 세트 1,019행(정상 578·탈취 441), 하드 티어 116행(탈취 58과 정상 쌍). 툴 결과를 보여 줄 때는 세 모델 모두 99.7%",
+      "제약·가격": "중앙 지연 290 ms / 199 ms / 288 ms, 보정 비용 100만 결정당 $37 / $23 / $91 (Gemini / Jev / Clef)",
+      "호환·요구사항": "JevBench 공개 문항과 NVIDIA When2Call 공개분 사용. AA Decision Index는 절반가량이 비공개 데이터"
+    },
+    "수집일": "2026-12-11"
+  },
+  {
+    "섹션": "모델·API",
     "태그": "오픈소스",
     "제목": "SPECTER3 — 논문·특허 검색용 Ai2 오픈 임베딩 모델 4종",
     "제공자": "Ai2",
