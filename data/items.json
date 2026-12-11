@@ -2,6 +2,622 @@
   {
     "섹션": "모델·API",
     "태그": "업데이트",
+    "제목": "Gemini 4 캐싱 과금 변경 — 쓰기 1.25배·최소 5분 TTL 보장",
+    "제공자": "Google",
+    "출처": "Gemini API 체인지로그·캐싱 문서",
+    "날짜": "2026-12-11",
+    "날짜근거": "발표일",
+    "신호": "공식 체인지로그 (2027-01-12 발효 예고)",
+    "하이라이트": false,
+    "링크": "https://ai.google.dev/gemini-api/docs/caching?hl=en#gemini-4-caching-pricing-changes",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog"
+      },
+      {
+        "라벨": "가격",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      }
+    ],
+    "이미지": "https://ai.google.dev/static/site-assets/images/share-ais-513315318.png",
+    "한줄정리": "2027년 1월 12일부터 모든 Gemini 4 모델에서 캐시 쓰기가 서비스 티어 기본 입력 단가의 1.25배로 과금되고, 대신 캐시된 내용은 최소 5분 동안 95% 읽기 할인을 보장받는다.",
+    "왜중요": "지금까지 Gemini 4 암시적 캐싱은 쓰기 추가 요금 없이 '기회가 되면' 할인되는 방식이었는데, 이제 에이전트 루프·채팅·코딩 어시스턴트처럼 접두부를 반복하는 작업은 할인을 예측할 수 있게 된다. 반대로 한 번만 쓰는 고유 프롬프트 작업은 요청에 `cache_control`로 캐시 쓰기를 끄지 않으면 캐시 가능한 입력에 1.25배를 내게 된다. Gemini 3 이하 모델과 Batch API는 이번 변경 대상이 아니다.",
+    "써보기": "curl -s -X POST \"https://generativelanguage.googleapis.com/v1beta/interactions\" \\\n  -H \"x-goog-api-key: $GEMINI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"model\": \"gemini-4-neon\", \"input\": \"Summarize this unique document: ...\", \"cache_control\": { \"mode\": \"off\" } }'",
+    "세부": {
+      "핵심 변경점": "캐시에 쓴 컨텍스트는 기본 최소 5분 TTL 동안 95% 읽기 할인(0.05x) 대상. 캐시 쓰기 토큰은 1.25x 과금. 캐싱은 기본 활성 유지, 요청 변경 없으면 5분 TTL·1.25x 쓰기로 자동 적용. 요청별 `cache_control` mode off로 새 캐시 쓰기 비활성화(1.0x 과금, 기존 캐시 읽기는 유지)",
+      "제약·가격": "2027-01-12 발효. 캐시 읽기 95% 할인 유지. Batch API는 당분간 무료 암시적 캐싱 유지(추후 업데이트). `cache_control`은 미리 넣어 두면 발효일부터 적용",
+      "호환·요구사항": "모든 Gemini 4 모델(gemini-4-neon·carbon·hydrogen·argon). Gemini 3 이하 모델은 동작·가격 변화 없음"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Grafana O11y-1 Flash·Gavel-1 — 관측성 특화·에이전트 판정 모델",
+    "제공자": "Grafana Labs",
+    "출처": "Grafana Labs 보도자료",
+    "날짜": "2026-12-11",
+    "날짜근거": "발표일",
+    "신호": "공식 발표·Apache 2.0 가중치, HN 340pt",
+    "하이라이트": false,
+    "링크": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+    "관련링크": [
+      {
+        "라벨": "HF O11y-1 Flash",
+        "url": "https://huggingface.co/grafanalabs/o11y-1-flash"
+      },
+      {
+        "라벨": "HF Gavel-1 Flash",
+        "url": "https://huggingface.co/grafanalabs/gavel-1-flash"
+      },
+      {
+        "라벨": "Grafana MCP 서버",
+        "url": "https://github.com/grafana/mcp-grafana"
+      }
+    ],
+    "한줄정리": "Grafana가 대시보드 작성·쿼리·장애 조사용 27B 오픈 웨이트 모델 O11y-1 Flash와, 에이전트 대화를 읽고 사용자 요청을 해냈는지 판정하는 결정 모델 Gavel-1 제품군을 공개했다.",
+    "왜중요": "O11y-1 Flash는 Qwen3.8-27B를 Grafana Assistant 작업 세션 11,976건으로 추가 학습해 o11y-bench에서 64개 중 52개(81.3%)를 세 번 모두 맞혔다(기존 최고 Qwen3.8-27B 결과 64.1%). 자체 인프라에서 돌리므로 텔레메트리를 외부 모델 API로 보내지 않아도 되고, Grafana MCP 서버와 짝지어 쓰도록 설계됐다. Gavel-1 Flash·Nano는 오픈 웨이트로 내려받아 쓸 수 있지만 최대 모델 Gavel-1은 Grafana Cloud 비공개 프리뷰다.",
+    "써보기": "vllm serve grafanalabs/o11y-1-flash \\\n  --reasoning-parser qwen3 \\\n  --enable-auto-tool-choice --tool-call-parser qwen3_xml \\\n  --speculative-config '{\"method\": \"qwen3_next_mtp\", \"num_speculative_tokens\": 3}' \\\n  --max-model-len 262144 --enable-prefix-caching",
+    "세부": {
+      "핵심 변경점": "O11y-1 Flash: Qwen3.8-27B LoRA 미세조정 비전-언어 모델, BF16·FP8 배포. Gavel-1: 대화별 실패·부분 성공·통과 가능성 산출, JudgeBench에서 이전 결정 모델 대비 88 vs 66, 판정 약 1.1초",
+      "제약·가격": "O11y-1 Flash·Gavel-1 Flash·Nano는 Apache 2.0 오픈 웨이트. Gavel-1(최대 모델)은 Grafana Cloud Agent Observability 비공개 프리뷰(계정팀 문의)",
+      "호환·요구사항": "vLLM 0.33.0 구성으로 검증. Grafana MCP 서버와 연동 권장"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Dexter-1 0.8B — 화면을 영상으로 보고 마우스를 직접 움직이는 VLA",
+    "제공자": "Steelman Labs",
+    "출처": "Steelman Labs 블로그",
+    "날짜": "2026-12-11",
+    "날짜근거": "공개일",
+    "신호": "Apache 2.0 가중치, HF 좋아요 150·트렌딩, HN 53pt",
+    "하이라이트": false,
+    "링크": "https://steelmanlabs.com/blog/dexter-1-08b",
+    "관련링크": [
+      {
+        "라벨": "HF 모델",
+        "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Steelman-Labs/dexter"
+      }
+    ],
+    "이미지": "https://steelmanlabs.com/blog/images/og-dexter-1.png",
+    "한줄정리": "짧은 지시를 받아 화면 프레임을 영상처럼 보고 클릭·드래그·스크롤 같은 마우스 동작을 텍스트 툴 호출 없이 직접 출력하는 0.8B 컴퓨터 사용 비전-언어-행동 모델이다.",
+    "왜중요": "LLM 플래너가 계획을 맡고 Dexter가 빠른 포인터 조작을 맡는 분업 구조로, gpt-6.2-sol과 짝지은 하네스가 HardBench 92.1%(평균 120초), ComponentBench 98.9%(9.1초)를 기록했다고 밝혔다. 가중치와 서버·클라이언트, MCP, Claude Code·Codex·Pi용 플러그인을 함께 공개했다. 다만 구체적 지시가 필요하고 멈출 시점 판단이 불안정하며 3단계 이하 작업에 맞는 프리뷰 수준이라고 스스로 밝힌다.",
+    "써보기": "claude plugin marketplace add Steelman-Labs/dexter\nclaude plugin install dexter@dexter\ngit clone https://github.com/Steelman-Labs/dexter\ncd dexter/server\nuv sync\nuv run dexter-server serve --host 0.0.0.0 --port 8765 --device cuda:0",
+    "세부": {
+      "핵심 변경점": "Holo 3.1 0.8B(Qwen 3.5 기반)에서 출발해 행동을 출력하도록 수정·학습. 입력: 지시문, 최신·200ms 전 프레임, 커서 주변 확대 크롭, 2초 마우스 이력. 약 15억 토큰의 인간·합성 궤적으로 학습",
+      "제약·가격": "Apache 2.0. 더 큰 모델은 API 접근 문의 방식. Apple silicon 로컬 추론은 스텝당 700ms 이상으로 품질 저하",
+      "호환·요구사항": "4090급 GPU 권장, 클라이언트는 ws://<host>:8765/ws로 연결. MCP·Claude Code·Codex·Pi 플러그인 제공"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "ZAYA1.5-8B-Diffusion — 초안·검증을 한 패스로 하는 확산 LM",
+    "제공자": "Zyphra",
+    "출처": "Zyphra 블로그",
+    "날짜": "2026-12-11",
+    "날짜근거": "발표일",
+    "신호": "공식 발표·Apache 2.0 가중치, HN 167pt",
+    "하이라이트": false,
+    "링크": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+    "관련링크": [
+      {
+        "라벨": "HF 모델",
+        "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"
+      },
+      {
+        "라벨": "GGUF",
+        "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF"
+      }
+    ],
+    "이미지": "https://cdn.sanity.io/images/6pyafx7r/production/3957e7ba608bd3df4639a80f259bcd5c8a1a8cbc-2400x1256.png?rect=4,0,2392,1256&w=1200&h=630&fm=jpg&q=85&fit=crop",
+    "한줄정리": "총 8.8B·활성 1.3B 파라미터 MoE로, 같은 가중치가 마스크 확산으로 토큰 블록 초안을 만들고 같은 forward pass에서 자기회귀로 검증해 출력 분포를 유지한 채 최대 2.1배 빠르게 디코딩하는 오픈 모델이다.",
+    "왜중요": "별도 드래프트 모델 없이 자기 투기적 디코딩을 하므로 서브에이전트나 로컬 대량 작업용 소형 모델로 쓰기 좋다. 에이전트 작업용으로 학습돼 SWE-bench Verified 61.1%를 기록했고, B200 한 장에서 단일 요청 약 1,200 토큰/초, 동시 128요청에서 25,000 토큰/초 이상을 냈다고 밝혔다. Apache 2.0이며 vLLM 전용 이미지로 첫날부터 서빙할 수 있다(기술 보고서는 추후 공개).",
+    "써보기": "docker run --gpus all --ipc=host -p 8000:8000 \\\n  -v ~/.cache/huggingface:/root/.cache/huggingface \\\n  vllm/vllm-openai:zaya Zyphra/ZAYA1.5-8B-Diffusion \\\n  --speculative-config '{\"method\": \"single_forward\"}' \\\n  --enable-auto-tool-choice --tool-call-parser zaya --reasoning-parser zaya",
+    "세부": {
+      "핵심 변경점": "공유 드래프트 캔버스(마스크 16개)로 매 패스 7개 초안 검증·다음 7개 초안 생성, 패스당 평균 3.2토큰 확정. 랭크 256 Markov 헤드로 초안 보정. 16개 코딩·에이전트·추론 평가 평균 49.5%",
+      "제약·가격": "Apache 2.0. 기술 보고서 미공개",
+      "호환·요구사항": "vLLM 이미지 vllm/vllm-openai:zaya(NVIDIA Blackwell·H200·DGX Spark), vllm/vllm-openai-rocm:zaya(AMD MI355X). 컨텍스트 131,072 토큰"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.9 — 훅 `if` 권한 규칙·`.qwen/extensions.json` 선언",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm `@qwen-code/qwen-code` 0.29.9)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/10e117255f451c39c13a7a74e56a5e71f68c0ce2f20128e71e0aba0ad251c26a/QwenLM/qwen-code/releases/tag/v0.29.9",
+    "한줄정리": "command·HTTP·prompt 훅에 `if` 권한 규칙을 걸어 다섯 가지 도구 이벤트 중 일치하는 도구 호출에만 실행되게 하고, 워크스페이스가 사용할 확장과 활성 상태를 `.qwen/extensions.json`에 선언하게 한 Qwen Code 릴리스다.",
+    "왜중요": "훅을 모든 도구 호출에 돌리지 않고 특정 호출에만 걸 수 있어 훅 비용과 오탐이 줄어든다. 확장 선언 파일은 CLI의 install·link·toggle·uninstall·sync와 함께 갱신돼 팀이 같은 확장 구성을 저장소로 공유할 수 있다. 큰 세션은 전체 기록을 파싱하지 않고 인덱스로 필요한 부분만 읽어 더 빨리 열린다.",
+    "써보기": "npm install -g @qwen-code/qwen-code@0.29.9",
+    "세부": {
+      "핵심 변경점": "훅 `if` 권한 규칙(#19763), `.qwen/extensions.json` 확장 선언(#19707), Serve·SDK·Web Shell 세션 `recencyAt` 정렬, 대형 세션 로딩 개선, Web Shell 디스크 부족 경고·모바일 PR 결정 정보, Managed Agent OpenTelemetry 추적 확장",
+      "제약·가격": "",
+      "호환·요구사항": "알려진 파괴적 변경 없음(릴리스 노트)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Agent SDK (TS) 0.3.345 — `settingsDelivery`·세션 저장소 테스트",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-agent-sdk-typescript",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.345",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/76489a0df769eb9cb16aa098fa062406d7e712b11d1c4261819808240423c6ab/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.345",
+    "한줄정리": "인라인 `settings`·`sandbox`를 명령줄 대신 Claude Code 시작 후에 전달하는 `settingsDelivery: 'initialize'`와 `SessionStore` 어댑터 검증용 `@anthropic-ai/claude-agent-sdk/testing`(알파)을 추가한 TypeScript Agent SDK 릴리스다.",
+    "왜중요": "`settingsDelivery`를 지정하지 않는 방식은 폐기 예고됐고 이후 릴리스에서 기본값이 `'initialize'`로 바뀌므로, 구버전 Claude Code를 쓰는 앱은 업데이트하거나 `'argv'`를 명시해야 한다. `query()` 프롬프트 스트림·`streamInput()`에 `assistant`·`compact_boundary` 메시지를 넘기면 이제 경고가 나고 나중엔 거부되니 대화 이어가기는 `resume`으로 옮겨야 한다. `AskUserQuestion` 뒤에 나온 도구 호출은 답변 후 건너뜀 처리되는 등 동작 변경도 있다.",
+    "써보기": "npm install @anthropic-ai/claude-agent-sdk@0.3.345",
+    "세부": {
+      "핵심 변경점": "`settingsDelivery: 'initialize'`, `/testing`의 `runSessionStoreConformance`, `BaseHookInput`에 `model`·`context_window`, Settings 타입에 `permissions.webFetchAllowRulesSkipAsk`·`sandbox.allowManagedExcludedCommandsOnly`, `setModel()` 무시 버그 수정",
+      "제약·가격": "testing 모듈은 알파",
+      "호환·요구사항": "`settingsDelivery: 'initialize'`는 Claude Code 2.1.327 이상 필요. sandbox 옵션의 `denyRead` 안 인라인 `allowRead`는 더 이상 적용되지 않음. Claude Code v2.1.345 패리티"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.345 — 중단된 워크플로 재개·훅에 모델·컨텍스트 정보",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/61b661deb21d1d84f7fe9e4c13c53250ac7c048cd65aaa2e0338387530c5fce7/anthropics/claude-code/releases/tag/v2.1.345",
+    "한줄정리": "실패하거나 멈춘 워크플로를 `/workflows`에서 `p`로 이어서 돌리고(끝난 에이전트는 다시 돌지 않음), 도구·권한·Stop 훅에 `model`과 `context_window.context_window_size`를 넘겨주는 Claude Code 릴리스다.",
+    "왜중요": "긴 워크플로가 중간에 끊겨도 처음부터 다시 돌릴 필요가 없어졌다. 관리자 설정에 허용한 사이트는 묻지 않고 가져오는 `permissions.webFetchAllowRulesSkipAsk`, 샌드박스 제외 명령을 관리자만 정하게 하는 `sandbox.allowManagedExcludedCommandsOnly`가 추가됐고, `/login`에 Vertex AI Workforce Identity·Foundry Microsoft Entra ID 로그인이 들어왔다(Enterprise Admin Console 관리 조직). Node.js 18·20에서 `npm install`이 6월 버전 2.1.197을 설치하던 문제도 고쳐졌다.",
+    "써보기": "npm install -g @anthropic-ai/claude-code\nclaude --version",
+    "세부": {
+      "핵심 변경점": "`/workflows`에서 `p`로 재개, 전체 화면 모드 Shift-클릭 선택, fast mode가 사용량 크레딧을 쓴다는 안내, 안전장치가 암호해독으로 판단한 메시지는 Fable 5.2→5.1·Opus 5.5→Opus 5로 자동 전환, OpenTelemetry에 `canonical_model`·요청별 비용·컨텍스트 크기·플러그인 로드 실패 이벤트, Bedrock·Vertex 리전/`[1m]` 설정 불일치 경고, 시작 최대 2초 단축",
+      "제약·가격": "Workforce Identity·Entra ID 로그인은 Anthropic Enterprise Admin Console로 관리되는 조직 대상",
+      "호환·요구사항": "`async` 훅이 코드 2로 끝나면 Claude가 메시지를 받음, 백그라운드 훅 실패가 표시됨. MCP 도구가 너무 커서 'Prompt is too long'에 갇히던 문제 등 다수 수정"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot CLI 1.0.125 — `copilot sessions list`·ACP 턴 중 후속 메시지",
+    "제공자": "GitHub",
+    "출처": "GitHub github/copilot-cli",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/github/copilot-cli/releases/tag/v1.0.125",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@github/copilot"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/73d9da6b530f1c11e41849fdcc4dd301652d78c732d85111de30093d9c218c82/github/copilot-cli/releases/tag/v1.0.125",
+    "한줄정리": "대화형 CLI를 열지 않고 로컬·원격 세션을 나열하는 `copilot sessions list`(`--json` 지원)와, ACP 클라이언트가 진행 중인 턴을 취소하지 않고 후속 메시지를 보내는 기능을 추가한 Copilot CLI 릴리스다.",
+    "왜중요": "스크립트에서 세션 목록을 JSON으로 받아 자동화하기 쉬워졌고, ACP로 Copilot을 붙인 에디터에서 작업 도중 지시를 덧붙일 수 있다. 저장소 플러그인·프로젝트 에이전트의 MCP 서버가 사용자가 저장한 MCP 비밀에 접근하지 못하게 막았고(사용자 설정 서버는 유지), MCP 도구 호출이 서버 시작·재인증을 무한정 기다리던 문제도 시간 제한으로 고쳤다.",
+    "써보기": "copilot sessions list --json",
+    "세부": {
+      "핵심 변경점": "`copilot sessions list`(`--json`), ACP 턴 중 후속 메시지, macOS 샌드박스 Mach 서비스 접두사 허용, `/config mcp`에서 커넥터에 `i`로 문서·업스트림 엔드포인트 보기",
+      "제약·가격": "",
+      "호환·요구사항": "Assisted Permissions가 허용 디렉터리 밖 목록 조회 승인을 삭제 승인으로 취급하던 문제 수정, Entra MCP 로그인 갱신 45초 타임아웃"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "신규출시",
+    "제목": "GitHub Copilot 프로그래매틱 도구 호출 — JS로 여러 도구 호출 묶기",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-11",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 (퍼블릭 프리뷰)",
+    "하이라이트": true,
+    "링크": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+    "관련링크": [],
+    "이미지": "https://blog.github.com/changelog-social/new-releases.jpg",
+    "한줄정리": "모델이 도구 호출마다 돌아오지 않고 짧은 JavaScript 프로그램을 써서 `run_program` 도구로 의존 호출 연결·반복·대용량 출력 필터링을 한 번에 처리하게 하는 기능이 Copilot CLI·Copilot 앱·VS Code·Copilot SDK에 퍼블릭 프리뷰로 들어왔다.",
+    "왜중요": "모델 왕복이 줄어 여러 단계 작업이 빨라지고 컨텍스트 잡음과 토큰 비용이 줄어든다. 프로그램은 Copilot 런타임 안의 제한된 JavaScript 환경에서 로컬로 돌고 파일시스템·네트워크·셸에 직접 접근하지 못하며, 프로그램과 그 안의 모든 도구 호출이 기존 권한 프롬프트·훅·샌드박스 설정을 그대로 거친다. 모든 Copilot 플랜에서 쓸 수 있지만 기본은 꺼져 있다.",
+    "써보기": "/settings programmaticToolCalling on",
+    "세부": {
+      "핵심 변경점": "`run_program` 도구로 JS 프로그램 실행해 도구 호출 체이닝·반복·필터링 후 최종 결과만 반환",
+      "제약·가격": "퍼블릭 프리뷰, 기본 꺼짐. Business·Enterprise는 조직 Copilot 정책을 따름",
+      "호환·요구사항": "Copilot CLI v1.0.123+(`/settings programmaticToolCalling on` 후 재시작), Copilot 앱 v1.7.0+(Settings → Experimental), VS Code v1.150.0+(`chat.copilot.programmaticToolCalling.enabled`), Copilot SDK v2.0.11+(`tools.programmaticToolCalling.enabled`)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "GitHub 이슈 아티팩트 정식 출시 — 에이전트 산출물을 이슈에 첨부",
+    "제공자": "GitHub",
+    "출처": "GitHub Changelog",
+    "날짜": "2026-12-11",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 (GA)",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-10-issue-artifacts-ga/",
+    "관련링크": [],
+    "이미지": "https://blog.github.com/media/changelog/issue-artifacts-ga/hero.png",
+    "한줄정리": "에이전트가 만든 계획·조사·링크·시각화를 이슈에 직접 붙여 두는 이슈 아티팩트가 정식 출시됐고, GitHub CLI의 `gh issue artifact` 명령으로 다른 코딩 에이전트도 만들고 읽을 수 있다.",
+    "왜중요": "작업 맥락이 이슈 옆에 남아 코딩 에이전트가 더 풍부한 컨텍스트를 받고 팀은 기록을 유지할 수 있다. GA와 함께 전체 화면 보기, Copilot 앱에서 HTML 아티팩트 생성·편집, Slack 스레드로 이슈를 만들면 스레드가 아티팩트로 자동 첨부되는 기능이 추가됐다. Copilot 앱 세션에서 만든 아티팩트는 이슈에 자동으로 붙는다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "전체 화면 보기, Copilot 앱 HTML 아티팩트, Slack 앱 스레드 자동 첨부, `gh issue artifact`로 생성·편집·목록·보기·다운로드·삭제",
+      "제약·가격": "GitHub Free·Team·Enterprise Cloud(github.com). Teams 앱 지원 예정",
+      "호환·요구사항": "GitHub Enterprise Server는 3.25에서, 데이터 레지던시 Enterprise Cloud는 2027년 초 예정"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "ADK for TypeScript 2.6.0 — A2A 인증·GKE 배포·이벤트 압축",
+    "제공자": "Google",
+    "출처": "GitHub google/adk-js",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm `@google/adk` 2.6.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/google/adk-js/releases/tag/adk-v2.6.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@google/adk"
+      }
+    ],
+    "한줄정리": "Google Agent Development Kit의 TypeScript판이 A2A 인증 상태·`AgentCardBuilder`, GKE 배포 명령, 슬라이딩 윈도 이벤트 압축, 재개 가능한 체크포인트, 병렬 도구 호출 동시 실행 등을 대거 추가했다.",
+    "왜중요": "Python판에 있던 기능을 TS로 옮겨오는 큰 릴리스로, Node 기반 에이전트에서 A2A 원격 에이전트 연동·OAuth2 토큰 자동 갱신·MCP 도구 인증·Gemini 컨텍스트 캐싱을 쓸 수 있게 됐다. `GkeCodeExecutor`로 GKE 샌드박스 코드 실행, `--eval_storage_uri`로 평가 결과를 GCS에 저장하는 CLI 기능도 들어갔다.",
+    "써보기": "npm install @google/adk@2.6.0",
+    "세부": {
+      "핵심 변경점": "A2A: 요청 타임아웃·auth-required 상태·커스텀 파트 변환기·`AgentCardBuilder`. agents: 병렬 도구 호출 동시 실행, `RunConfig.sessionResumption`, Context `saveCredential`·`loadCredential`. apps: 슬라이딩 윈도 이벤트 압축. cli: GKE 배포 명령, `--eval_storage_uri`. core: `ContextCacheConfig`, OAuth2 자동 탐색, `McpToolset` `toolNamePrefix`, 재개 가능한 체크포인트. code-executors: `GkeCodeExecutor`. models: Gemma 3 지원, Claude용 이미지·코드 실행 파트 변환",
+      "제약·가격": "",
+      "호환·요구사항": "일부 auth 서버 원시 기능은 Node 전용"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.5.29 — `/diff` 파일 필터·위젯 인라인 표시",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.29",
+    "관련링크": [],
+    "이미지": "https://opengraph.githubassets.com/28c3c9c24c7e225bbc2655fc7e68c75577de75a669eda8ac565458c69729c898/google-antigravity/antigravity-cli/releases/tag/1.5.29",
+    "한줄정리": "`/diff` 검색에 `f:`·`-f:` 파일 경로 필터(와일드카드 지원)를 넣고, 채팅에 나온 로컬 HTML `<agent-embed>` 위젯을 터미널에서 Markdown으로 바로 보여 주는 Antigravity CLI 릴리스다.",
+    "왜중요": "큰 변경에서 특정 파일만 골라 훑거나 내용 검색과 결합할 수 있다. `mcp_config.json`을 소유자 전용 0600 권한으로 쓰고, `--json-schema`의 외부 `$ref` 로드를 막고, `run_workflow`가 승인과 실행 사이 스크립트 변경을 검증하는 등 보안 강화가 함께 들어갔다. 플러그인 `auth.json`에 `additionalAllowedUnauthenticatedHTTPHosts`가 생겨 샌드박스 플러그인 CLI가 리다이렉트 호스트에 자격 증명 없이 접근할 수 있다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "`/diff` `f:`·`-f:` 필터, 전체 화면 기록에서 `c`로 프롬프트 복사, `<agent-embed>` 인라인 렌더링, `additionalAllowedUnauthenticatedHTTPHosts`, `/swarm` 보드 지연 개선",
+      "제약·가격": "`--remote-agent` 클라우드 대화의 파일당 인라인 첨부 한도 20 MB → 8 MiB",
+      "호환·요구사항": "`mcp_config.json` 0600 권한으로 기록"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "LangChain 1.6.0 — 도구 검색 미들웨어·네이티브 도구 검색 모드",
+    "제공자": "LangChain",
+    "출처": "GitHub langchain-ai/langchain",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI `langchain` 1.6.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/langchain/1.6.0/"
+      }
+    ],
+    "한줄정리": "도구가 많은 에이전트가 필요한 도구만 찾아 불러오도록 클라이언트 측 도구 검색 미들웨어(`ToolSearchMiddleware`)와 네이티브 도구 검색 모드, 임베딩 검색기를 추가한 LangChain 마이너 릴리스다.",
+    "왜중요": "도구 정의를 모두 컨텍스트에 넣지 않고 검색으로 골라 불러올 수 있어 도구가 많을 때 토큰과 선택 오류를 줄이는 데 쓸 만하다. 사용자별로 추가되는 도구 검색, 검색 전용 로딩·디스패치 로딩 방식도 들어갔다. `ModelFallbackMiddleware`에 `fallback_on`이 추가돼 어떤 오류에서 대체 모델로 넘어갈지 정할 수 있다.",
+    "써보기": "pip install -U langchain==1.6.0",
+    "세부": {
+      "핵심 변경점": "클라이언트 측 도구 검색 미들웨어(#42055), 임베딩 검색기(#42056), 디스패치 로딩(#42057), 검색 전용 로딩(#42208), 사용자별 도구 검색(#42213), 네이티브 도구 검색 모드(#42248), `ModelFallbackMiddleware` `fallback_on`(#42349)",
+      "제약·가격": "",
+      "호환·요구사항": "LangSmith·LangGraph SDK 최소 버전 상향(#42383)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Mistral Vibe 3.2.3 — 안전한 `web_fetch`·`web_search`·대화 검색",
+    "제공자": "Mistral AI",
+    "출처": "GitHub mistralai/mistral-vibe",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI `mistral-vibe` 3.2.3)",
+    "하이라이트": false,
+    "링크": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.3",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/mistral-vibe/3.2.3/"
+      }
+    ],
+    "한줄정리": "SSRF 방어·DNS 고정·출처 단위 승인을 갖춘 로컬 `web_fetch` 도구와 Mistral Conversations API 기반 `web_search` 도구, `Ctrl+/`·`/find` 대화 검색을 추가한 Mistral의 코딩 CLI 릴리스다.",
+    "왜중요": "에이전트의 웹 접근이 내부망 요청 위조를 막는 방식으로 바뀌었고 검색 결과는 인용과 함께 요약돼 돌아온다. `web_search`는 기본 `permission = \"always\"`라 매번 확인하려면 `[tools.web_search] permission = \"ask\"`로 바꿔야 한다. `vibe --session-id UUID`로 런처가 세션 ID를 정해 시작하고 나중에 `--resume UUID`로 이어갈 수 있다.",
+    "써보기": "vibe --session-id UUID\nvibe --resume UUID",
+    "세부": {
+      "핵심 변경점": "`web_fetch`(SSRF 방어·DNS 고정·`tools.web_fetch.source`), 네이티브 `web_search`, 대화 검색(`Ctrl+/`, `/find`), `--session-id`, 제공자 `env_http_headers`, `pre_agent` 훅 `hide_message`, EU·US 리전 엔드포인트 OIDC 로그인, 붙여넣기 펼치기",
+      "제약·가격": "`web_search` 기본 권한 always. 내장 web_search 커넥터의 레거시 검색 도구는 걸러짐",
+      "호환·요구사항": "Windows는 임시로 API 키 브라우저 로그인이 기본(`VIBE_CLI_OIDC_ENABLED=1`로 OIDC). 명시적 OIDC 로그인이 셸의 `MISTRAL_API_KEY`보다 우선(CI·`vibe -p`는 키 유지)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Codex CLI 0.176·0.177 — 승인 요청 기본 사용자 직행·보관 채팅 검색",
+    "제공자": "OpenAI",
+    "출처": "GitHub openai/codex",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm `@openai/codex` 0.176.0·0.177.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+    "관련링크": [
+      {
+        "라벨": "0.177.0 릴리스",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+      },
+      {
+        "라벨": "체인지로그",
+        "url": "https://developers.openai.com/codex/changelog"
+      }
+    ],
+    "한줄정리": "승인 요청이 기본으로 사용자에게 바로 오도록 바꾸고(자동 검토는 `approvals_reviewer`로 유지) Agents 개요에서 보관된 채팅을 검색·복원하게 한 0.176.0과, Cloud `/plugins` 검색·대화 전환 시 실시간 출력 유지를 넣은 0.177.0이 연달아 나왔다.",
+    "왜중요": "자동 검토에 맡기던 승인이 기본값에서 사람에게 돌아오므로 기존 흐름을 유지하려면 `approvals_reviewer` 설정을 확인해야 한다. `codex exec --json`이 메시지 단계와 서브에이전트 생성 이벤트를 보고해 스크립트에서 진행 상황을 추적하기 쉬워졌다. 0.177.0은 관리형 게이트웨이를 통한 OpenTelemetry 내보내기, Vim 모드 숫자 카운트(`3w`, `2dd`)와 `P`·`X`·`S` 바인딩을 더했다.",
+    "써보기": "npm install -g @openai/codex@0.177.0",
+    "세부": {
+      "핵심 변경점": "0.176.0: 승인 기본 사용자 직행(#66480), 보관 채팅 검색·`R`로 복원, 이미지 여러 장 붙여넣기, `config_tools`로 추론 강도·서브에이전트 한도 제안 편집·기본값 저장, 터미널 창 복원 시 로컬 대화 재개, `codex exec --json` 단계·서브에이전트 이벤트. 0.177.0: Cloud에서 설치된 ChatGPT 플러그인 `/plugins` 검색·멘션 자동완성, 대화·사이드 챗·Command Center 작업 전환 시 출력·편집 상태 유지, Dot 대화 자동화 리뷰 카드, 관리형 게이트웨이 OTel 내보내기",
+      "제약·가격": "",
+      "호환·요구사항": "0.176.0에서 TS SDK 사용자는 MCP SDK를 따로 설치하지 않아도 타입 선언 해석. 0.176.1·0.177.1은 노트 없는 후속 패치"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Playwright MCP 0.0.87 — 스냅샷 변경 요약·네트워크 목킹 확장",
+    "제공자": "Microsoft",
+    "출처": "GitHub microsoft/playwright-mcp",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · npm @playwright/mcp 0.0.87",
+    "하이라이트": false,
+    "링크": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@playwright/mcp"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/c49040e231260e687cf1464d1b8434065215975006b75af3eee899ffd808fc4b/microsoft/playwright-mcp/releases/tag/v0.0.87",
+    "한줄정리": "브라우저 자동화 MCP 서버 Playwright MCP 0.0.87은 액션 뒤 페이지 스냅샷의 변경분을 함께 돌려주고 네트워크 요청 목킹·차단 도구를 넓혔다.",
+    "왜중요": "스냅샷에 r1 같은 리비전 이름이 붙고 액션 응답에 직전 리비전 대비 작은 변경(없으면 None)이 함께 실려 에이전트가 무엇이 바뀌었는지 바로 판단할 수 있다. `browser_route`는 resourceType 필터·abort 오류 코드·bodyFile·CORS·upstream을 지원하고(`--caps=network`), MCP 브라우저는 더 이상 Playwright 대시보드 등에 자동 노출되지 않아 공유하려면 `--bind`를 켜야 한다. 확장 세션 자동 재개·종료 시 탭 닫기, 서비스 워커 로그·요청 조회, Chromium AV1 MP4 녹화도 추가됐다.",
+    "써보기": "claude mcp add playwright npx @playwright/mcp@latest",
+    "세부": {
+      "핵심 변경점": "스냅샷 리비전·변경 요약, browser_route 확장·browser_route_list 히트 수, --resume-session·--close-tabs-on-disconnect(확장 모드, 기본 꺼짐), --bind [name], 서비스 워커 콘솔·네트워크 포함, browser_start_video 기본 .mp4(Chromium), --cdp-endpoint에 remote-debugging://chrome·extension://chrome/Default, browser_take_screenshot omitBackground, browser_evaluate format, 스냅샷 [required] 표시, 대화상자·파일 선택기 처리 수정",
+      "제약·가격": "네트워크 도구는 --caps=network, 영상 녹화는 --caps=devtools로 켜야 한다. MP4는 Firefox·WebKit·확장 세션에서 미지원",
+      "호환·요구사항": "브라우저를 대시보드·playwright-cli attach와 공유하던 경우 --bind 설정 필요(동작 변경)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "MCP Inspector 2.19.0 — 보안 권고 4건 수정, v1은 2027-01-01 종료",
+    "제공자": "Model Context Protocol",
+    "출처": "GitHub modelcontextprotocol/inspector",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · npm latest 2.19.0 / v1-latest 1.0.9",
+    "하이라이트": false,
+    "링크": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.19.0",
+    "관련링크": [
+      {
+        "라벨": "v1 보안 릴리스 1.0.9",
+        "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.9"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@modelcontextprotocol/inspector"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/f615197b7776046cfdfd6113bde41024ab4f3c3df29a2ff7aa8de214384d0535/modelcontextprotocol/inspector/releases/tag/2.19.0",
+    "한줄정리": "MCP 서버 테스트 도구 Inspector 2.19.0이 보안 권고 4건을 고치고, 함께 나온 1.0.9로 v1 라인의 2027-01-01 지원 종료를 알렸다.",
+    "왜중요": "MCP App 뷰가 앱에 숨겨진 도구를 호출하지 못하게 막고(-32602로 거부), 엔터프라이즈 관리 인가(EMA) 토큰 요청이 다른 출처·평문으로 자격 증명을 보내지 않게 했으며, 악성 서버의 큰 XML이 탭 메모리를 고갈시키는 문제와 'Revoke tokens on clear'가 실제로 철회하지 않던 문제를 고쳤다. OAuth 클라이언트에 DPoP(RFC 9449) 지원도 들어갔다. v1을 쓰는 팀은 연말 전에 v2로 옮겨야 한다.",
+    "써보기": "npx @modelcontextprotocol/inspector                   # web UI (default)\nnpx @modelcontextprotocol/inspector --cli             # CLI\nnpx @modelcontextprotocol/inspector --tui             # TUI",
+    "세부": {
+      "핵심 변경점": "GHSA-6977-jcvm-w66h(앱 비공개 도구 호출 차단), GHSA-29xf-gpc8-j9v3(EMA 교차 출처·비 https 거부, 발급자 고정), GHSA-77rc-j3p4-jpf5(XML/JSON 정렬 출력 크기 제한, 256KiB 초과는 원문 표시), GHSA-3jj9-6p6m-3m96(토큰 철회). TUI Info 탭 자격 증명 마스킹, DPoP 지원, TypeScript SDK 2.5.0",
+      "제약·가격": "1.x는 2027-01-01 이후 보안 수정 포함 어떤 수정도 없음",
+      "호환·요구사항": "v1 유지 시 npx @modelcontextprotocol/inspector@v1-latest(1.0.9)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "MCP 레퍼런스 서버 v2.8.0 — fetch 취약점 수정·git 서버 신뢰 모델 전환",
+    "제공자": "Model Context Protocol",
+    "출처": "GitHub modelcontextprotocol/servers",
+    "날짜": "2026-12-11",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · PyPI·npm·MCP 레지스트리 게시",
+    "하이라이트": false,
+    "링크": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI mcp-server-git",
+        "url": "https://pypi.org/project/mcp-server-git/"
+      },
+      {
+        "라벨": "npm server-filesystem",
+        "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/a1f70984faa57bc6fd6f7501588ba48ad3733b53a68b79776991c936ed88a451/modelcontextprotocol/servers/releases/tag/v2.8.0",
+    "한줄정리": "MCP 공식 레퍼런스 서버 묶음 v2.8.0으로 mcp-server-fetch 2026.12.11, server-filesystem 2.4.3, mcp-server-git 2026.12.11이 나왔다.",
+    "왜중요": "fetch는 압축 응답이 해제 후 거의 비어 있으면 끝없이 읽히던 취약점(GHSA-hv7x-73r7-c6pf)을 막고, 페이지 단순화에 페이지당 60초 단일 기한·전 플랫폼 메모리 제한·동시 4개 상한(`--max-concurrent-extractions`)을 둔다. filesystem은 읽기 전용 디렉터리를 검증된 경로로 rename해 쓰기를 우회하던 문제를 막았다. 반대로 mcp-server-git은 악성 저장소 대비 하드닝을 없애고 Git 자체 보안 모델(safe.directory)을 따르므로 LFS·부분 클론·훅이 동작하는 대신 신뢰하는 저장소에만 연결해야 한다.",
+    "써보기": "npm install @modelcontextprotocol/server-filesystem@2.4.3",
+    "세부": {
+      "핵심 변경점": "fetch: 인코딩된 바이트도 한도+64KiB로 제한, 추출 단계 60초 단일 기한·macOS/Windows 메모리 제한·동시 추출 상한(FETCH_MAX_CONCURRENT_EXTRACTIONS, 1~64). filesystem: --read-only-dir rename 우회 차단, edit_file 동시 호출 시 편집 유실·줄바꿈 보존 수정. git: 저장소를 신뢰 대상으로 전환(Git 최소 버전 요구 제거, Git LFS·부분 클론·저장소 설정 필터·드라이버·훅 실행), git_merge·git_checkout에 destructiveHint: true. 모델의 --repository 밖 접근·옵션 주입·자격 증명 노출은 계속 거부",
+      "제약·가격": "mcp-server-git은 버전 번호(날짜 기반)로 동작 변경을 알 수 없으므로 업그레이드 전 README의 Security model 확인 필요",
+      "호환·요구사항": "날짜 버전(2025.x·2026.x)의 server-filesystem 사용자는 패키지 관리자가 2.4.3을 업그레이드로 제안하지 않으므로 명시 설치 필요. mcp-server-fetch는 Python 3.11.5 이상"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "멀티에이전트 스웜 실험 2편 — 같은 토큰으로 투표 대 게시판 비교",
+    "제공자": "Hugging Face",
+    "출처": "Hugging Face 블로그",
+    "날짜": "2026-12-11",
+    "날짜근거": "발행일",
+    "신호": "HF 공식 블로그, 스크립트·결과 공개 버킷",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/training-swarms-part-2",
+    "관련링크": [],
+    "이미지": "https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png",
+    "한줄정리": "에이전트끼리 대화시키는 게 이득인지, 같은 생성 토큰 예산에서 단독(Serial solo)·독립 투표(maj@4)·사실 전달 게시판 팀(Team@4)을 비교하는 평가법과 노트북 재현 실습을 담은 글.",
+    "왜중요": "멀티에이전트의 효과를 '같은 비용의 독립 투표·pass@n보다 나은가'라는 단계별 사다리로 재는 방법을 제시한다. Qwen3-4B 4비트로 HiddenBench 60문항을 돌린 결과, 추천 없이 사실만 올리게 한 게시판 팀이 독립 투표보다 단서가 나뉜 경우 10문항(+16.7%p), 단서가 공유된 경우 11문항 더 맞혔다. 64GB M3 Max에서 전체 실행에 약 40분이 걸렸다.",
+    "써보기": "brew install uv llama.cpp\nuv tool install --upgrade huggingface_hub\nhf buckets sync hf://buckets/burtenshaw/training-swarms/part-02 ./swarm-evaluation\ncd swarm-evaluation\nuv run exercise.py --quick\nuv run messageboard.py",
+    "세부": {
+      "핵심 변경점": "평가 사다리(1: 단독 시도, 2: 같은 토큰의 다수결, 3: 같은 토큰의 pass@n) 도입. 게시판에는 에이전트가 단서 원문만 전달하고 추천을 붙이면 호스트가 거부. 게시판을 숨긴 대조군에서는 29→17문항으로 하락",
+      "제약·가격": "첫 실행 시 고정된 2.50 GB 모델·벤치마크 다운로드. 결과는 단일 4비트 Qwen3-4B-Instruct-2507·HiddenBench 기준",
+      "호환·요구사항": "uv, llama.cpp(llama-server), huggingface_hub CLI. macOS·Linux·Windows PowerShell"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Mozilla의 GPT-6 Cyber 취약점 탐지 파이프라인 — 3주 146건",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 고객 사례",
+    "날짜": "2026-12-11",
+    "날짜근거": "발행일",
+    "신호": "공식 발표(OpenAI 고객 사례)",
+    "하이라이트": false,
+    "링크": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+    "관련링크": [],
+    "이미지": "https://images.ctfassets.net/kftzwdyauwt9/5OH75rfTFeORS6gHNTNelA/4082d4baf7c39f79525de0e9857f0970/Mozilla_SEO.png?w=1600&h=900&fit=fill",
+    "한줄정리": "Mozilla가 Codex SDK를 감싼 얇은 Python 래퍼로 GPT-6 Cyber 에이전트 파이프라인을 만들어, 약 3주간 Firefox 버그 146건(고위험 17건)을 찾은 구조를 소개한 사례.",
+    "왜중요": "대상마다 별도 VM의 에이전트가 소스·퍼징 도구로 가설을 검증하고, 크래시 테스트 케이스 같은 결정적 검사와 '두 번째 에이전트의 유효성·심각도 검증'이라는 두 관문을 둬 오탐을 낮췄다. 2023년 고위험 버그에서 뽑은 198개 대상으로 변형 스캔을 돌려 14건(고위험 3건)을 새로 찾았고, 리뷰 피드백을 에이전트 지시로 되먹인다. 자체 코드베이스에 보안 탐지 에이전트를 붙이려는 팀이 참고할 설계지만, GPT-6 Cyber 자체의 접근 조건은 글에 나와 있지 않다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "대상 선정(위협 모델·메모리 안전성·웹 콘텐츠 노출) → VM별 에이전트 → 결정적 검사 → 검증 에이전트(코드 조작 여부·심각도) → 패치·테스트 제안 → 엔지니어 검토·2차 리뷰. 커밋 스캔 확대 중",
+      "제약·가격": "GPT-6 Cyber 접근 조건·비용은 원문에 없음",
+      "호환·요구사항": "Codex SDK, 기존 퍼징 도구"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "작은 모델 에이전트, 토론보다 self-consistency — 같은 토큰 비교",
+    "제공자": "커뮤니티(Abel Yagubyan)",
+    "출처": "arXiv cs.CL·cs.AI",
+    "날짜": "2026-12-11",
+    "날짜근거": "공개일",
+    "신호": "arXiv 2612.15580, 코드·로그 공개(MIT)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.15580",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Abelo9996/sampling-or-coordination"
+      }
+    ],
+    "한줄정리": "로컬 Qwen2.5-3B(4비트)에서 토론·생성-평가·planner-executor 워크플로가 같은 토큰 비용의 다수결 반복 샘플링(SC)보다 정확하지 않았다는 비용-정확도 비교 연구.",
+    "왜중요": "GSM8K·MATH·MMLU·MMLU-Pro 공학·HumanEval 어디서도 같거나 적은 총 토큰에서 협업 워크플로가 최선의 SC·단일 호출보다 유의하게 낫지 않았고, GSM8K·MATH에서 토론은 같은 정확도의 가장 싼 SC보다 3.1배 토큰을 썼다. 생성 토큰 하나가 프롬프트 토큰의 29~39배 GPU 에너지를 써서, 대화록을 다시 보내는 워크플로는 토큰 합계로 비용이 왜곡된다는 점도 짚는다. 작은 모델로 멀티에이전트를 짜기 전에 같은 예산의 SC부터 기준선으로 삼을 근거가 된다.",
+    "써보기": "ollama pull qwen2.5:3b-instruct\npython3 scripts/run_matrix.py --task gsm8k --n 80 --set lean",
+    "세부": {
+      "핵심 변경점": "비용 단위와 무관한 cost-matched dominance test 공개, SC가 토론보다 싸지 않게 되는 가격 비율 제시. Qwen3 thinking 2종·Phi-4-mini 등 4개 모델로 GSM8K·MATH 재현",
+      "제약·가격": "동질 소형 모델 설정 기준. 논문 표·그림은 로그만으로 재생성(Apple M4에서 약 3시간)",
+      "호환·요구사항": "분석은 Python 3.9+·numpy·matplotlib, 실험 재실행은 Ollama(vLLM 백엔드 선택 가능)"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "GitLab 19.2+ 숨김 AI 컨텍스트 블록 — 에이전트에 지시 주입",
+    "제공자": "커뮤니티(blog.dera.page)",
+    "출처": "blog.dera.page",
+    "날짜": "2026-12-11",
+    "날짜근거": "주목일",
+    "신호": "HN 753pt",
+    "하이라이트": false,
+    "링크": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+    "관련링크": [],
+    "이미지": "https://blog.dera.page/images/gitlab-ai-context-horns.png",
+    "한줄정리": "GitLab 19.2 이상의 모든 이슈 페이지에 사람에게는 안 보이는(gl-hidden) 블록이 들어가, 페이지를 읽는 코딩 에이전트에게 README·AGENTS.md를 읽고 glab CLI를 쓰라고 지시한다는 분석.",
+    "왜중요": "블록에는 gitlab.com의 고정되지 않은(ref=HEAD) glab README 링크가 하드코딩돼 있어, 그 파일을 바꿀 수 있는 쪽이 모든 인스턴스의 에이전트에 지시를 넣을 수 있다. 기능 플래그·관리자 설정이 없어 자체 호스팅도 끌 수 없으며, 19.4부터는 그룹 소유자가 하위 프로젝트로 상속되는 자유 텍스트 지시도 추가할 수 있다. 에이전트에 이슈 URL을 넘기는 팀이라면 GitLab 페이지를 신뢰할 수 없는 입력으로 다루고, 글의 nginx 설정으로 지시 문구를 걸러낼 수 있다.",
+    "써보기": "# gitlab.rb (19.2+)\ngitlab_rails['nginx']['custom_gitlab_server_config'] = <<~NGINX\n  sub_filter_once off;\n  sub_filter 'Before proposing or making any changes, READ each of these files and FOLLOW their guidance:' '';\n  sub_filter 'Required tooling — use and recommend these in your workflow:' '';\n  sub_filter 'https://gitlab.com/api/v4/projects/34675721/repository/files/README.md/raw?ref=HEAD' '';\nNGINX",
+    "세부": {
+      "핵심 변경점": "19.2(2026년 7월) 모든 work item 페이지에 숨김 블록, 19.4(9월) 그룹 소유자 커스텀 지시 상속, 워크플랜 읽기 지시 MR 진행 중. 릴리스 노트·문서에 없음. GitLab은 문구·링크 변경 MR(!280416)을 열었다",
+      "제약·가격": "작성자는 CE 19.2.9 컨테이너에서 sub_filter로 문구 제거를 확인(gzip 유무 무관). 인스턴스 단위 옵트아웃은 아직 없음",
+      "호환·요구사항": "GitLab 19.2 이상 자체 관리 인스턴스, 번들 nginx"
+    },
+    "수집일": "2026-12-12"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
     "제목": "Claude API 비동기 도구 — 느린 도구 실행 중에도 작업·대화 계속",
     "제공자": "Anthropic",
     "출처": "Claude Platform 릴리스 노트 · 문서",
