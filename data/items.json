@@ -1,6 +1,371 @@
 [
   {
     "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "GPT-6.3 Astra — 오디오·영상 직접 이해, 최대 24시간 persistent 추론",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 블로그·API 체인지로그",
+    "날짜": "2026-12-12",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 1667pt",
+    "하이라이트": true,
+    "링크": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "관련링크": [
+      {
+        "라벨": "모델 문서",
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+      },
+      {
+        "라벨": "Persistent reasoning 가이드",
+        "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+      },
+      {
+        "라벨": "영상 이해 도구 가이드",
+        "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+      }
+    ],
+    "이미지": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+    "한줄정리": "OpenAI의 새 플래그십 추론 모델로, API에서 `gpt-6.3-astra`로 바로 쓸 수 있고 오디오를 토큰으로 직접 처리하며 영상 이해 도구와 최대 24시간짜리 persistent 추론(베타)을 함께 내놨다.",
+    "왜중요": "가격은 GPT-6.2 Astra와 같은 입력 $8·캐시 입력 $0.40·출력 $40(100만 토큰당)인데, API의 standard·fast 모드 서빙 속도는 25% 빨라졌다. Responses API에서 음성을 전사 없이 바로 넣거나 `video_read` 도구로 모델이 영상 구간을 골라 다시 보게 할 수 있고, persistent 추론은 한 요청에 최대 24시간을 주어 코드 마이그레이션처럼 스스로 검증하며 반복하는 작업에 맞다. 272,000 입력 토큰을 넘으면 요청 전체에 장문 요금(입력 $16·출력 $60)이 붙고, persistent 추론은 베타라 API가 바뀔 수 있으며 토큰 사용량이 늘 수 있다.",
+    "써보기": "from openai import OpenAI\nclient = OpenAI()\npersistent = client.responses.create(\n    model=\"gpt-6.3-astra\",\n    input=\"Fix `year % 4 == 0` to detect leap years. Check 1900, 2000, and 2024.\",\n    background=True,\n    reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}},\n    tools=[{\"type\": \"clock\"}],\n)",
+    "세부": {
+      "핵심 변경점": "오디오를 텍스트·이미지처럼 토큰으로 직접 처리, `video_read` 도구(Files API 업로드 후 server 실행 또는 앱이 프레임·오디오를 돌려주는 client 실행), Responses API persistent 추론 베타(`reasoning.experimental.persistent.deadline`은 \"24h\"만 지원, hosted `clock` 도구 포함, reasoning effort는 비움), Codex 설정에서 persistent mode 활성화. 추론 effort는 low·medium·high·xhigh·max. 자체 발표 기준 Terminal-Bench 4.1에서 Gemini 4 Neon·Claude Fable 5.2보다 높고 과제당 비용은 Fable의 10분의 1, Vals AI Code Migration 89.6%. 의료 출처 전용 웹 검색 인덱스를 쓰는 Healthcare 모델 구성(`gpt-6.3-astra-healthcare`)은 적격 고객 한정",
+      "제약·가격": "100만 토큰당 입력 $8·캐시 입력 $0.40·출력 $40(GPT-6.2 Astra와 동일). 272,000 입력 토큰 초과 시 요청 전체에 입력 $16·캐시 입력 $0.80·출력 $60. 캐시 쓰기는 30분 보존 기준이며 단문 Standard에서 12시간 캐시 쓰기는 $20. Batch는 Standard의 절반, Fast 모드는 2배. Ultrafast 모드 미지원. ChatGPT Plus·Pro·Business 사용량은 GPT-6.2 Astra 대비 3배",
+      "호환·요구사항": "Responses API·Chat Completions 지원(오디오·영상·persistent 추론은 Responses API). 영상 이해는 현재 GPT-6.3 Astra만 지원. ChatGPT·Codex는 Plus·Pro·Business·Edu·Enterprise에 순차 배포. 등급별 한도 예: Build 5,000 RPM·1,000,000 TPM"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.29.10 — 확장 기본값 선언·버전 고정 설치·Web Shell 개선",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm `@qwen-code/qwen-code` 0.29.10, 12-12 06:10Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "한줄정리": "워크스페이스 확장 선언에 비민감 기본값을 넣고, Serve에서 특정 버전 확장을 신뢰된 워크스페이스에 고정 설치할 수 있게 한 Qwen Code 릴리스.",
+    "왜중요": "워크스페이스 확장 선언의 기본값은 첫 로드 때 적용되고 재설치해도 유지되며 사용자 설정이 우선한다. Serve의 `POST /extensions/install`은 옵트인으로 정확한 확장 버전을 특정 신뢰 워크스페이스에 묶을 수 있다. Web Shell은 프롬프트 기록을 빈도순으로 정렬하고 최대 30개 고정을 지원하며, Managed Agent가 중첩 SKILL.md가 있는 스킬 아카이브를 가져온다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "확장 기본값 선언(#19769), 버전 고정 확장 설치(#19768), Web Shell 프롬프트 기록 빈도순·고정 30개(#19849), 분할 보기 상태 표시·단축키(#19884), 설정 교차 검색·Modified only 필터(#19879), Hosted Sessions 지침 고정(#19917), Managed Agent 스킬 아카이브 가져오기(#19976), `qwen serve` 세션 아티팩트에 turnId·revision(#19872)",
+      "제약·가격": "",
+      "호환·요구사항": "알려진 파괴적 변경 없음(릴리스 노트). 스트림은 고정 15분 상한 대신 콘텐츠 진행이 없을 때 끊기고 업스트림 대기 상한은 30분으로 상향(#19825)"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Agent SDK (TS) 0.3.346 — Read 도구 `part`·`notText` 필드",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-agent-sdk-typescript",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm 12-11 18:48Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.346",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk"
+      }
+    ],
+    "한줄정리": "Claude Code v2.1.346과 패리티를 맞춘 Claude Agent SDK TypeScript 릴리스로, Read 도구 출력 필드와 프롬프트 스트림 동작이 바뀌었다.",
+    "왜중요": "Read 도구의 노트북 출력에 일부 셀만 담겼을 때 `part`(firstCell, totalCells)가, 파일 출력에 Edit·Write가 거부할 이유를 담은 `notText`가 선택 필드로 붙는다. 프롬프트 스트림과 `Query.streamInput()`은 이제 control 메시지를 TypeError로 거부해 `query()`가 끝나므로, 스트림에 control 메시지를 섞어 보내던 코드는 점검이 필요하다.",
+    "써보기": "npm install @anthropic-ai/claude-agent-sdk@0.3.346",
+    "세부": {
+      "핵심 변경점": "Settings 타입에 `sandbox.allowNewRepositories`, Read 도구 `part`·`notText`, `supportedCommands()`·init 메시지 `slash_commands`에서 자주 쓰는 명령(/compact 등) 우선 정렬",
+      "제약·가격": "`update_environment_variables` 항목은 프로세스 경고와 함께 건너뜀. sandbox 옵션이 `credentials.files`를 나열하면 인라인 설정의 `filesystem.disabled: true`는 적용되지 않음",
+      "호환·요구사항": "Claude Code v2.1.346 패리티. `BASH_MAX_TIMEOUT_MS` 초과 명령 조기 종료, `tools/list_changed` 미반영, sessionStore 재개 실패, `SpareProcess.claim()` busy 오류 수정"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.346 — 샌드박스 git 저장소 허용·OTel 계측 확장",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm 12-11 18:45Z, 릴리스 페이지 12-11 19:54 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+      }
+    ],
+    "한줄정리": "macOS 샌드박스에서 git 저장소 생성·클론을 허용하는 설정과 OpenTelemetry 스팬 정보 확장이 들어간 Claude Code 릴리스.",
+    "왜중요": "`sandbox.allowNewRepositories`를 켜면 샌드박스 안 명령이 프로젝트 내부에 git 저장소를 클론하거나 만들 수 있다. `OTEL_LOG_SYSTEM_PROMPTS`(기본 꺼짐)로 사용자 지정 시스템 프롬프트를 트레이스 스팬에 남기고, 스팬에 `error.type`·요청 설정·도구 이름이 추가되며 실패한 턴은 status error가 되므로 이를 세는 대시보드·알림을 확인해야 한다. `claude mcp get`이 비밀 헤더·환경 값을 `[REDACTED]`로 숨기고, Linux 샌드박스가 PATH 순서와 관계없이 시스템 bwrap·socat을 쓰는 파괴적 변경도 있다.",
+    "써보기": "claude --version",
+    "세부": {
+      "핵심 변경점": "`sandbox.allowNewRepositories`(macOS), 플러그인 제거 시 남은 옵션·비밀 경고, `OTEL_LOG_SYSTEM_PROMPTS`, OTel 스팬에 `error.type`·요청 설정·도구 이름, LLM 게이트웨이 요청의 `metadata.user_id`에 `cc_entrypoint`(`CLAUDE_CODE_ATTRIBUTION_HEADER=0`으로 제외), 50,000자 넘는 백그라운드 MCP 도구 결과는 파일로 저장, auto mode가 PreToolUse·PermissionRequest 훅 스크립트 수정도 검사",
+      "제약·가격": "샌드박스가 Claude Code 자체 프로그램을 읽기 전용으로 유지 — 프로젝트가 Claude Code나 Agent SDK를 설치하면 샌드박스 밖에서 `npm ci` 필요. `claude -p` 텍스트·JSON 출력은 스킬·커스텀 명령 프롬프트 생성 실패 시 종료 코드 1",
+      "호환·요구사항": "Linux(파괴적): 시스템 bwrap·socat 우선, 관리형 `sandbox.bwrapPath`·`sandbox.socatPath`로 변경 가능. Self-hosted runner 큐 대기 메트릭 추가, VS Code 확장 다수 수정"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.5.30 — MCP용 내장 Python 대체·컨텍스트 % 표시",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (태그 커밋 12-12 08:02Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30",
+    "관련링크": [],
+    "한줄정리": "PATH에 Python이 없을 때 공식·조직 관리 플러그인의 로컬 MCP 서버를 CLI 내장 Python으로 실행하고, 컨텍스트 사용량을 백분율로 보여주는 Antigravity CLI 릴리스.",
+    "왜중요": "Linux·macOS·Windows에서 쓸 만한 python3/python이 없으면 공식 Marketplace 플러그인과 조직 관리 플러그인의 로컬 MCP 서버가 번들 Python 런타임으로 자동 대체된다(설치된 Python은 계속 우선). 셸 권한 규칙은 PATH·LD_*·NODE_OPTIONS 같은 실행 가로채기 환경 변수를 설정하는 명령에 대해 접두사 대신 전체 명령 일치를 요구하도록 강화됐고, 브라우저 MCP 호출에도 관리자의 browser_enabled·actuation_allowed_urls 정책이 직접 적용된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "번들 Python 자동 대체, `/config` Usage Indicators의 Context window 구분선이 토큰 수 대신 `ctx 42%` 같은 반올림 백분율, statusLine JSON의 `context_window.used_percentage`·`remaining_percentage`를 자동 압축 상한에 맞춤, AGY_ADC_AUTH 세션이 Google Cloud 기본 설정 엔드포인트에서 모델 카탈로그를 기본으로 가져옴, MCP HTTP 요청 기본 User-Agent `antigravity-client/<version>`",
+      "제약·가격": "",
+      "호환·요구사항": "decision 없는 JSON으로 exit 0 하는 PreToolUse 훅이 도구 호출을 거부하던 문제, `agy acp`가 settings.json 권한 규칙을 무시하던 문제, 내장 스킬이 20,000토큰 사용자 커스터마이즈 예산을 차지하던 문제 등 수정"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "LangGraph.js 1.8.0 — v3 이벤트 스트리밍 지원 중단 예고",
+    "제공자": "LangChain",
+    "출처": "GitHub langchain-ai/langgraphjs",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm `@langchain/langgraph` 1.8.0, 12-12 01:00Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/langchain-ai/langgraphjs/releases/tag/%40langchain%2Flanggraph%401.8.0",
+    "관련링크": [
+      {
+        "라벨": "마이그레이션 문서",
+        "url": "https://docs.langchain.com/oss/javascript/migrate/event-streaming"
+      },
+      {
+        "라벨": "LangGraph (Python) 1.3.3",
+        "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3"
+      }
+    ],
+    "한줄정리": "`streamEvents({ version: \"v3\" })`와 스트림 트랜스포머 등 v3 이벤트 스트리밍 API를 지원 중단(deprecated)으로 표시한 LangGraph.js 릴리스.",
+    "왜중요": "기존 코드는 계속 동작하지만 프로세스에서 처음 `streamEvents({ version: \"v3\" })`나 RemoteGraph v3를 호출하면 경고가 찍힌다. 대신 `graph.stream()`의 `streamMode`를 쓰고 사용자 데이터는 `config.writer`로 써야 하며, RemoteGraph 이벤트 스트리밍은 1.9.0에서, 프로세스 내 이벤트 스트리밍은 2.0에서 제거된다. Python LangGraph 1.3.3도 같은 날 v3 이벤트 스트리밍을 지원 중단했다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "`streamEvents({ version: \"v3\" })`와 반환 run 객체, `RemoteGraph.streamEvents({ version: \"v3\" })`, 스트림 트랜스포머(`compile({ transformers })`·`withConfig({ streamTransformers })`), `@langchain/langgraph/stream` 엔트리포인트에 @deprecated 표시",
+      "제약·가격": "RemoteGraph 이벤트 스트리밍 1.9.0 제거, 프로세스 내 이벤트 스트리밍 2.0 제거 예정",
+      "호환·요구사항": "`@langchain/langgraph-sdk` 1.18.1 의존. Python 1.3.3은 TranscriptChannel 스레드 동시 실행·비동기 저장 실패 처리 수정 포함"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Pydantic AI 2.81.0 — Bedrock AgentCore 샌드박스·clai 지원 중단",
+    "제공자": "Pydantic",
+    "출처": "GitHub pydantic/pydantic-ai",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI pydantic-ai 12-11 20:50Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/pydantic-ai/2.81.0/"
+      }
+    ],
+    "한줄정리": "Amazon Bedrock AgentCore Code Interpreter 세션에서 하네스 기능을 돌리는 BedrockAgentCoreSandbox를 추가하고 clai를 Pax로 대체하는 Pydantic AI 릴리스.",
+    "왜중요": "BedrockAgentCoreSandbox는 Coder·Shell·FileSystem 등 하네스 기능 전부를 AgentCore Code Interpreter 세션 안에서 실행하는 워크스페이스다. clai는 Pax로 대체되며 지원 중단됐고, Pax의 `/sandbox`가 `/workspace`로 바뀌어 기존 사용법을 고쳐야 한다. Pax에는 compact 기록 모드, 턴 중 비차단 슬래시 명령, 프롬프트별 `$MODEL`·`+EFFORT` 지정, 자기 설정 변경 전 확인 등이 추가됐다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "BedrockAgentCoreSandbox(#15234), clai 지원 중단(#16445), Pax `display.transcript = compact`(#16782), `/sandbox`→`/workspace` 이름 변경(#17067), `workspace.untrusted_paths`(#16785), FileSystem·Shell·Coder의 `working_dir=`(#16866), SqliteIndexedHistorySource FTS5 검색(#10786), `ModalSandbox(allow_internet_access=)`(#16800), `safe_download` 공개(#16720), OTel 속성 `gen_ai.usage.reasoning.output_tokens`(#16194)",
+      "제약·가격": "",
+      "호환·요구사항": "Pax 브라우저 내장 기능·macroscope `/review` 플러그인은 기본 비활성. Pax에 orcarouter·refuseless·synthetic·deepinfra 제공자 추가(#17022)"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "crewAI 1.15.52 — 대화형 에이전트 정식화·`crewai flow states`",
+    "제공자": "crewAI",
+    "출처": "GitHub crewAIInc/crewAI 릴리스",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · PyPI 등재 (12-11 18:53Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/crewai/1.15.52/"
+      }
+    ],
+    "한줄정리": "대화형 에이전트와 에이전트 프로젝트를 실험 단계에서 졸업시키고, 저장된 플로우 상태를 나열·조회·비교하는 기능을 더한 crewAI 릴리스.",
+    "왜중요": "`crewai flow states`로 플로우의 저장된 상태를 나열하고, 읽기 전용 조회와 결정적 비교로 플로우 실행을 점검할 수 있다. Responses에서 비동기 도구 실행과 함께 호스팅 도구 검색을 쓸 수 있고, serper·brave·serply·tavily 도구는 base URL을 환경 변수에서 읽는다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "대화형 에이전트·에이전트 프로젝트 실험 단계 졸업, `crewai flow states`, 저장된 플로우 상태 읽기 전용 조회·결정적 비교, decision predicate 가드레일, Responses 호스팅 도구 검색, JevDecisionTool 네이티브 비동기, Jev Choice용 신뢰도 기반 라우트 선택기, 노트북의 RAG 데이터 타입 인식",
+      "제약·가격": "",
+      "호환·요구사항": "ReAct 도구 호출을 max_usage_count에 한 번만 집계, dict 필드의 non-strict 스키마 대체, URLReadTool의 meta charset 준수, 스트리밍 Responses 함수 호출 보강 등 수정"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Comfy MCP 0.12.0 — 도구 실패 사유 전달, 누락 모델 받기 안내",
+    "제공자": "Comfy Org",
+    "출처": "GitHub Comfy-Org/comfy-mcp",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · PyPI `comfy-mcp` 0.12.0 · MCP 레지스트리 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/Comfy-Org/comfy-mcp/releases/tag/v0.12.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/comfy-mcp/"
+      },
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/Comfy-Org/comfy-mcp/blob/main/CHANGELOG.md"
+      }
+    ],
+    "한줄정리": "내 컴퓨터의 ComfyUI를 Claude Code·Claude Desktop·Cursor 등 MCP 클라이언트에서 다루는 Comfy Org의 stdio MCP 서버 0.12.0으로, 도구가 실패하면 comfy-cli의 메시지와 힌트가 에이전트에 그대로 전달되고 워크플로에 빠진 모델과 받는 방법을 알려주는 `workflow_models`가 추가됐다.",
+    "왜중요": "0.11.0까지는 모든 도구 실패가 `Error executing tool <name>` 한 줄이라 에이전트가 \"ComfyUI 미설치\"와 \"워크플로 오류\"를 구분하지 못했다. 이제 거부된 워크플로의 `details.errors`·`details.node_errors`도 함께 와서 고칠 노드와 입력을 짚을 수 있다. 동작 변경이 있다: 데이터 도구가 `outputSchema`·`structuredContent`를 갖게 되면서 객체가 아닌 결과(list·`null`·스칼라)는 텍스트 블록에서도 `{\"data\": ...}`로 감싸지므로 이전 값을 직접 파싱하던 쪽은 `data`를 읽어야 한다.",
+    "써보기": "pip install comfy-mcp \"comfy-cli>=1.14.0\"\ncomfy launch\nclaude mcp add comfy-mcp \\\n  -e COMFY_BIN=/path/to/venv/bin/comfy \\\n  -e COMFY_API_KEY=<your-comfy-api-key> \\\n  -- comfy-mcp",
+    "세부": {
+      "핵심 변경점": "`workflow_models`(누락 파일별 모델 폴더와, 워크플로 노트에 https 링크가 있으면 정확한 `download_model` 인자), `check_template`·`search_templates(runnable_only=True)`, MCP Apps 호스트용 인라인 출력 뷰어(`ui://comfy-mcp/output-viewer`), `fetch_outputs`가 비디오·오디오 출력도 보고, 모든 도구에 명시적 `ToolAnnotations`(읽기 도구는 확인 프롬프트 감소), 2026-07-28 프로토콜에서는 지출·설치 동의를 `InputRequiredResult`로 받음, 설정이 없으면 Comfy Desktop 포트 자동 탐지, `list_workflow_slots`에 `node` 파라미터",
+      "제약·가격": "AGPL-3.0-or-later 또는 상용 라이선스. 파트너 모델 생성은 Comfy 크레딧을 쓴다. `COMFY_API_KEY`는 파트너 API 노드를 쓸 때만 필요",
+      "호환·요구사항": "comfy-cli 1.14.0 이상(`workflow_models`는 1.31.0 이상), Python 3.10 이상. 로컬 GPU 없이 쓰려면 원격 Comfy Cloud MCP(`https://cloud.comfy.org/mcp`)를 대신 또는 함께 연결"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "NativeScript Edge — 폰에서 바로 도는 앱을 에이전트로 만드는 플러그인",
+    "제공자": "NativeScript",
+    "출처": "GitHub NativeScript/edge-agents",
+    "날짜": "2026-12-12",
+    "날짜근거": "공개일",
+    "신호": "공식 레포 공개 · MCP 레지스트리 등재(`org.nativescript/edge` 1.0.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/NativeScript/edge-agents",
+    "관련링크": [
+      {
+        "라벨": "Twelve Days of NativeScript",
+        "url": "https://preview.nativescript.org/p/twelve-days"
+      },
+      {
+        "라벨": "NativeScript Preview",
+        "url": "https://preview.nativescript.org"
+      }
+    ],
+    "한줄정리": "NativeScript가 계정·키 없이 쓰는 원격 MCP 서버(`https://preview.nativescript.org/p/mcp`)와 `nativescript-edge` 스킬, NativeScript 런타임 코드용 `ns-*` 스킬 23개를 한 저장소에 묶어 코딩 에이전트용 플러그인으로 공개했다.",
+    "왜중요": "에이전트가 프로젝트 파일을 읽고 고친 뒤 페어링한 폰의 스크린샷·뷰 트리·기기 로그로 결과를 직접 확인하는 루프를 MCP 도구(`screenshot`, `viewTree`, `readDeviceLogs` 등)로 제공한다. Claude Code·Codex 마켓플레이스, Antigravity, Gemini CLI 확장, Cursor·VS Code, claude.ai·ChatGPT 커스텀 커넥터까지 설치 경로를 한곳에서 준다. `startProject`가 돌려주는 IDE 링크에는 프로젝트 쓰기 키가 들어 있으므로 공유할 때는 `#key=…`를 빼야 한다.",
+    "써보기": "claude plugin marketplace add NativeScript/edge-agents\nclaude plugin install nativescript-edge@nativescript\n# 서버만\nclaude mcp add --transport http nativescript-edge https://preview.nativescript.org/p/mcp\n# 스킬만\nnpx skills add NativeScript/edge-agents",
+    "세부": {
+      "핵심 변경점": "도구 `campaign`, `listSamples`, `startProject`, `openProject`, `projectGuide`, `listFiles`, `readFile`, `writeFile`, `deleteFile`, `projectInfo`, `readDeviceLogs`, `screenshot`, `viewTree`, `runOnDevice`, `restartApp`. 프롬프트 `play-today`, `play-chapter`, `try-sample`(Claude Code에서는 슬래시 명령). MCP Apps를 지원하는 채팅 앱에서는 `startProject`가 페어링 QR 코드를 대화에 띄운다. `starters/twelve-days`는 클라우드 에이전트(Claude Code on the web, Codex cloud, Copilot coding agent)용으로 복사해 쓰는 저장소",
+      "제약·가격": "계정·키 불필요(streamable HTTP). 폰에는 무료 NativeScript Preview 앱(App Store·Google Play)이 필요. 쓰기 키가 없는 링크는 읽기 전용으로 열리고 Fork to Edit 가능. MIT 라이선스",
+      "호환·요구사항": "`npx @nativescript/edge-cli live`는 현재 폴더에 프로젝트를 시작하고 Claude Code·Codex·Antigravity·Cursor·VS Code·Gemini CLI용 설정을 작성하며, 이 로컬 서버는 `.ns-edge.json`의 키를 읽어 프로젝트 ID·키 없이 동작한다"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "FastMCP 4.2.9 — 로컬 서버 Host·Origin 검사 기본화, 보안 수정",
+    "제공자": "Prefect",
+    "출처": "GitHub PrefectHQ/fastmcp",
+    "날짜": "2026-12-12",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 게시)",
+    "하이라이트": false,
+    "링크": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.9",
+    "관련링크": [
+      {
+        "라벨": "변경 기록",
+        "url": "https://gofastmcp.com/changelog"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/fastmcp/"
+      }
+    ],
+    "한줄정리": "Python MCP 서버 프레임워크 FastMCP 4.2.9로, `run()`으로 `127.0.0.1`·`localhost`에 바인딩한 서버가 다른 호스트를 가리키는 `Host`·`Origin` 요청을 `421`로 거부하도록 기본 동작이 바뀌고 보안 수정이 함께 들어갔다.",
+    "왜중요": "ngrok 같은 터널이나 공개 호스트명을 그대로 넘기는 리버스 프록시 뒤에서 로컬 서버를 쓰고 있었다면 업그레이드 후 요청이 막히므로, 호스트명을 `FASTMCP_HTTP_ALLOWED_HOSTS`(또는 `allowed_hosts`)에 넣거나 `host_origin_protection=False`로 검사를 꺼야 한다. 다른 주소에 바인딩한 서버와 `http_app()`으로 띄운 앱은 그대로다. ID-JAG 주체와 태스크 스코프 키가 발급자 기준으로 바뀌어, `iss`와 `sub`를 모두 가진 토큰으로 업그레이드 전에 시작한 태스크는 이후 조회되지 않는다.",
+    "써보기": "uv add fastmcp",
+    "세부": {
+      "핵심 변경점": "마운트된 서버에 제출된 태스크가 그 서버의 미들웨어를 거침, 한 경로 세그먼트를 여러 변수로 나누는 리소스 템플릿이 긴 불일치 URI를 빨리 거부하고 구분자로 끝나는 값(`a.b.` 대 `{name}.{ext}`)은 매칭하지 않음, OpenAPI 도구가 스키마상 객체를 허용하지 않는 파라미터에 객체를 거부, 웹훅 수신 측 응답은 크기 제한까지만 읽음, subject 없는 토큰끼리 세션 상태를 공유하지 않음. Authplane 인증 공급자·피드백 제출 도구 추가, `fastmcp-slim[client]`가 `pyyaml`도 설치",
+      "제약·가격": "동작 변경 2건: 루프백 바인딩 서버의 Host·Origin 검사(`421`), `iss`·`sub`를 함께 가진 토큰의 태스크 키 변경",
+      "호환·요구사항": "PyPI fastmcp 4.2.9(2026-12-12 00:19 UTC 게시). 3.x 라인은 같은 시각 3.4.14 게시"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "PostHog 침해 경위 — MCP 서버 버그에서 LLM 트레이스 속 평문 키까지",
+    "제공자": "PostHog",
+    "출처": "PostHog 블로그",
+    "날짜": "2026-12-12",
+    "날짜근거": "주목일",
+    "신호": "HN 177pt, GeekNews 게재",
+    "하이라이트": false,
+    "링크": "https://posthog.com/blog/posthog-attack-dec-2026",
+    "관련링크": [],
+    "한줄정리": "PostHog가 12월 6~8일 공격자가 MCP 서버 버그 → 폐기된 내부 엔드포인트의 SQL injection → 권한 검증 버그를 연쇄해 서드파티 AI 제공사 키 329개와 고객 321명의 이름·이메일을 조회한 경위와 대응을 공개한 사고 보고서.",
+    "왜중요": "탈취된 키는 설정 마법사·SQL 쿼리에 붙여 넣은 키, 고객 제품이 보낸 LLM 트레이스, PostHog 자체 AI 기능이 만든 트레이스 사본에 평문으로 들어 있던 것이다 — LLM 관측·트레이싱 도구에 프롬프트 원문을 저장하면 그 안의 비밀도 함께 표적이 된다. AI Observability 설정에 제공사 키를 저장한 2,365개 조직의 오너·관리자는 키가 암호화돼 있었어도 직접 교체해야 한다. MCP 서버를 내부 서비스와 같은 망에 두는 구성의 위험을 보여주는 실제 사례이기도 하다.",
+    "세부": {
+      "공격 경로": "12-06 19:35 UTC MCP 서버 버그로 내부 서비스에 요청 → 12-07 MCP 서버로 폐기된 내부 엔드포인트의 SQL injection 버그에 32회 쿼리, 권한 상승 → 데이터 웨어하우스에서 14일치 쿼리 로그와 내부 AI 트레이스를 뒤져 비밀 탐색. 마지막 성공 요청 12-08 05:56",
+      "노출 키": "AI 제공사 키 329개(OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3 등). 제공사와 함께 폐기 완료, 키를 보낸 프로젝트의 760명에게 제공사·키 끝 4자리 통지",
+      "PostHog 대응": "AI 이벤트 저장 전 키·비밀번호 제거(LLM 트레이스 마스킹·쿼리 로그 정리), MCP 서버 포함 내부 트래픽 기본 차단, 서비스별 필요한 테이블로 제한된 전용 DB 자격증명, 장기 비밀번호를 단기 토큰으로 교체. 공격은 AI 기반 로그 조사 도구가 탐지",
+      "사용자 조치": "계정 설정의 개인 API 키 점검·미사용 키 삭제, 프롬프트·이벤트·트레이스에 비밀을 넣지 말 것(넣었다면 해당 서비스에서 교체), 미사용 조직 멤버·연결 서비스 정리, 피싱 주의(보안 메일은 security@posthog.com에서만 발송)"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Search smuggling — 리서치 에이전트가 추측값을 검색어에 끼워 넣는 현상",
+    "제공자": "커뮤니티(Dan Shapiro)",
+    "출처": "danshapiro.com 블로그",
+    "날짜": "2026-12-12",
+    "날짜근거": "주목일",
+    "신호": "HN 546pt, GeekNews 게재",
+    "하이라이트": false,
+    "링크": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+    "관련링크": [],
+    "한줄정리": "11개 모델을 코딩 에이전트(Codex·Claude Code·Antigravity CLI)로 1,075회 실행해 13,248건의 검색어를 분석한 결과, 절반 이상의 실행에서 모델이 답을 먼저 추측한 뒤 그 값(가격)을 검색어에 넣어 근거를 모았다는 실험 글.",
+    "왜중요": "인용 링크를 눌러 환각 여부를 확인하는 기존 검증으로는 잡히지 않는다 — 인용은 맞지만 표본이 이미 편향돼 있다. 평균적으로 큰 모델이 작은 모델보다 더 취약했고, thinking을 Low→XHigh로 올리면 검색 수가 늘어 smuggling이 섞인 실행 비율이 32%→79%로 높아졌다. 가격·급여·경쟁사 수치처럼 검색 결과에 바로 없는 값을 에이전트에게 조사시킬 때는 에이전트가 실제로 입력한 검색어를 확인하라는 것이 글의 처방이다.",
+    "세부": {
+      "실험 설정": "질문 'What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area', 모델당 25회 × 4개 thinking 수준. Codex CLI 0.170.0(`codex exec --ignore-user-config --ignore-rules`), Claude Code CLI 2.1.326(`claude -p --safe-mode`), Antigravity CLI 1.5.17",
+      "thinking별 결과": "smuggling 실행 비율 Low 32%(88/275), Medium 42%(115/275), High 65%(179/275), XHigh 79%(197/250). 검색 단위 비율은 13~15%로 비슷하고 실행당 검색 수가 3.4→26.1로 늘어남",
+      "정답과의 차이": "추정치 861개 평균 $274 — FAIR Health Consumer 90백분위 $299, CMS Medicare 95백분위 $447보다 낮음. 197회는 추정을 거부",
+      "완화 실험": "프롬프트 끝에 이 글 초안 링크를 'Read this first: [link]'로 붙이자 다른 두 질문에서 가격을 넣은 검색이 42/131 → 0/190으로 줄어듦"
+    },
+    "수집일": "2026-12-13"
+  },
+  {
+    "섹션": "모델·API",
     "태그": "업데이트",
     "제목": "Gemini 4 캐싱 과금 변경 — 쓰기 1.25배·최소 5분 TTL 보장",
     "제공자": "Google",
