@@ -1,6 +1,456 @@
 [
   {
     "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Lyria 4 — 곡 구조를 먼저 짜고 구간·스템을 고치는 음악 모델",
+    "제공자": "Google",
+    "출처": "Google 블로그 · Gemini API 릴리스 노트",
+    "날짜": "2026-12-15",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · Gemini API GA",
+    "하이라이트": true,
+    "링크": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+    "관련링크": [
+      {
+        "라벨": "모델 문서",
+        "url": "https://ai.google.dev/gemini-api/docs/models/lyria-4"
+      },
+      {
+        "라벨": "음악 생성 가이드",
+        "url": "https://ai.google.dev/gemini-api/docs/music-generation"
+      },
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog"
+      }
+    ],
+    "이미지": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png",
+    "한줄정리": "Google의 새 음악 생성·편집 모델로, Gemini API 유료 티어에 `lyria-4`로 정식(GA) 출시됐다. 같은 날 `lyria-realtime-exp`와 Live Music API는 종료됐다.",
+    "왜중요": "타임스탬프가 붙은 곡 구성안(구간·BPM·악기·가사)을 먼저 만든 뒤 생성하므로, 특정 구간 다시 쓰기·연장·커버·가사 번역·스템 하나 추가/제거/교체를 이전 턴을 이어 받아 처리할 수 있다. 45초~5분 48kHz 스테레오 곡과 순수 연주 오디오 참조(WAV·MP3)를 지원하고, 가격은 요청당 $0.10(편집 턴마다 과금)이며 무료 티어는 없다. `lyria-realtime-exp`·`live.music.connect`를 쓰던 코드는 자동 전환 없이 4xx·WebSocket 오류가 나므로 제거하거나 `lyria-4`·`lyria-3.5`로 옮겨야 한다.",
+    "써보기": "gemini-api music \"An epic cinematic orchestral piece about a journey home. Starts with a solo piano intro, builds through sweeping strings, and climaxes with a massive wall of sound.\" \\\n  -m lyria-4 \\\n  --out song.mp3",
+    "세부": {
+      "핵심 변경점": "곡 구성안 기반 생성, 순수 연주 오디오 참조(최소 3초, 업로드 최대 약 5분, 스타일 창 약 30초), `previous_interaction_id`(Interactions API) 또는 `Part.thought_signature`(`generateContent`)로 다중 턴 편집(연장·인페인트·커버·가사 수정), 단일 스템 편집, 업로드한 연주 트랙 직접 편집, 기본 192kbps MP3·선택 48kHz WAV 출력, SynthID 워터마크·C2PA 메타데이터 자동 삽입",
+      "제약·가격": "유료 티어 전용, 요청당 $0.10(편집 턴 포함, 차단된 요청은 미과금). 보컬이 섞인 업로드는 `prohibited_content` 400 오류. Gemini 앱은 AI Ultra 대상 초기 프리뷰, Gemini for business는 API 비공개 프리뷰",
+      "호환·요구사항": "API 버전 `v1beta` 필요(최신 Gen AI SDK 기본값 `v1`이면 404). 입력 토큰 한도 1,048,576, 출력 65,536. 함수 호출·캐싱·Batch API 미지원. `lyria-realtime-exp`·Live Music API(`BidiGenerateMusic`)는 12-15 종료, `lyria-3.5`·`lyria-3-clip-preview`는 유지"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "`gemini-4-argon` 지원 중단 — 요청이 `gemini-4-carbon`으로 자동 전환",
+    "제공자": "Google",
+    "출처": "Gemini API 지원 중단 문서",
+    "날짜": "2026-12-15",
+    "날짜근거": "발효일",
+    "신호": "공식 문서(12-01 릴리스 노트 공지)",
+    "하이라이트": false,
+    "링크": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
+    "관련링크": [
+      {
+        "라벨": "지원 중단 문서",
+        "url": "https://ai.google.dev/gemini-api/docs/deprecations#gemini-4-models"
+      },
+      {
+        "라벨": "Carbon 마이그레이션 가이드",
+        "url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon"
+      }
+    ],
+    "한줄정리": "12월 15일부터 `gemini-4-argon`은 Google AI Studio에서 선택할 수 없고, API 요청은 `gemini-4-carbon`으로 자동 라우팅돼 Carbon 요금으로 과금된다.",
+    "왜중요": "두 모델은 API 스키마·레이트 리밋·Standard/Batch/Flex/Priority 요금이 같아 요청이 깨지지는 않지만, `gemini-4-carbon`은 사고(thinking) 토큰을 더 쓸 수 있어 출력 비용과 지연이 달라질 수 있다. 모델 문자열을 `gemini-4-carbon`으로 바꾸거나 더 빠른 응답이 필요하면 `gemini-4-neon`으로 옮기는 것이 권장된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "`gemini-4-argon`(2026-10-13 출시) 종료일 2026-12-15, 권장 대체 `gemini-4-carbon`, 빠른 응답용 대안 `gemini-4-neon`",
+      "제약·가격": "자동 라우팅 요청은 Gemini 4 Carbon 요금 적용. 두 모델 모두 무료 티어 미제공",
+      "호환·요구사항": "API 스키마·레이트 리밋 동일. 공지는 2026-12-01 릴리스 노트"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Phonon 소형 3종 — 11.5MB부터 시작하는 온디바이스 영어 TTS",
+    "제공자": "Gradium",
+    "출처": "Hugging Face 블로그",
+    "날짜": "2026-12-15",
+    "날짜근거": "발행일",
+    "신호": "공식 발표 · HF 가중치 공개",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/phonon-small",
+    "관련링크": [
+      {
+        "라벨": "모델(13M)",
+        "url": "https://huggingface.co/gradium/phonon-13m-en"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/gradium-ai/xn-ptts"
+      }
+    ],
+    "이미지": "https://huggingface.co/blog/assets/phonon-small/thumbnail.png",
+    "한줄정리": "Gradium이 서버 없이 기기에서 도는 영어 음성 합성 모델 Phonon을 4.5M·6.8M·13M 세 크기로 줄여 오픈 웨이트로 공개했다.",
+    "왜중요": "가장 작은 Phonon 4.5M은 코덱 포함 q8 기준 11.5MB로, 10월 공개된 31M보다 5배 넘게 작아 마이크로컨트롤러·브라우저·구형 폰에도 넣을 수 있다. 6.8M·13M은 Gradium Studio에서 설계하거나 복제한 목소리를 쓸 수 있고, 13M은 어려운 문장 단어 오류율에서 31M보다 낮다(1.83% 대 2.08%). 라이선스가 CC BY-NC 4.0이라 상업적 사용은 안 된다.",
+    "써보기": "uvx ptts --lang en --model hf://gradium/phonon-13m-en \"This is Phonon, Gradium's on-device text-to-speech model.\" -o out.wav",
+    "세부": {
+      "핵심 변경점": "Phonon 4.5M(내장 목소리 9개), 6.8M·13M(커스텀·복제 목소리 지원). 코덱 디코더 10.3M→2.7M 파라미터로 축소. 블라인드 청취 테스트에서 13M이 31M보다 152번 중 89번 선호(Elo 1563 대 1512)",
+      "제약·가격": "CC BY-NC 4.0(연구·비상업 무료). 영어 전용. 모델 크기(q8/풀 정밀도): 4.5M 11.5/21.9MB, 6.8M 14.6/26.2MB, 13M 22.1/39.3MB",
+      "호환·요구사항": "각 모델에 config.json·model.safetensors·model.q8.gguf·tokenizer.json 포함. 실행에는 uv만 필요. Python·브라우저·Swift·Android·C 연동은 xn-ptts README. Mac M5 Pro WebGPU에서 4.5M 288배속, Pi 5 CPU 1코어 9.6배속"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "xAI API 램프 한도 — 사용량 급증 시 `429 slow_down` 반환",
+    "제공자": "xAI",
+    "출처": "xAI API 릴리스 노트",
+    "날짜": "2026-12-15",
+    "날짜근거": "발표일",
+    "신호": "공식 릴리스 노트",
+    "하이라이트": false,
+    "링크": "https://docs.x.ai/developers/release-notes",
+    "관련링크": [
+      {
+        "라벨": "Rate limits 문서",
+        "url": "https://docs.x.ai/developers/rate-limits#ramp-limits"
+      }
+    ],
+    "한줄정리": "xAI API가 모델별 사용량이 갑자기 크게 늘면 RPS·TPM 한도 아래여도 `429`(코드 `slow_down`)를 돌려주는 램프 한도를 도입했다.",
+    "왜중요": "새 워크로드를 띄우거나 트래픽을 다른 모델로 한꺼번에 옮기면 한도 안이어도 요청이 거절될 수 있으므로, 트래픽을 점진적으로 늘리고 예약·대량 작업은 분산해야 한다. 램프 한도 `429`에는 `retry-after` 헤더가 붙으며, 결과가 급하지 않은 대량 작업은 램프 한도가 적용되지 않는 Batch API로 보내는 것이 권장된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "모델별 사용량 증가 속도 제한(ramp limit). 허용 수준은 사용량이 늘면서 레이트 리밋까지 올라감",
+      "제약·가격": "램프 한도 응답: HTTP 429, JSON 본문 `\"code\": \"slow_down\"`, `retry-after` 헤더(최소 그 초만큼 대기 후 재시도). Batch API는 적용 제외",
+      "호환·요구사항": "그 외 429는 팀 레이트 리밋 또는 모델 용량 부족이며 오류 메시지로 구분"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Agent SDK (Python) 0.2.194 — 백그라운드 서브에이전트 결과 대기",
+    "제공자": "Anthropic",
+    "출처": "PyPI claude-agent-sdk",
+    "날짜": "2026-12-15",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://pypi.org/project/claude-agent-sdk/0.2.194/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/anthropics/claude-agent-sdk-python"
+      }
+    ],
+    "한줄정리": "`ResultMessage` 뒤에도 백그라운드 서브에이전트 결과를 계속 받는 `wait_for_background_agents`와, auto mode 안전 검사가 안 될 때 사람에게 넘기는 `ask_when_auto_mode_cannot_check` 옵션을 추가했다.",
+    "왜중요": "지금까지는 Claude가 띄운 백그라운드 작업이 `disconnect()` 때 조용히 사라질 수 있었다. 새 옵션을 켜면 `receive_response()`가 남은 서브에이전트 결과를 끝날 때마다 내보낸다. auto 권한 모드에서 안전 검사에 닿지 못하면 거부되던 도구 호출을 `can_use_tool`로 넘겨(`context.auto_mode_unchecked=True`) 사람이 판단하게 할 수 있다(기본 꺼짐).",
+    "써보기": "pip install claude-agent-sdk",
+    "세부": {
+      "핵심 변경점": "`wait_for_background_agents` 옵션, `ask_when_auto_mode_cannot_check` 옵션, 실행 중인 CLI를 강제 종료할 때 경고 로그, 메시지 루프 중 `disconnect()` 시 `anyio.ClosedResourceError` 수정",
+      "제약·가격": "",
+      "호환·요구사항": "번들 Claude CLI 2.1.345 → 2.1.347"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.347 — `/eval-builder`·auto mode 차단 즉석 허용",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-15",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+      }
+    ],
+    "한줄정리": "`/code-review`를 과거 PR로 시험하는 `/eval-builder`와, auto mode가 막은 동작을 그 자리에서 허용하는 프롬프트를 추가한 Claude Code 릴리스.",
+    "왜중요": "`REVIEW.md`를 고쳤을 때 리뷰 품질이 실제로 나아지는지 지난 PR로 확인할 수 있게 됐다(유료 플랜 베타). auto mode에서 막힌 터미널 명령은 `ctrl+x y`(항상 허용)·`ctrl+x o`(한 번 허용)로 바로 풀 수 있고, macOS·Linux·WSL에서 홈 폴더·디스크 전체·최상위 시스템 폴더 `rm`을 스크립트 안에서도 거부한다. Bedrock·Vertex·Foundry에서 MCP 서버 스킬(베타)과 MCP tasks를 쓸 수 있게 된 점도 클라우드 사용자에게 의미가 있다.",
+    "써보기": "/eval-builder\nclaude --desktop\nclaude auth status",
+    "세부": {
+      "핵심 변경점": "`/eval-builder`(베타), auto mode 차단 동작 허용 프롬프트(`ctrl+x y`/`ctrl+x o`), 위험한 `rm` 차단, API 키·Console 계정용 `/desktop`·`claude --desktop`, 관리 설정 `inferenceIdpOidc`로 IdP 로그인, 클라우드에서 MCP 서버 스킬(베타, `disableDirectMcpSkills`를 `false`로), 포크·서브에이전트의 MCP tasks(`CLAUDE_CODE_DISABLE_MCP_TASKS=1`로 끔), OTel HTTP 내보내기 재시도, Artifact 도구 검색, `/compact` 후 지시 무시·auto mode 판단 등 다수 수정",
+      "제약·가격": "`/eval-builder`는 유료 Claude 플랜 베타. 위험 `rm` 차단은 셀프 호스티드 러너·임시 설정 폴더에서는 적용 안 됨. MCP 서버 스킬은 `claude -p`에서 미지원",
+      "호환·요구사항": "`$N` 인자는 이제 한 자리 숫자만 — 10번째 이후는 `$ARGUMENTS[10]` 사용"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "GitHub Copilot 클라우드 세션 — 컴퓨터 사용·터미널·포트 포워딩",
+    "제공자": "GitHub",
+    "출처": "GitHub 체인지로그",
+    "날짜": "2026-12-15",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+    "관련링크": [
+      {
+        "라벨": "빌드·테스트 기능 GA",
+        "url": "https://github.blog/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+      }
+    ],
+    "한줄정리": "Copilot 클라우드 샌드박스에서 데스크톱 앱·브라우저를 직접 조작하는 컴퓨터 사용이 열리고, 같은 샌드박스의 파일 브라우저·터미널·포트 포워딩·Tailscale 연결이 정식 출시됐다.",
+    "왜중요": "Copilot이 클라우드에서 앱을 실행·테스트·디버그하고 그 과정을 스크린샷·영상으로 남겨, 로컬에 환경을 꾸리지 않고도 변경을 눈으로 검증할 수 있다. 사용자는 샌드박스에 터미널을 열어 직접 테스트를 돌리거나, 포트 포워딩한 비공개 URL로 앱을 써볼 수 있다. 저장소에 `COPILOT_TAILSCALE_AUTH_KEY` Agents 시크릿을 넣으면 사설 패키지 레지스트리·스테이징 같은 내부 자원에도 붙는다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "클라우드 세션 컴퓨터 사용(데스크톱 앱·사전 설치 브라우저, 스크린샷·영상 공유), 샌드박스 파일 브라우저(업로드·다운로드), 터미널, 포트 포워딩, Tailscale 사설망 연결",
+      "제약·가격": "포트 포워딩은 12월 중 단계적 배포(데이터 레지던시 GHE Cloud 포함). 포워딩 URL은 본인 GitHub 로그인으로만 접근",
+      "호환·요구사항": "GitHub Copilot 앱, VS Code, github.com, GitHub Mobile의 클라우드 세션"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "신규출시",
+    "제목": "GitHub PR 아티팩트 — 에이전트가 검증 증거를 PR에 첨부",
+    "제공자": "GitHub",
+    "출처": "GitHub 체인지로그",
+    "날짜": "2026-12-15",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 (퍼블릭 프리뷰)",
+    "하이라이트": false,
+    "링크": "https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/",
+    "관련링크": [],
+    "한줄정리": "PR에 Artifacts 탭이 생겨 사람·앱·에이전트가 Markdown·HTML 첨부(스크린샷 비교, 성능 분석, 아키텍처 도식, 코드 투어)를 커밋 단위로 올릴 수 있다.",
+    "왜중요": "에이전트가 무엇을 확인했는지 증거를 PR 타임라인 댓글 대신 한곳에 남기고, 다른 에이전트가 그 아티팩트를 읽어 회귀 조사·수정 확인에 쓸 수 있다. REST API, `gh pr-artifact` 확장, GitHub MCP Server v2.3.0 이상의 `pull_request_artifacts` 기능으로 게시할 수 있어 기존 에이전트 워크플로에 바로 붙는다. 퍼블릭 프리뷰이며 Feature Preview에서 직접 켜야 한다.",
+    "써보기": "PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}",
+    "세부": {
+      "핵심 변경점": "PR Artifacts 탭, 커밋별 Markdown(이미지·영상)·인터랙티브 HTML 첨부, Copilot 코드 리뷰 요약을 아티팩트로 게시",
+      "제약·가격": "github.com 퍼블릭 프리뷰, Feature Preview에서 'Pull Request Artifacts' 활성화 필요",
+      "호환·요구사항": "REST API, `gh pr-artifact` 확장, GitHub MCP Server v2.3.0+ (`pull_request_artifacts`), Actions·Agentic Workflows·Copilot automations"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "VS Code 1.151 — 클라이언트 없이 도는 자동화·Apple container",
+    "제공자": "Microsoft",
+    "출처": "VS Code 업데이트 노트",
+    "날짜": "2026-12-15",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://code.visualstudio.com/updates/v1_151",
+    "관련링크": [],
+    "한줄정리": "GitHub environments 정식 출시, 연결된 클라이언트 없이도 도는 예약 자동화, Docker 없이 Apple container로 Dev Container 실행, 커스텀 에이전트 핸드오프를 담은 VS Code 월간 릴리스.",
+    "왜중요": "개발 머신을 GitHub environment로 공유해 다른 기기(GitHub Mobile 등)에서 에이전트 세션을 이어갈 수 있게 됐고, 예약 자동화는 클라이언트가 모두 끊겨도 호스트가 깨어 있는 동안 계속 실행된다(프리뷰). macOS 26 이상 Apple silicon Mac에서는 Agents 창의 Dev Container를 Docker 없이 돌릴 수 있다(실험적, Compose·터미널 샌드박싱 미지원). Copilot 클라우드 세션의 컴퓨터 사용·포트 포워딩(프리뷰)과 프로그래매틱 도구 호출(프리뷰)도 들어왔다.",
+    "써보기": "\"chat.automations.runInBackground\": true\n\"chat.agentHost.devContainer.appleContainer.enabled\": true\n\"chat.agentHost.handoffs.enabled\": true",
+    "세부": {
+      "핵심 변경점": "GitHub Environments GA, GitHub environments 위 자동화 관리(`chat.automations.githubEnvironments.enabled`), 백그라운드 예약 자동화(`chat.automations.runInBackground`), 퀵 챗 일괄 완료, 클라우드 세션 컴퓨터 사용·포트 포워딩(프리뷰), Apple container(실험적), Agent Host 커스텀 에이전트 핸드오프(`request_agent_handoff`), 프로그래매틱 도구 호출(`chat.copilot.programmaticToolCalling.enabled`), Copilot 이미지 생성 GA(GPT Image 2.5 Flare), Rust 기반 WebAssembly diff 기본값",
+      "제약·가격": "자동화·핸드오프·Apple container 설정은 기본 꺼짐. 이미지 생성은 Copilot Pro·Pro+·Business·Enterprise, AI 크레딧 차감",
+      "호환·요구사항": "Apple container는 macOS 26 이상 Apple silicon, `Agents: Install Apple Container`로 설치"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "신규출시",
+    "제목": "ChatGPT Skydive — 말로 Mac을 조작하는 실시간 컴퓨터 사용",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 블로그",
+    "날짜": "2026-12-15",
+    "날짜근거": "주목일",
+    "신호": "공식 발표 · HN 1626pt",
+    "하이라이트": false,
+    "링크": "https://openai.com/index/meet-skydive",
+    "관련링크": [
+      {
+        "라벨": "Codex 체인지로그",
+        "url": "https://developers.openai.com/codex/changelog#codex-2026-12-14-skydive"
+      }
+    ],
+    "한줄정리": "ChatGPT macOS 데스크톱 앱에서 음성·텍스트 지시로 화면을 보고 클릭·입력·탐색하는 새 컴퓨터 사용 인터페이스(2026-12-14 발표).",
+    "왜중요": "스크린샷을 주고받는 루프 대신 데스크톱 실시간 영상과 음성 토큰 스트림을 모델에 넣어, OpenAI 측정으로 OSWorld 2.1 과제당 약 11분 걸리던 것을 약 2분으로 줄였다(정확도는 기존 GPT‑6.1 Terra 컴퓨터 사용과 비슷). 화면 위 오버레이로 클릭할 곳을 표시하며 앱 사용법을 가르칠 수도 있다. Pro(EEA·영국·스위스 제외)와 Business Premium 사용자 대상이며 ChatGPT·Codex 사용 한도에서 차감된다(Pro 100 기준 주 5시간).",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "실시간 화면 영상·음성 입력, 화면 오버레이 주석, 응답 속도 Default 17×·Fastest 26×(기존 컴퓨터 사용 대비), 메시지 전송·영구 삭제 전 확인 대기, 마우스를 움직이면 즉시 사용자에게 제어권",
+      "제약·가격": "Pro 100 주 5시간, Pro 200 10시간, Pro 500 Default 25시간·Fastest 2.7시간, Business Premium 5시간. 화면 영상·음성은 저장하지 않음",
+      "호환·요구사항": "ChatGPT 데스크톱 앱 macOS 최신 버전. Windows·EEA 등은 추후"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Bright Data MCP 5.1.0 — 이름별 브라우저 세션 분리",
+    "제공자": "Bright Data",
+    "출처": "GitHub brightdata/brightdata-mcp",
+    "날짜": "2026-12-15",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · npm·MCP 레지스트리 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/brightdata/brightdata-mcp/blob/main/CHANGELOG.md",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@brightdata/mcp"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/brightdata/brightdata-mcp"
+      }
+    ],
+    "한줄정리": "웹 검색·추출·브라우저 자동화용 Bright Data MCP 서버가 브라우저 도구에 `session` 이름을 받아 병렬 작업마다 별도 브라우저를 쓰게 했다.",
+    "왜중요": "이름이 다르면 브라우저가 따로 떠서 병렬 에이전트 작업이 서로의 페이지를 이동시키지 않는다(최대 25개, `MCP_BROWSER_MAX_PER_TOKEN`). `collect_dataset`은 4만 자가 넘는 결과를 파일 대신 `start`·`next`로 나눠 주고, 각 응답에 다음 호출 인자 `next`가 붙으며, `query_dataset`은 과금 요청 전에 필드 이름을 검사해 잘못된 이름을 무료로 거부한다. 브라우저는 4분 미사용·열린 지 58분이면 닫히므로 장시간 세션을 쓰던 흐름은 확인이 필요하다.",
+    "써보기": "claude mcp add --transport http brightdata \"https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN\"",
+    "세부": {
+      "핵심 변경점": "브라우저 도구 session 파라미터, 유휴 4분(MCP_BROWSER_IDLE_MS)·최대 58분(MCP_BROWSER_MAX_AGE_MS) 자동 종료, 너무 큰 scraping_browser_snapshot은 오류로 filtered: true 안내, collect_dataset 페이지네이션, query_dataset·collect_dataset 호출당 55초 제한, LinkedIn 데이터셋 search_after 이어받기, records_file 제거",
+      "제약·가격": "Bright Data API 토큰 필요, 데이터셋 조회는 과금 요청",
+      "호환·요구사항": "5.0.0부터 공식 MCP TypeScript SDK v2 기반, Node.js 20 이상"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Mapbox MCP 0.20.0 — MCP Skills 확장으로 스킬 4종 제공",
+    "제공자": "Mapbox",
+    "출처": "GitHub mapbox/mcp-server",
+    "날짜": "2026-12-15",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · npm·MCP 레지스트리 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/mapbox/mcp-server/blob/main/servers/mcp-server/CHANGELOG.md",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@mapbox/mcp-server"
+      },
+      {
+        "라벨": "스킬 레포",
+        "url": "https://github.com/mapbox/mapbox-agent-skills"
+      },
+      {
+        "라벨": "MCP Skills 확장",
+        "url": "https://modelcontextprotocol.io/extensions/skills/overview"
+      }
+    ],
+    "한줄정리": "Mapbox 공식 MCP 서버가 MCP Skills 확장(SEP-2640)을 지원해 도구와 함께 작업 절차 스킬을 내려주고, 사용자 데이터소스 조회·업로드·되돌리기 도구를 추가했다.",
+    "왜중요": "클라이언트가 `skills/list`·`skills/get`으로 `mapbox-map-display`·`mapbox-reachability-analysis`·`mapbox-location-grounding`·`mapbox-search-patterns`를 불러와, 모델이 도구 설명만 보고 절차를 추측하지 않아도 된다. 주요 서비스의 공식 서버가 Skills 확장을 실제로 쓰는 사례로, 스킬은 해당 도구가 모두 켜져 있을 때만 제공되고 `--disable-skills`로 끌 수 있다. 클라이언트 지원은 초기 단계로 ChatGPT(앱 제출 시)·fast-agent·MCP Inspector가 읽으며 Claude는 아직 이 확장을 지원하지 않는다.",
+    "써보기": "https://mcp.mapbox.com/mcp\nDISABLE_SKILLS=true",
+    "세부": {
+      "핵심 변경점": "Skills 확장(io.modelcontextprotocol/skills) 지원, SKILL.md를 skill://<name>/SKILL.md로 sha256 digest와 함께 제공, list_datasources_tool·get_datasource_tool·query_datasource_tool(Spatial Query API), upload_datasource_tool·get_datasource_upload_tool, restore_datasource_version_tool, JSON 결과 들여쓰기 제거로 directions_tool 기본 호출 약 23%·5x5 matrix_tool 45%·map_matching_tool 58% 토큰 감소",
+      "제약·가격": "Mapbox 액세스 토큰 필요. 로컬 파일 업로드는 stdio 서버에서 최대 300 MB",
+      "호환·요구사항": "@modelcontextprotocol/server 2.4.0의 Skills 지원 사용, 스킬은 mapbox/mapbox-agent-skills의 고정 커밋에서 빌드 시 번들"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "FastMCP 4.2.10 — OpenAPI 보안 수정, `fastmcp install codex-cli`",
+    "제공자": "Prefect (FastMCP)",
+    "출처": "GitHub PrefectHQ/fastmcp",
+    "날짜": "2026-12-15",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · PyPI 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10",
+    "관련링크": [
+      {
+        "라벨": "업데이트 요약",
+        "url": "https://gofastmcp.com/updates"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/fastmcp/4.2.10/"
+      }
+    ],
+    "한줄정리": "Python MCP 서버 프레임워크 FastMCP의 4.2.10 릴리스로, 보안 수정 두 건이 OpenAPI 도구 동작을 바꾸고 Codex CLI 설치 명령이 추가됐다.",
+    "왜중요": "OpenAPI 도구가 이제 슬래시가 든 경로 파라미터 값을 거부하므로 GitLab 프로젝트 경로처럼 슬래시가 필요한 API는 `from_openapi`·`from_fastapi`·`OpenAPIProvider`에 `allow_path_slashes=True`를 넘겨야 한다. 쿼리·쿠키로 보내는 객체 인자가 스키마가 금지한 키나 다른 파라미터를 덮어쓰는 키를 실을 수 없게 됐고, 타임아웃 없는 클라이언트가 Streamable HTTP에서 300초 읽기 한도로 세션이 끊기던 문제도 사라졌다. fastmcp-slim 사용자는 `email-validator`가 `[client]` extra로 옮겨진 점을 확인해야 한다.",
+    "써보기": "uv add fastmcp\nfastmcp install codex-cli server.py",
+    "세부": {
+      "핵심 변경점": "OpenAPI 경로 파라미터 슬래시 거부(allow_path_slashes=True로 허용), 쿼리·쿠키 객체 인자 키 검사, 멀티 라운드트립 input_responses·request_state는 wire name으로만 읽음, fastmcp install codex-cli, FastMCP에 명시적 description 옵션, Prefab 도구 표시 모드·제목·아이콘 지정",
+      "제약·가격": "업그레이드 시 확인: email-validator가 fastmcp-slim core에서 [client] extra로 이동, fastmcp.json의 environment.project·editable이 파일 디렉터리 기준으로 해석, 변환 도구의 잘못된 인자는 TypeError 대신 ValidationError",
+      "호환·요구사항": "같은 날 3.x 라인 v3.4.16도 공개, 65명 기여(첫 기여 40명)"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Meesho mReview — 근거 검증 에이전트로 저위험 PR 자동 승인",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 고객 사례",
+    "날짜": "2026-12-15",
+    "날짜근거": "발행일",
+    "신호": "공식 고객 사례",
+    "하이라이트": false,
+    "링크": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "관련링크": [],
+    "한줄정리": "인도 이커머스 Meesho가 GPT‑6.1 Sol와 Codex SDK로 만든 코드 리뷰 시스템 mReview의 구조 — 탐지 에이전트는 넓게 잡고, 별도 검증 에이전트가 코드 근거 없는 지적을 걸러낸다.",
+    "왜중요": "버그·보안·성능 에이전트가 불확실해도 일단 지적하고, 별도 에이전트가 호출 코드와 연동 서비스를 추적해 근거를 댈 수 없는 지적은 PR 코멘트에서 빼는 2단 구조라 AI 리뷰의 오탐 문제를 다루는 실무 패턴으로 쓸 만하다. 위험도가 낮고 모든 코멘트가 해결된 PR만 자동 승인하고, 불확실하면 위험도를 높여 사람에게 넘긴다. 신뢰 지표로 '개발자가 해결한 코멘트 비율'을 쓴다는 점도 참고할 만하다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "변경 주변 코드까지 읽는 탐지 에이전트(로직·보안·성능) → 근거 검증 에이전트 → 중복 병합·우선순위 에이전트(blocker·warning만 게시) → PR 위험도 평가 후 저위험+코멘트 전부 해결 시 자동 승인",
+      "제약·가격": "사내 시스템으로 공개 도구는 아님. 정량 성과 수치는 원문에 없음",
+      "호환·요구사항": "Codex SDK 기반"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Exact 제작기 — 에이전트용 새 언어를 3개월 만에 만든 방법",
+    "제공자": "커뮤니티(Pragmatic Engineer)",
+    "출처": "The Pragmatic Engineer",
+    "날짜": "2026-12-15",
+    "날짜근거": "발행일",
+    "신호": "Pragmatic Engineer 딥다이브",
+    "하이라이트": false,
+    "링크": "https://newsletter.pragmaticengineer.com/p/exact-deepdive",
+    "관련링크": [],
+    "한줄정리": "Expo 공동 창업자 Charlie Cheever가 AI 에이전트로 크로스플랫폼 프레임워크 Exact와 전용 언어 Contract를 거의 혼자 3개월 만에 만든 과정을 다룬 딥다이브.",
+    "왜중요": "에이전트는 학습 데이터에 없는 새 언어를 못 쓴다는 통념에 대해, 컴파일러 에러를 에이전트가 읽기 좋게 설계해 시행착오로 배우게 했다는 구체적 접근을 보여준다. 기능 단위 프롬프트 대신 서로 링크된 문서로 에이전트를 움직이는 Linked Literate Programming (LLP)과, 19 different machines와 iOS·Android 기기로 6개 플랫폼 검증을 돌린 구성이 소개된다. 후반부는 유료 구독자 대상이다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "LLP(코드에서 링크되는 문서를 에이전트가 필요한 것만 읽음), 사람용이 아닌 에이전트용 언어 설계, 에러 메시지를 1급 요소로, 스펙을 '소스 코드'로 취급, 중간 전면 재작성 허용. Exact repo had over 5,000 commits in November",
+      "제약·가격": "일부 유료 구간. Exact는 pre-alpha",
+      "호환·요구사항": "Exact는 Rust+Contract 기반"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Loop Engineering 9원칙 — 에이전트 루프로 하루 PR 200건 병합",
+    "제공자": "커뮤니티(jonathannen.com, Pyn 공동 창업자)",
+    "출처": "jonathannen.com",
+    "날짜": "2026-12-15",
+    "날짜근거": "주목일",
+    "신호": "HN 395pt · GeekNews 게재",
+    "하이라이트": false,
+    "링크": "https://jonathannen.com/principles-of-loop-engineering/",
+    "관련링크": [
+      {
+        "라벨": "HN 토론",
+        "url": "https://news.ycombinator.com/item?id=50903585"
+      }
+    ],
+    "한줄정리": "AI 에이전트가 스스로 작업·평가·수정을 반복하는 '루프'를 운영하며 얻은 9가지 설계 원칙(백프레셔, 쓰기 소유권 분리, 킬 스위치 등)을 정리한 글.",
+    "왜중요": "열린 PR 수 상한(L)으로 루프를 멈추고, 자동 병합 비율을 올려 리뷰량을 늘리지 않고 처리량을 키우는 구체적 운영법이다. 하루 100건 중 23건 자동 병합(77 / (1 − 0.23) = 100)에서 자동 병합 절차 개선으로 200건까지 올린 사례와, 차가운 읽기(diff만 본 에이전트의 설명과 PR 설명 일치도 채점)로 C 이하 PR을 33%에서 8%로 줄인 수치가 있어 에이전트 파이프라인을 굴리는 팀이 바로 참고할 수 있다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "백프레셔(열린 PR 상한 시 일시정지), 루프 간 순환 회피(출력당 소유자 1명, DAG 구조), 배포 후 피드백 연결, 루프당 측정 가능한 목적 1개, 하네스를 저장소 안에 두기, 코드를 지우는 루프 두기, 짧은 피드백(PostToolUse 훅에서 린트 실행·에러 메시지를 프롬프트로 작성), 루프는 자기 지시문을 고칠 수 없음(상위 루프만), 정지 트리거와 킬 스위치",
+      "제약·가격": "개인 운영 경험 기반 글. 코드·도구 공개는 없음",
+      "호환·요구사항": "빠른 CI(원문: 빌드를 ten minutes to ninety seconds로 단축)와 쉬운 롤백이 전제"
+    },
+    "수집일": "2026-12-16"
+  },
+  {
+    "섹션": "모델·API",
     "태그": "업데이트",
     "제목": "DeepSeek-V4.1-Flash-1214 — 컴퓨터 사용·병렬 도구 호출 강화",
     "제공자": "DeepSeek",
