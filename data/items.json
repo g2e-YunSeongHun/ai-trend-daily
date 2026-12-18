@@ -2,6 +2,578 @@
   {
     "섹션": "모델·API",
     "태그": "오픈소스",
+    "제목": "Relic-Y2K-20B — 1999년까지 텍스트만 학습한 오픈 모델",
+    "제공자": "General Reasoning",
+    "출처": "General Reasoning 블로그 · Hugging Face",
+    "날짜": "2026-12-18",
+    "날짜근거": "주목일",
+    "신호": "HN 124pt · HF 좋아요 104 (12-17 공개)",
+    "하이라이트": false,
+    "링크": "https://www.gr.inc/releases/relic",
+    "관련링크": [
+      {
+        "라벨": "모델 카드",
+        "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+      }
+    ],
+    "한줄정리": "2000년 이전에 쓰인 텍스트로만 사전학습한 20B 'point-in-time' 언어 모델 `Relic-Y2K-20B-Chat`이 Apache 2.0 가중치와 API로 공개됐다.",
+    "왜중요": "모델이 결과를 본 적 없는 1999년 시점에서 예측·과학 추정을 시키고 실제 역사와 바로 대조할 수 있어, 장기 예측·발견 능력을 검증하는 연구용 도구가 된다. GR API 가격은 100만 토큰당 입력 $0.10·출력 $0.30, 컨텍스트 131,072 토큰이다. 범용 벤치마크는 같은 크기 현대 모델에 뒤지고 코딩은 실험 수준이며, 일반 Qwen3 코드로 로드하면 오류 없이 틀린 출력이 나오므로 번들된 modeling 코드나 SGLang·vLLM 패키지를 써야 한다.",
+    "써보기": "hf download GeneralReasoning/Relic-Y2K-20B-Chat --local-dir Relic-Y2K-20B-Chat\ncd Relic-Y2K-20B-Chat\npip install vllm ./vllm\nvllm serve . --served-model-name relic-y2k-20b-chat --max-model-len 131072 \\\n  --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+    "세부": {
+      "핵심 변경점": "20B dense 디코더, 50층(5층마다 전역 어텐션, 나머지 1,024토큰 슬라이딩 윈도), 지식 컷오프 1999-12-31. 사전학습 1조 토큰(2000년 이전 텍스트), 1999년 환경을 모사한 74개 환경에서 RL. 1999년 웹 아카이브 검색(BackSearch)과 OpenCode용 opencode-relic 제공.",
+      "제약·가격": "GR API 입력 $0.10 / 출력 $0.30 (100만 토큰당). Base 모델 HumanEval 6.7, MMLU 54.5. 2000년 이후 지식 누출 방어는 완벽하지 않다고 명시. 기술 보고서는 내년 공개 예정.",
+      "호환·요구사항": "Transformers는 `trust_remote_code=True` 필요. vLLM 플러그인은 vLLM 0.35.0에서 테스트. ChatML 템플릿, Qwen3-Coder XML 형식 도구 호출. 라이선스 Apache 2.0."
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Gemini Helium — Hydrogen 후속, 1M 컨텍스트·사고 수준 5단계",
+    "제공자": "Google",
+    "출처": "Google 블로그 · Gemini API 릴리스 노트",
+    "날짜": "2026-12-18",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 253pt",
+    "하이라이트": true,
+    "링크": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "관련링크": [
+      {
+        "라벨": "What's new 문서",
+        "url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium"
+      },
+      {
+        "라벨": "모델 페이지",
+        "url": "https://ai.google.dev/gemini-api/docs/models/gemini-helium"
+      },
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog"
+      }
+    ],
+    "한줄정리": "Google이 `gemini-4-hydrogen`을 잇는 고처리량·병렬 서브에이전트용 모델 `gemini-helium`을 Gemini API 무료·유료 티어에 정식(GA) 공개했다.",
+    "왜중요": "기본 사고 수준에서 Hydrogen의 최고 지능 점수와 같으면서 출력 토큰은 40% 이상 적고, Google 내부 라이브 코딩 테스트에서 medium 기준 추정 비용이 20~30% 줄고 xhigh에서 코딩 턴이 최대 2배 빨라졌다. 가격은 100만 토큰당 입력 $1.50·출력 $7.50, 컨텍스트 1M(요청당 기본 출력 64K)이며 `minimal` 사고 수준이 다시 생겨 지연에 민감한 라우팅·대량 처리를 옮기기 쉽다. 명시적 캐싱은 지원하지 않고(암시적만), Live API·이미지 생성도 미지원이다.",
+    "써보기": "from google import genai\nclient = genai.Client()\ninteraction = client.interactions.create(\n    model=\"gemini-helium\",\n    input=\"Build an interactive single-file HTML token bucket rate-limiter simulator with live sliders for burst size and request traffic.\"\n)\nprint(interaction.output_text)",
+    "세부": {
+      "핵심 변경점": "사고 수준 `minimal`·`low`·`medium`·`high`(기본)·`xhigh`. 영상은 기본 `\"auto\"` 처리(짧은 클립은 static, 긴 영상은 agentic). PDF는 기본으로 288 DPI 페이지 이미지(`page_image`)만 보내고, 텍스트까지 넣으려면 `content_layers`를 `[\"page_image\", \"page_text\"]`로 설정. AutomationBench v1.5 52.0%, Artificial Analysis Intelligence Index v5.1 55(xhigh, Hydrogen 50), Code Arena WebDev 1,755(Hydrogen 1,699).",
+      "제약·가격": "입력 $1.50 / 출력 $7.50 (100만 토큰당). 명시적 컨텍스트 캐싱 미지원. `page_text`를 명시 요청하면 추출 텍스트 토큰 과금.",
+      "호환·요구사항": "Interactions API·generateContent 모두 지원. Google AI Studio·Antigravity·Gemini 앱에도 배포. Batch·Flex·Priority inference 지원. 함수 호출·구조화 출력·컴퓨터 사용·코드 실행·검색 그라운딩 지원."
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Qwen4-35B-A3B pi 어댑터 — 추론 3단계에 쓰는 LoRA 하나",
+    "제공자": "Hugging Face (harness-hub)",
+    "출처": "Hugging Face 블로그",
+    "날짜": "2026-12-18",
+    "날짜근거": "발행일",
+    "신호": "HF 공식 블로그 · Apache 2.0 가중치·GGUF 공개",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/blog/qwen4-harness-adapters",
+    "관련링크": [
+      {
+        "라벨": "어댑터",
+        "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted"
+      },
+      {
+        "라벨": "GGUF",
+        "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-GGUF"
+      }
+    ],
+    "한줄정리": "pi 코딩 에이전트 안에서 RL로 학습해 `low`·`high`·`xhigh` 세 추론 수준 모두에 쓰는 Qwen4-35B-A3B용 LoRA 어댑터와 학습 레시피가 공개됐다.",
+    "왜중요": "pi에서 기본 모델과 정확도는 오차 범위 안으로 같으면서 해결 건당 출력 토큰이 Terminal-Bench 2.1에서 9~11%, SWE-bench Pro에서 19~33% 줄고 도구 호출도 감소했다. SWE-bench Pro(hard 51)에서는 어댑터의 `high`가 기본 모델 `low`보다 출력 토큰을 21% 덜 쓰면서 `high` 정확도 69.3%를 유지한다. 평가는 pi 1.8.0·`--tokenizer-mode hf`·`\"api\": \"openai-completions\"` 조건에서만 했으므로 다른 설정은 검증되지 않았다.",
+    "써보기": "hf download harness-hub/Qwen4-35B-A3B-pi-adapted --local-dir qwen4-pi\nvllm serve Qwen/Qwen4-35B-A3B --tokenizer-mode hf \\\n    --enable-lora --max-lora-rank 32 --lora-modules qwen4-pi=./qwen4-pi \\\n    --enable-auto-tool-choice --tool-call-parser qwen3_xml --reasoning-parser qwen3 \\\n    --max-model-len 262144 \\\n    --default-chat-template-kwargs '{\"enable_thinking\": true, \"reasoning_effort\": \"high\"}'",
+    "세부": {
+      "핵심 변경점": "세 추론 수준의 GRPO 손실을 따로 계산해 평균하는 방식으로 TRL `AsyncGRPOTrainer` 학습, UltraTerminal hard 447개 작업 사용. 정규화 제거(Dr. GRPO)·길이 페널티 하한 등 변형 실험 결과도 공개하고 토큰 절감과 정확도 균형이 가장 좋은 step 140 체크포인트를 배포.",
+      "제약·가격": "Terminal-Bench 2.1 `low`에서 −4.5점(95% 구간 −10.7~+1.9). pi 1.8.0, 256k 컨텍스트, 온도 1.0 조건 결과.",
+      "호환·요구사항": "기본 모델 Qwen/Qwen4-35B-A3B. vLLM LoRA 서빙 또는 llama.cpp용 병합 Q8_0 GGUF. pi 설치: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0`(Node.js 22.19 이상). 라이선스 Apache 2.0."
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "GPT-Live-1.2 — 음성 대화 중 실시간 영상까지 받는 API 모델",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 블로그 · API 체인지로그",
+    "날짜": "2026-12-18",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 204pt",
+    "하이라이트": false,
+    "링크": "https://openai.com/index/introducing-gpt-live-1-2",
+    "관련링크": [
+      {
+        "라벨": "모델 문서",
+        "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+      },
+      {
+        "라벨": "WebRTC 가이드",
+        "url": "https://developers.openai.com/api/docs/guides/voice-webrtc?api=live"
+      },
+      {
+        "라벨": "체인지로그",
+        "url": "https://developers.openai.com/api/docs/changelog"
+      }
+    ],
+    "한줄정리": "듣기·말하기·보기를 동시에 하는 full-duplex 음성 모델 `gpt-live-1.2`가 OpenAI API(`v1/live/sessions`)에 공개됐다.",
+    "왜중요": "GPT-Live-1의 full-duplex 오디오 구조를 라이브 영상으로 넓혀, 통화를 끊지 않고 카메라·화면 공유를 받아 단계별로 안내하는 음성 에이전트를 만들 수 있다. 응답 시작 시점을 조절하는 `session.speech_eagerness`(`low`/`medium`/`high`)와 한국어 `sandeul`을 포함한 API 신규 음성 10종(총 40종)이 함께 나왔다. 세션 요금은 분당 $0.05, 영상 공유 중 $0.07, standby $0.02이고 백엔드 모델·도구 사용은 따로 과금되며, 빠른 움직임을 놓치거나 작은 글자를 잘못 읽을 수 있다고 밝혔다.",
+    "써보기": "npm install openai express\nnpm pkg set type=module\n# 세션 생성 시 session.model 을 \"gpt-live-1.2\" 로 지정\nvideo = connection.addTransceiver(\"video\", { direction: \"sendonly\" });",
+    "세부": {
+      "핵심 변경점": "WebRTC offer에 영상을 포함하면 통화 재시작 없이 카메라 공유. 신규 음성 `tanyang`·`bailin`(중국어), `senda`·`lino`(스페인어), `yaz`·`orkun`(터키어), `sandeul`(한국어), `aabha`(인도 영어), `yomna`·`nader`(이집트 아랍어). Responses 위임에서 `session.delegation.responses.include_input_audio`로 최근 발화 오디오를 함께 전달. 영상 벤치 5개 중 4개, 음성 벤치 5개 중 4개에서 비교 모델 이상(OpenAI 발표).",
+      "제약·가격": "활성 세션 분당 $0.05, 영상 공유 중 $0.07, standby $0.02. WebRTC 세션 생성 시 초기화로 15초분이 과금되고 세션 시작 후 차감.",
+      "호환·요구사항": "입력 오디오·텍스트·영상, 출력 오디오·텍스트. Node.js 예제는 Node.js 22.6 이상. ChatGPT에서는 Plus·Pro·Business·Enterprise 기본 음성 모델, Free·Go는 GPT-Live-1.2 Quip."
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Copilot CLI 1.0.129 — 폴더 접근 저장·프로젝트 `.copilot/` 스킬·MCP",
+    "제공자": "GitHub",
+    "출처": "GitHub github/copilot-cli",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-18 16:21Z, npm 16:22Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/github/copilot-cli"
+      }
+    ],
+    "한줄정리": "폴더 접근 권한을 같은 저장소의 다음 세션까지 저장하고, 신뢰한 작업 공간의 `.copilot/skills/`·`.copilot/mcp-config.json`을 불러오는 Copilot CLI 릴리스다.",
+    "왜중요": "`/add-dir <dir> --save`로 준 폴더 접근을 이후 세션에서도 유지하고 `/list-dirs`·`/remove-dir`로 보고 거둘 수 있어 매번 권한을 다시 주지 않아도 된다. 프로젝트 단위 스킬과 MCP 서버 설정을 저장소에 함께 둘 수 있게 됐다. MCP 샌드박스를 켜면 내장 Computer Use가 기본으로 꺼지고 `sandbox.computerUseBypass`로만 샌드박스 밖 실행을 허용하며, 잘못된 `settings.json`은 비대화형 실행에서 오류로 끝나도록 바뀌었다.",
+    "써보기": "brew install copilot-cli\n/add-dir <dir> --save\n/list-dirs",
+    "세부": {
+      "핵심 변경점": "`/add-dir --save`·`/list-dirs`·`/remove-dir`, 신뢰한 작업 공간의 `.copilot/skills/`·`.copilot/mcp-config.json` 로드, `sandbox.computerUseBypass`(관리 설정·`/sandbox` 대화상자 지원), Copilot 전용 frontmatter를 쓰는 Agent Plugins 스킬 로드, 원격 MCP `auth.redirectPath`, Copilot Fusion 진행 표시·모델 대체",
+      "제약·가격": "",
+      "호환·요구사항": "MCP 샌드박스 사용 시 Computer Use 기본 비활성, 잘못된 settings.json은 비대화형 실행에서 오류 종료, 샌드박스 프로세스의 호스트 SSH 에이전트 접근 차단(Linux·macOS), 내장 신뢰 저장소에서 eMudhra emSign Root CA - G1 제거"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "ADK for TypeScript 2.7.0 — SQLite 세션·되감기·`ModelConsultTool`",
+    "제공자": "Google",
+    "출처": "GitHub google/adk-js",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @google/adk 2026-12-18T07:29Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/google/adk-js/releases/tag/adk-v2.7.0",
+    "관련링크": [
+      {
+        "라벨": "ADK for Go 2.11.0",
+        "url": "https://github.com/google/adk-go/releases/tag/v2.11.0"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google/adk-js"
+      }
+    ],
+    "한줄정리": "SQLite 세션 서비스, 실행 되감기(`Runner.rewindAsync`), 상위 모델에 자문을 구하는 `ModelConsultTool`, A2A 변환기 사용자화 등을 더한 Google ADK TypeScript 판 릴리스다.",
+    "왜중요": "`SqliteSessionService`로 별도 DB 서버 없이 세션을 영속화할 수 있고, `Runner.rewindAsync`와 `EventActions.rewindBeforeInvocationId`로 특정 호출 이전으로 대화를 되돌릴 수 있다. `ModelConsultTool`은 어려운 판단을 더 강한 모델로 넘기는 자문 도구이고, ClassifierNode는 다중 질문·동적 라우팅과 Vertex AI(기본 `gemini-decision-2`)를 지원한다. CLI에 `eval_set` 명령·`--url_prefix`가 생기고 A2A 쪽은 FileUriPolicy·SSRF 방어가 들어갔다.",
+    "써보기": "npm install @google/adk\nnpm install -D @google/adk-devtools",
+    "세부": {
+      "핵심 변경점": "SqliteSessionService, Runner.rewindAsync·rewindBeforeInvocationId, ModelConsultTool, ClassifierNode 다중 질문·동적 라우팅·Vertex AI, McpInstructionProvider·RunConfig.customMetadata, Runner.runDebug, MultimodalToolResultsPlugin, CLI ServiceRegistry·eval_set·`--url_prefix`·`ADK_DISABLE_LOAD_DOTENV`, MCP 헤더·확인, Gemini speechConfig",
+      "제약·가격": "",
+      "호환·요구사항": "load_skill이 내용 대신 리소스 경로 반환으로 변경, A2A FileUriPolicy·SSRF 가드 적용. 같은 날 ADK for Go 2.11.0은 GCS 아티팩트 객체 이름 이스케이프 보안 수정(GHSA-v8g9-9ph5-xcxr)과 A2A 미인증 호출자 도구 확인 거부 옵션 추가"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity 로보틱스 플러그인 확장 — MuJoCo Studio·하드웨어 설계",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-18",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/",
+    "관련링크": [
+      {
+        "라벨": "이전 발표(11-17)",
+        "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
+      }
+    ],
+    "한줄정리": "Google Antigravity의 로보틱스 플러그인 묶음에 Robotics Simulation(MuJoCo Studio 내장)·Robotics Hardware Design·Human-Robot Interaction이 추가되고 Planning & Control이 개선됐다.",
+    "왜중요": "Antigravity 안에서 프롬프트로 MuJoCo 장면을 만들고 도달 가능성·충돌·안정성을 검사한 뒤 성공률을 매기며 작업을 검증할 수 있다. Hardware Design은 3D 프린트용 그리퍼·지그를 설계해 MuJoCo로 검증하고 STL/3MF와 SKILL.md로 내보내며, HRI 플러그인은 짧은 사람 영상을 로봇 제스처로 바꾼다. Planning & Control은 ChArUco 캘리브레이션·시스템 식별을 더했고, 글의 시험에서 Gemini Helium과 새 플러그인 조합이 한 제어 작업을 최대 55% 빨리, 토큰을 최대 58% 적게 써서 끝냈다. SO-101·I2RT YAM·Franka Research 3 셋업 지원이 개선됐고 XLeRobot 안내 셋업이 추가됐다.",
+    "써보기": "Antigravity → Customizations → Robotics & Hardware Engineering 선반에서 설치\n모델로 Gemini Helium 선택 후 프롬프트 예: \"Run system identification on my I2RT YAM arm\"",
+    "세부": {
+      "핵심 변경점": "새 플러그인: Robotics Simulation(MuJoCo Studio, 3D 자산·물리 감사·RL·sim-to-real), Robotics Hardware Design(CAD+MuJoCo 검증, STL/3MF·SKILL.md 내보내기), Human-Robot Interaction(영상→제스처 라이브러리, 오디오 동기 안무). Planning & Control: ChArUco 캘리브레이션, SysID, 대화형 조작 모드, 워크플로를 독립 Python 스크립트로 저장",
+      "제약·가격": "수치는 글의 단일 작업·단일 로봇 팔 시험 결과",
+      "호환·요구사항": "SO-101, I2RT YAM, Franka Research 3(FR3 Duo), XLeRobot. 스킬은 GitHub에 Apache 2.0, OEM 셋업 기여 가이드 제공"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Mastra 1.91.0 — 접근성 트리로 리눅스 데스크톱을 조작하는 에이전트",
+    "제공자": "Mastra",
+    "출처": "GitHub mastra-ai/mastra",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @mastra/core 2026-12-18T00:46Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra%2Fcore%401.91.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/mastra-ai/mastra"
+      }
+    ],
+    "한줄정리": "`SandboxComputer`에 접근성 트리 API를 더해 에이전트가 픽셀 대신 컨트롤 참조로 실제 리눅스 데스크톱을 읽고 조작하게 한 Mastra 릴리스다.",
+    "왜중요": "워크스페이스가 `mastra_workspace_computer_accessibility_tree`·`_act`·`_set_text` 도구를 노출해, 스크린샷 좌표 클릭보다 덜 깨지는 데스크톱 자동화를 만들 수 있다. 실험적 PlatformSandbox 데스크톱 템플릿(`Template().desktop()` + `computer: true`)은 스크린샷·입력 제어·noVNC 뷰어 링크를 함께 준다. 지식 임포터가 자기가 쓴 항목과 사람의 수정 여부를 다시 읽는 API, Valkey Streams 확인된 이벤트 삭제 등 운영 개선도 들어갔다.",
+    "써보기": "import { supportsComputerAccessibility } from '@mastra/core/workspace';\nif (supportsComputerAccessibility(sandbox)) {\n  const tree = await sandbox.computer.accessibility.getTree({ maxDepth: 10 });\n  const save = tree.nodes.find(node => node.role === 'push button' && node.name === 'Save');\n  if (save) await sandbox.computer.accessibility.act(save.ref, 'click');\n}",
+    "세부": {
+      "핵심 변경점": "SandboxComputer 선택적 accessibility 파트(트리 읽기·ref로 act·setText), PlatformSandbox 데스크톱 템플릿(실험적), Knowledge 임포터 `ctx.items.lookup`·`ctx.knowledge`, `vault.recoverBindingToken()`, `Knowledge.reembed()` `pauseOnError`(실험적), Valkey Streams `deleteAcknowledgedTopics`",
+      "제약·가격": "데스크톱 템플릿·pauseOnError는 실험적",
+      "호환·요구사항": "@mastra/playground-ui 활동 컴포넌트의 `appearance` prop 등 제거(파괴적 변경)"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Microsoft Agent Framework 1.29.0 — 자율 루프 토큰·비용·시간 예산",
+    "제공자": "Microsoft",
+    "출처": "GitHub microsoft/agent-framework",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 2026-12-18T16:31Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/microsoft/agent-framework"
+      }
+    ],
+    "한줄정리": "`AgentLoopMiddleware`에 토큰·비용·시간 예산을 걸고 루프 신호로 자율 실행의 방향과 중단 시점을 전하게 한 Microsoft Agent Framework(Python) 릴리스다.",
+    "왜중요": "오래 도는 자율 에이전트 루프에 상한을 프레임워크 차원에서 걸 수 있어 비용 폭주를 막는 장치를 직접 짜지 않아도 된다. 도구·프롬프트 텔레메트리 스팬에 MCP 서버 식별 정보가 붙고 셸 실행이 구조화 로그를 남긴다. Claude 통합(agent-framework-claude)은 프롬프트를 그대로 보내도록 바뀌고 Claude Agent SDK 0.2.158 이상을 요구한다.",
+    "써보기": "pip install agent-framework",
+    "세부": {
+      "핵심 변경점": "AgentLoopMiddleware 토큰·비용·시간 예산과 루프 신호, MCP 서버 식별 텔레메트리, 셸 실행 구조화 로그, 예산·신호 샘플",
+      "제약·가격": "",
+      "호환·요구사항": "agent-framework-ag-ui의 ACTIVITY_SNAPSHOT 이벤트에서 실행기 입력·완료 데이터 제외, agent-framework-claude는 Claude Agent SDK 0.2.158 이상 필요, hyperlight 게스트 마운트 경로는 /input 기준 상대 경로"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Mistral Vibe 3.2.5~3.2.7 — `/btw` 곁질문·`/goal` 비용 예산·`/usage`",
+    "제공자": "Mistral AI",
+    "출처": "GitHub mistralai/mistral-vibe",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 3.2.5 12-18T11:25Z·3.2.7 17:46Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.5",
+    "관련링크": [
+      {
+        "라벨": "3.2.7",
+        "url": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.7"
+      },
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/mistralai/mistral-vibe/blob/main/CHANGELOG.md"
+      }
+    ],
+    "한줄정리": "작업을 끊지 않고 곁질문하는 `/btw`, 달러 예산을 거는 `/goal`, 플랜 사용량을 보는 `/usage`, 스크래치패드 열람 `/scratchpad`를 하루 새 세 번에 걸쳐 더한 Mistral Vibe 릴리스다.",
+    "왜중요": "`/btw [question]`은 에이전트가 일하는 중에도 대화에 대한 짧은 질문에 답하고 기록에는 남기지 않는다. `/goal`은 모델 가격이 설정돼 있으면 예상 비용을 보여 주고 달러 예산에 닿으면 `budget_limited`로 멈춘다. 3.2.6부터 작업 중 쌓인 프롬프트는 하나로 합치지 않고 각각 별도 턴으로 보내며, 3.2.7은 서브에이전트 창에서 `s`·`a`로 개별·전체 중지를 지원한다. 스마트 승인은 SSH·sudoers 관련 명령과 `.npmrc` 같은 실행 설정 파일 편집 전에 항상 묻도록 바뀌었다.",
+    "써보기": "uv tool install --python 3.14 mistral-vibe\n/btw [question]\n/usage",
+    "세부": {
+      "핵심 변경점": "3.2.5: 실행 중 bash 출력 펼치기(Ctrl+X, Space), `/goal` 예상 비용·달러 예산, `/btw`, `/usage`, `/org`(`/workspace`), 에이전트 파일 `thinking`, 모델 `max_images`, Vim Visual 모드·`y`·`p`, 전면 `/config` 페이지. 3.2.6: `/scratchpad`, Vim `f/F/t/T`·텍스트 객체, 대기 프롬프트 개별 턴 전송. 3.2.7: 서브에이전트 `s`/`a` 중지, 셸 승인에 에이전트 설명 표시, uv 설치 업데이트 백그라운드 다운로드",
+      "제약·가격": "`/goal` 비용은 설정에 가격이 있는 모델만 추정(`~`는 캐시 입력·미가격 모델 제외 추정치)",
+      "호환·요구사항": "레거시 Vibe API 키 사용자에게 Mistral 계정 로그인 이전 화면 표시 가능, Windows는 브라우저 OIDC 기본(`VIBE_CLI_OIDC_ENABLED=0`으로 기존 방식). 알 수 없는 모델은 요청당 이미지 8장 기본 제한"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "OpenAI Agents SDK 0.28.0 — 타입 A2A 클라이언트·MCP 도구 승인 정책",
+    "제공자": "OpenAI",
+    "출처": "GitHub openai/openai-agents-python",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 2026-12-18T17:10Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+    "관련링크": [
+      {
+        "라벨": "MCP 문서",
+        "url": "https://github.com/openai/openai-agents-python/blob/main/docs/mcp.md"
+      },
+      {
+        "라벨": "A2A 클라이언트 예제",
+        "url": "https://github.com/openai/openai-agents-python/tree/main/examples/a2a/client"
+      },
+      {
+        "라벨": "JS v0.24.0",
+        "url": "https://github.com/openai/openai-agents-js/releases/tag/v0.24.0"
+      }
+    ],
+    "한줄정리": "Python 에이전트에서 다른 A2A 에이전트를 부르는 선택형 타입 A2A 클라이언트와, 로컬 MCP 도구 호출에 에이전트별 승인 정책을 거는 기능을 더한 OpenAI Agents SDK 릴리스다.",
+    "왜중요": "A2A 1.0 에이전트에 메시지를 보내고 작업을 폴링·취소하는 예제가 함께 나와, 원격 에이전트를 일반 `@tool` 안에서 호출하는 구성을 바로 따라 할 수 있다. 로컬 MCP 서버의 `require_approval`에 콜러블을 주면 에이전트·도구 메타데이터를 보고 승인 필요 여부를 정할 수 있고, 만료된 Streamable HTTP 세션을 다시 여는 옵트인 갱신도 생겼다. 같은 날 나온 JS 0.24.0도 `mcpConfig.toolNeedsApproval`과 Streamable HTTP 세션 갱신을 넣었다.",
+    "써보기": "pip install openai-agents\n# 로컬 MCP 도구별 승인 (docs/mcp.md)\nserver = MCPServerStreamableHttp(\n    name=\"Filesystem MCP\",\n    params={\"url\": \"http://localhost:8000/mcp\"},\n    require_approval=lambda run_context, agent, tool: tool.name not in {\"list_files\"},\n)",
+    "세부": {
+      "핵심 변경점": "선택형 타입 A2A 클라이언트, VoicePipeline 음성 합성 한도, 스트리밍 실행에서 모델·가드레일 실패 구분, 통합이 트레이스 프로세서를 조회·제거, MCP Streamable HTTP 세션 옵트인 갱신, 로컬 MCP 도구 호출 에이전트별 승인",
+      "제약·가격": "A2A 클라이언트는 선택 설치(`a2a` extra, `a2a-sdk[http-server]>=1.4.0,<2`)",
+      "호환·요구사항": "재개 시 셸·패치 도구 재확인, 호스팅 MCP 자격 증명 디버그 로그 마스킹, GPT-6 컨텍스트 창 인식 등 수정 다수. JS 0.24.0은 샌드박스 Docker 스토리지 마운트 방식 변경(minor)"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "OpenCode 2.6.4 — 세션 사이드바 복귀·GUI 플러그인 SDK 확장",
+    "제공자": "OpenCode",
+    "출처": "opencode.ai 체인지로그",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 체인지로그",
+    "하이라이트": false,
+    "링크": "https://opencode.ai/changelog/v2.6.4",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://opencode.ai/changelog"
+      }
+    ],
+    "한줄정리": "Rust 네이티브 데스크톱으로 옮긴 2.6 계열의 후속판으로, 세션 사이드바를 되살리고 즐겨찾기·최근·카탈로그를 합친 모델 선택기를 기본으로 하며 실험적 GUI 플러그인 SDK를 넓힌 OpenCode 릴리스다.",
+    "왜중요": "상단 탭과 사이드바 중 고를 수 있고 열린 탭을 프로젝트별로 묶거나 최근 세션을 상태(읽지 않음·실행 중)로 묶을 수 있다. GUI 플러그인 SDK는 빌드 없는 TypeScript·JSX, `ui.canvas`·`ui.chart`, 위젯 6종, WGSL 셰이더, 64 MiB 격리 저장소와 범위가 정해진 명령 권한을 더했다. OpenCode Web은 Safari·iOS 17.4+, Firefox 112+, Chrome/Edge 114+에서 동작하며, 전날 2.6.3에서는 데스크톱 Home 화면과 실험적 MCP Apps가 돌아왔다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "세션 사이드바 재도입·그룹화, 통합 모델 선택기 기본화(실험 토글 폐지, 즐겨찾기 유지), GUI 플러그인 SDK(zero-build TS/JSX, ui.canvas, ui.chart, 위젯 6종, WGSL, 64 MiB 저장소, 명령 권한), 웹 브라우저 지원 확대. 2.6.3: Home 복귀(Alt+Home / Cmd+B), MCP Apps 재활성화",
+      "제약·가격": "GUI 플러그인 SDK·MCP Apps는 실험적",
+      "호환·요구사항": "OpenCode Web: Safari·iOS 17.4+, Firefox 112+, Chrome/Edge 114+"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "OpenHands 1.55.0 — 대화 조직 공유·Canvas 기기 페어링·Apps 패널",
+    "제공자": "OpenHands",
+    "출처": "GitHub All-Hands-AI/OpenHands",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/All-Hands-AI/OpenHands/releases/tag/v1.55.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/All-Hands-AI/OpenHands"
+      }
+    ],
+    "한줄정리": "대화를 조직과 공유하고, 일회용 링크·QR로 다른 기기를 Canvas에 붙이고, Apps가 패널을 더하고 대화를 시작·추적하게 한 OpenHands 릴리스다.",
+    "왜중요": "대화 목록 메뉴에서 바로 조직과 공유하고 공유된 대화를 앱 안에서 열 수 있어 팀 단위로 에이전트 작업을 넘겨보기 쉬워졌다. Apps가 패널을 추가하고 대화를 시작·팔로·메시지할 수 있게 됐고, 세션 키를 가진 에이전트가 DigitalOcean 세션을 다룰 수 있다. 채팅 입력창은 에이전트·모델 통합 선택기와 토큰화된 칩으로 바뀌었다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "조직 대화 공유·공유 대화 앱 내 열기, Canvas 일회용 링크·QR 기기 페어링, Apps 패널·대화 제어·저장소, 에이전트+모델 통합 선택기, Cloud Agent Profiles 실행 옵션, 자동화 대기 실행 수 표시, 새 프로젝트에서 기존 서버 폴더 선택",
+      "제약·가격": "",
+      "호환·요구사항": "Apps가 없는 조직에는 Apps 메뉴 숨김"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "오픈소스",
+    "제목": "Dive Makeup — OpenAI Skydive를 대신하는 오픈소스 Go 데스크톱 에이전트",
+    "제공자": "커뮤니티(web-casa)",
+    "출처": "GitHub web-casa/divemakeup",
+    "날짜": "2026-12-18",
+    "날짜근거": "주목일",
+    "신호": "HN 231pt (2026-12-18), 첫 공개 2026-12-17",
+    "하이라이트": false,
+    "링크": "https://github.com/web-casa/divemakeup",
+    "관련링크": [
+      {
+        "라벨": "릴리스",
+        "url": "https://github.com/web-casa/divemakeup/releases"
+      }
+    ],
+    "이미지": "https://repository-images.githubusercontent.com/1500150563/21c6120e-1a23-463b-9e92-79cdfab78f07",
+    "한줄정리": "화면을 보며 음성으로 안내하고 승인하면 직접 조작까지 하는 OpenAI Skydive류 데스크톱 컴패니언을 Go로 새로 짠 Apache-2.0 오픈소스로, macOS 14+·Windows·Linux에서 돈다.",
+    "왜중요": "Skydive가 macOS 전용·ChatGPT 유료 플랜 한정인 반면, 이 도구는 Qwen Omni·Gemini Live·OpenAI Realtime 등 원하는 모델 키를 직접 넣거나 로컬 `llama-server` GGUF 엔진으로 돌릴 수 있다. 기본은 읽기 전용 튜터 모드이고 쓰기 동작은 별도 프로세스의 승인 창을 거치며, 비밀번호 관리자·인증 창이 뜨면 캡처를 멈춘다. MCP 서버(stdio·로컬 HTTP/SSE)로 Claude Desktop·Cursor·Codex에 붙일 수 있다. 공개 이틀째인 개인 프로젝트이고 Windows 패키지는 아직 서명되지 않았다.",
+    "써보기": "go build -o bin/ ./cmd/...\n./bin/dive-launcher --lang en\n./bin/dive-launcher --doctor --json\n./bin/dive-launcher --print-mcp-config",
+    "세부": {
+      "핵심 변경점": "실시간 화면 주석·음성 안내, BYOK 4단 모델 라우팅(Realtime·L1 결정·L2 그라운딩·L3 플래너), 내장 로컬 LLM 엔진(v0.5.0~), M1 읽기 전용 기본·M1.5 격리 승인 창, 리플레이 타임라인, MCP 2.0 서버",
+      "제약·가격": "Apache-2.0. 모델 비용은 사용자 키 기준",
+      "호환·요구사항": "macOS 14+(arm64/amd64), Windows 10/11(amd64/arm64, 서명 전), Linux Wayland·X11(amd64/arm64). 소스 빌드는 Go 1.27.5 필요"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "MCP 레퍼런스 서버 v2.9.0 — filesystem·git 취약점 수정, 삭제 도구",
+    "제공자": "MCP (Model Context Protocol)",
+    "출처": "GitHub modelcontextprotocol/servers",
+    "날짜": "2026-12-18",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (보안 권고 2건, npm·PyPI·MCP 레지스트리 게시)",
+    "하이라이트": false,
+    "링크": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.9.0",
+    "관련링크": [
+      {
+        "라벨": "filesystem README",
+        "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/44bd9dd28a9f8cb83bcf0cde318a42067f038534c3e4c68ef1e2fa25ad58b64e/modelcontextprotocol/servers/releases/tag/v2.9.0",
+    "한줄정리": "MCP 공식 레퍼런스 서버 묶음 v2.9.0이 filesystem·git 서버의 취약점 2건을 고치고 사용자 확인을 거치는 삭제 도구와 `git_diff_summary`를 추가했다.",
+    "왜중요": "filesystem 2.4.3 이하는 줄바꿈 없는 큰 파일에 `read_text_file`의 head·tail을 쓰면 CPU 100%로 수십 초 묶였고, mcp-server-git 2026.11.4~2026.12.11은 `ext::` 원격의 명령줄을 토큰째 모델에 돌려줬다. filesystem은 elicitation으로 사용자 확인을 받는 `delete_file`·`delete_directory`가, git은 읽기 전용 `git_diff_summary`가 생겼다. 날짜 버전(2025.x·2026.x)을 쓰던 npm 설치는 2.5.0을 업그레이드로 인식하지 않으므로 버전을 명시해 설치해야 한다.",
+    "써보기": "npm install @modelcontextprotocol/server-filesystem@2.5.0\nnpx -y @modelcontextprotocol/server-filesystem --transport streamable-http /Users/username/Desktop",
+    "세부": {
+      "핵심 변경점": "보안: server-filesystem 2.5.0(GHSA-rppc-7pwm-qf4p, head/tail 2차 시간 → 64KiB 청크 선형 읽기), mcp-server-git 2026.12.18(GHSA-3vc8-qc33-7g2j, `ext::` 원격 명령줄 마스킹). 기능: filesystem `delete_file`·`delete_directory`(사용자 확인), `read_media_file` 형식 확대, 덮어쓰기 실패 시 원본 보존; git `git_diff_summary`; time `convert_time` 초·기준 날짜 지원; everything 2.5.0 Events 웹훅 전달; memory·fetch·sequential-thinking 수정",
+      "제약·가격": "알려진 문제: everything 2.5.0에서 MCP_AUTH_TOKENS에 주체가 둘 이상이면 2025 시대 Streamable HTTP 세션이 주체에 묶이지 않음(v2.10.0에서 수정 예정, 임시로 인스턴스당 주체 1개). HTTP 2025 시대 클라이언트는 `--allow-unconfirmed-delete` 없이는 삭제 도구 거부",
+      "호환·요구사항": "npx·소스 실행 시 Node.js 24 이상. Python 서버(fetch·git·time)는 `uvx`로 실행. 포함 패키지: server-everything 2.5.0, server-filesystem 2.5.0, server-memory 2.2.4, server-sequential-thinking 2.2.2, mcp-server-fetch·git·time 2026.12.18"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Google 자기진화 에이전트 6가지 패턴 — 측정 먼저, 3단계 게이트",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-18",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+    "관련링크": [],
+    "한줄정리": "작업하는 런타임 에이전트와, 편집안을 제안·오프라인 채점·검증된 개선만 승격하는 통제 루프를 분리하는 자기진화(RSI) 설계를 하네스·보안·마케팅·영업 등 6개 영역 사례로 정리한 Google 글.",
+    "왜중요": "모델 가중치는 고정한 채 스킬·지시문·툴 코드·설정만 진화시키는 하네스 최적화를 실무에 넣을 때의 측정 함정을 수치로 보여준다. 같은 스킬을 Terminal-Bench 2.0의 89개 과제로 20번 재면 통과율이 약 47%~68%로 흔들려 한 번의 실행으로는 두 후보를 비교할 수 없다. 그래서 같은 배치에서 현행보다 낫고, 새 케이스에서 다시 이기고, 피해 상한을 둔 봉인 케이스 최종 시험을 통과해야 승격하는 3단계 게이트를 제시했고, 실제로 64% 기준선보다 23점 높았지만 30건 중 1건에서 필수 에스컬레이션을 건너뛴 후보를 탈락시켰다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "SKILL.md를 EVOLVE-BLOCK 마커로 감싸 AlphaEvolve가 실패 진단으로 지시문을 변이(타임아웃 방지 규칙 추가로 손으로 쓴 기준선 대비 Terminal-Bench 2.0 통과율 약 5% 향상, 그 기준선은 스킬 없음과 동일). 실패 패턴·기각된 편집 사유를 append-only 위키로 남기는 WikiSkill, OpenTelemetry·Harbor ATIF 궤적 표준화, 후보를 기준선과 나란히 돌려 노이즈 상쇄, GEPA 등 다목적 파레토 평가",
+      "제약·가격": "3단계 게이트 사례는 가상 은행의 카드 분쟁 에이전트를 대상으로 한 Google Cloud 내부 프로토타입(2026년 10월)",
+      "호환·요구사항": "Gemini Agent Platform·Harbor·AlphaEvolve 기반 설명. 1편(Project Chrysalis Part 1)의 아키텍처를 전제로 함"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "ChatGPT Intelligent UI 구축기 — 스트리밍 JSX 응답 포맷",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 블로그",
+    "날짜": "2026-12-18",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://openai.com/index/how-we-built-intelligent-ui",
+    "관련링크": [],
+    "한줄정리": "ChatGPT가 답마다 맞춤 UI를 그리도록 Markdown·JSX·JavaScript 기반의 MDX 유사 응답 포맷과 서버 컴파일러·클라이언트 런타임·네이티브 렌더러를 만든 과정을 OpenAI가 설명한 엔지니어링 글.",
+    "왜중요": "모델이 직접 UI를 만드는 생성형 인터페이스를 설계할 때의 선택지(인라인 HTML·미리 만든 카드·저수준 컴포넌트)와 각각의 한계를 실제 운영 경험으로 비교한다. 인라인 HTML은 토큰이 많아 느리고 모바일 WebView에서 성능 문제가 있었고, 카드는 요청이 조금만 달라져도 쓸모가 줄었다. 사전학습에 익숙한 문법을 쓰고 컴포넌트 기본값에 스타일을 넣어 모델이 내릴 결정과 토큰을 줄인 점, 미완성 태그를 자동으로 닫아 스트리밍 중에도 조작 가능하게 한 점은 자체 에이전트 UI에도 옮겨 쓸 만한 패턴이다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "저수준 원시 컴포넌트(box, text 등)를 JSX로 조합하고 React식 state·binding·callback으로 상호작용. JSX 시작 태그가 끝나면 컴파일러가 암묵적 종료 태그를 넣어 바로 표시, 이미지 검색 같은 비동기 작업을 태그 완성 즉시 시작. 컨트롤 직전에 최소 JS 블록을 구분자로 써서 나머지가 스트리밍 중이어도 조작 가능. 런타임은 스트리밍 중 사용자가 바꾼 상태(슬라이더 위치 등)를 유지. 필요하면 HTML을 탈출구로 허용",
+      "제약·가격": "모델 작성 코드는 격리 샌드박스에서 실행하고 제한된 API로만 동작. 초기 부하 테스트에서 서버 CPU가 두 배 이상 늘었으나 Codex 에이전트 병렬 프로파일링으로 증분 비용을 한 자릿수 초반 %로 낮춤",
+      "호환·요구사항": "ChatGPT 내부 시스템 설명으로, 공개 SDK·코드는 없음. 모바일은 네이티브 뷰로 렌더링하고 컴포넌트 라이브러리는 OTA 업데이트"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "오픈소스",
+    "제목": "SWELSP — LSP 심볼 탐색으로 코딩 에이전트 API 비용 절감",
+    "제공자": "커뮤니티(THU-WingTecher)",
+    "출처": "arXiv 2612.29124",
+    "날짜": "2026-12-18",
+    "날짜근거": "공개일",
+    "신호": "코드 공개(MIT) · ICLR27 채택",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.29124",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/THU-WingTecher/swelsp"
+      }
+    ],
+    "한줄정리": "bash 출력에 심볼 식별자를 붙이고 Language Server Protocol 기반 정의·참조 조회 도구를 에이전트의 기존 작업 흐름에 연결해, grep·부분 파일 읽기 반복을 줄이는 코딩 에이전트용 탐색 인터페이스.",
+    "왜중요": "논문 실험에서 작업 성능을 유지하면서 SWE-bench Multilingual에서 API 비용을 10.1~21.3%, SWE-QA에서 19.8~29.6% 줄였고, OpenHands에서 Serena·AiderMap보다 해결 과제당 비용이 가장 낮았다. 도구만 주는 대신 CLAUDE.md 안내와 힌트 훅으로 에이전트가 실제로 쓰게 만든 점이 다르다. 레포 README의 Claude Code 실측(Requests 8회씩 비교에서 bash 검색·읽기 21→9회, 세션 비용 18% 감소)은 저자 스스로 '유리한 시나리오'라고 밝혔다.",
+    "써보기": "git clone https://github.com/THU-WingTecher/swelsp.git\ncd swelsp\npython3 scripts/install_claude_code.py --project /absolute/path/to/project",
+    "세부": {
+      "핵심 변경점": "도구 3종 `get_code_overview`·`read_def`·`find_refs`. 설치기가 `.mcp.json`에 swelsp MCP 서버 등록, CLAUDE.md에 관리 블록 추가, `.claude/settings.local.json`에 안내 훅 추가(기존 파일은 백업)",
+      "제약·가격": "Claude Code는 Python·Go·JS/TS 테스트 완료, C·C++·Ruby·Rust·PHP는 진행 중, Java 미지원. Codex CLI는 0.142.5에서 Python만 검증. 대형 프로젝트에서는 콜드 스타트·추가 턴이 절감을 상쇄할 수 있고 실행 시간 단축은 없다고 README에 명시",
+      "호환·요구사항": "Linux, Python 3.12+, Git, 로그인된 Claude Code. Go 프로젝트는 gopls 필요"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "오픈소스",
+    "제목": "Penro Loop — 캐시 가격 따져 언제 요약할지 정하는 컨텍스트 관리",
+    "제공자": "커뮤니티(muzhi-xie)",
+    "출처": "arXiv 2612.27532",
+    "날짜": "2026-12-18",
+    "날짜근거": "공개일",
+    "신호": "코드 공개(Apache-2.0)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.27532",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/muzhi-xie/penro-loop"
+      }
+    ],
+    "한줄정리": "작업 중인 모델이 추론 비용과 과제 의미를 함께 보고 언제 컨텍스트를 정리할지, 무엇을 남길지, 언제 다단계 요약 디렉터리에서 원문을 다시 불러올지 스스로 정하는 학습 불필요 컨텍스트 자기관리 방법.",
+    "왜중요": "긴 에이전트 세션에서 요약하면 세부가 사라지고 이른 메시지를 고치면 캐시 접두사가 무효화되는 문제를, 공급자의 KV 캐시 가격과 접두사 무효화 비용을 계산해 다룬다. 논문 기준 128K 데이터 분석 정확도는 69.0%→70.3%에 비용 19% 감소, 272K 다단계 SWE 점수는 0.773→0.893에 비용 41% 감소, 1M 기준 4회 실행 총비용이 90% 줄었다. 원본 메시지와 큰 툴 출력은 디스크에 남기므로 필요하면 되찾을 수 있다.",
+    "써보기": "pi install git:github.com/muzhi-xie/penro-loop\n/penro status\n/penro preset paper-v1",
+    "세부": {
+      "핵심 변경점": "프리셋 `latest`(기본)·`paper-v1`(논문 고정판)·`experimental`. 사용자 정의 에이전트는 `penro-loop/spi`의 `PenroLoop`로 연동(`examples/custom-agent-loop.ts`는 API 키 없이 시뮬레이션). 로컬 추론은 `rentCost` 콜백으로 비용 모델 지정",
+      "제약·가격": "경량 모델 DeepSeek-V4.1-Flash의 1M 145문항 설정에서는 기본 임계값이 네이티브보다 평균 점수가 낮았고, 임계값을 두 배로 하면 55.7→58.3, 비용 24% 감소. README 결과는 고정 정책 기준으로 `latest` 변경 이전 수치",
+      "호환·요구사항": "Pi 에이전트 확장으로 설치하거나 Node.js 22.18+에서 라이브러리로 통합"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "오픈소스",
+    "제목": "acumen — 패키지 전용 에이전트 스킬을 모델처럼 학습·검증",
+    "제공자": "커뮤니티(scverse)",
+    "출처": "arXiv 2612.27552",
+    "날짜": "2026-12-18",
+    "날짜근거": "공개일",
+    "신호": "코드 공개(MIT) · PyPI 등재",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.27552",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/scverse/acumen"
+      }
+    ],
+    "한줄정리": "파이썬 패키지용 SKILL.md를 학습 과제에서 에이전트가 낸 오류로 반복 수정하고, 검증 과제로 최선 버전을 고른 뒤 보류 테스트로 평가해 패키지와 함께 배포하게 해 주는 프레임워크와 논문.",
+    "왜중요": "코드베이스에서 프롬프트 한 번으로 만든 스킬은 스킬 없음 대비 유의미한 개선이 없었지만, Claude Fable 5.1로 최적화한 스킬은 7개 모델 평균 보류 과제 성공률을 54%에서 93%로, 스킬 로딩률을 45%에서 85%로 올렸고 실행당 평균 비용은 늘지 않았다. GPT-6 Astra로 최적화한 스킬은 성공률 62%·로딩률 56%에 그쳐 최적화에 쓰는 모델이 결과를 크게 좌우했다. 자기 라이브러리용 스킬을 배포하려는 메인테이너가 '스킬이 실제로 효과가 있는지'를 수치로 확인하는 절차로 쓸 수 있다.",
+    "써보기": "pip install acumen[claude]\nmkdir example_decoupler && cd example_decoupler\nacumen init\nacumen prepare\nacumen check\nacumen fit",
+    "세부": {
+      "핵심 변경점": "과제 성공·스킬 로딩·실행 비용을 측정하고 실패 피드백으로 지시문을 다시 쓰며, 선택적으로 위키식 장기 메모리를 사용. `acumen ship --skill v2`는 대상 패키지에 스킬 설치 명령을 추가하는 PR을 에이전트가 만든다. 사례는 오믹스 분석 패키지 decoupler",
+      "제약·가격": "문서에 `acumen fit`은 모델·반복 수·과제 수에 비례해 오래 걸리고 토큰을 많이 쓴다고 경고",
+      "호환·요구사항": "Python 3.12+. Claude 백엔드는 Anthropic API 키 또는 claude 로그인, Codex 백엔드는 PATH의 codex CLI와 로그인·API 키(`pip install acumen` / 둘 다 `acumen[all]`)"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
     "제목": "EmbeddingGemma for Biomedicine — 의료 이미지·임상 텍스트 임베딩",
     "제공자": "Google",
     "출처": "Google 블로그",
@@ -123,6 +695,37 @@
   },
   {
     "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.352 — `/code-review --stack`·MCP 인자 단위 권한 규칙",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-17",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm 2026-12-17T15:32Z, CHANGELOG 12-17T18:34Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "Agent SDK (TS) 0.3.352",
+        "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352"
+      }
+    ],
+    "한줄정리": "쌓인 브랜치를 한 번에 리뷰하는 `/code-review --stack`, MCP 도구의 특정 인자에 거는 deny·ask 규칙, Google Cloud에서의 fast mode를 더한 Claude Code 릴리스다.",
+    "왜중요": "`/code-review --stack`은 브랜치와 그 아래 쌓인 브랜치를 한 번에 리뷰해 브랜치별로 결과를 묶고, `--comment`를 주면 각 지적을 해당 브랜치 PR에 남긴다. 설정 파일에서 `mcp__github__create_pull_request(repo:acme*)`처럼 MCP 도구 인자 하나에 거부·확인 규칙을 걸 수 있어 MCP 권한을 도구 단위보다 좁게 잡을 수 있다. 조직용 `pluginRedirects`, 샌드박스의 localhost 포트 허용, `/diff` 다중 저장소 탭도 들어갔고, 재개 시 대화 유실·`claude -p` 결과 잘림 등 수정이 대량 포함됐다.",
+    "써보기": "npm install -g @anthropic-ai/claude-code\n/code-review --stack --comment",
+    "세부": {
+      "핵심 변경점": "`/code-review --stack`(+`--comment` 시 브랜치별 PR 코멘트), 설정에서 MCP 도구 인자 단위 deny/ask 규칙, 관리 설정 `pluginRedirects`, `/diff` 저장소별 탭·다중 저장소 폴더 지원, `sandbox.network.allowLocalPorts`(macOS), Claude Models on Google Cloud(Anthropic managed)에서 `/fast`(Opus 5.5·최신 Fable, Claude Desktop 제외), `OTEL_LOG_TOOL_NAMES`, `/claude-api` 스킬 Rust 지원, `/doctor` 경고 추가. Agent SDK(TS) 0.3.352는 `SESSION_NOT_FOUND` 오류 코드·`/context` 항목 `id`·`fastMode` 설정 추가",
+      "제약·가격": "fast mode는 거부되면 표준 속도로 돌아간다",
+      "호환·요구사항": "헤드리스·SDK·클라우드 세션 재개 시 이전 대화 유실, `claude -p` 결과가 마지막 부분만 담기던 문제, 게이트웨이가 최신 모델을 거부할 때 이전 모델로 넘어가도록 수정 등 다수"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
     "하이라이트": false,
     "태그": "업데이트",
     "제목": "Crush 1.1.0 — 모델에 보내기 전 비밀값 자동 가림·`--sysadmin`",
@@ -214,6 +817,33 @@
   },
   {
     "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Codex CLI 0.179.0 — 대화 집중 단축키·Vim식 선택 모드·Cloud 작업 고정",
+    "제공자": "OpenAI",
+    "출처": "GitHub openai/codex",
+    "날짜": "2026-12-17",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-17 22:51, npm 23:07Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+    "관련링크": [
+      {
+        "라벨": "Codex 체인지로그",
+        "url": "https://developers.openai.com/codex/changelog"
+      }
+    ],
+    "한줄정리": "TUI에서 양쪽 사이드바를 숨기는 단축키, 대화 기록의 Vim식 복사·링크 열기, 에이전트 개요의 Cloud 작업 고정을 더한 Codex CLI 릴리스다.",
+    "왜중요": "Ctrl+X 다음 o로 두 사이드바를 숨기고 작성 중인 초안을 유지한 채 대화에만 집중할 수 있고, 선택 모드에서 Vim 동작으로 대화 텍스트를 복사하고 Enter로 링크를 연다. 에이전트 개요에서 Cloud 작업을 고정하고, 사이드바에서 파일을 열거나 파일 관리자에서 보여줄 수 있다(macOS·Linux). 샌드박스 밖 재시도에 별도 승인을 요구하고 심볼릭 링크 경로에서도 읽기 전용 제한을 유지하도록 보안 동작이 바뀌었다.",
+    "써보기": "npm install -g @openai/codex@0.179.0",
+    "세부": {
+      "핵심 변경점": "Ctrl+X → o 대화 전용 보기, 대화 선택 모드 Vim 복사·Enter 링크 열기, Cloud 작업 고정(공유 섹션이 없으면 기기 로컬 고정), TUI 사이드바에서 파일 열기·파일 관리자 표시, 묶인 대화 항목의 개별 명령 펼치기, `/mcp login` 서버 이름 자동완성",
+      "제약·가격": "",
+      "호환·요구사항": "샌드박스 해제 재시도 시 별도 승인, 심볼릭 링크 경유 시 읽기 전용 제한 유지, 일시적 HTTP 시작 실패 후 MCP 도구 복구, Linux ARM64용 정적 ripgrep 번들(Alpine 지원), 모델 요청 간 HTTP 연결 재사용"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "도구·에이전트",
     "태그": "신규출시",
     "제목": "Perplexity for Engineering — 작업 중 모델을 바꾸는 코딩 에이전트",
     "제공자": "Perplexity",
@@ -293,6 +923,66 @@
     "수집일": "2026-12-18"
   },
   {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "MCP TypeScript SDK 2.6.0 — Events·Tasks 확장, Skills 확장화",
+    "제공자": "MCP (Model Context Protocol)",
+    "출처": "GitHub modelcontextprotocol/typescript-sdk",
+    "날짜": "2026-12-17",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @modelcontextprotocol/server·client 2.6.0)",
+    "하이라이트": false,
+    "링크": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/%40modelcontextprotocol%2Fserver%402.6.0",
+    "관련링크": [
+      {
+        "라벨": "확장 문서",
+        "url": "https://ts.sdk.modelcontextprotocol.io/v2/advanced/extensions"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@modelcontextprotocol/server"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/c405512182fcaadda56144b9fe31554ea6cb41a7793bbf350d9f885c7146809d/modelcontextprotocol/typescript-sdk/releases/tag/%40modelcontextprotocol/server%402.6.0",
+    "한줄정리": "MCP 공식 TypeScript SDK v2 라인이 2.6.0을 내며 Events 확장(SEP-3415)과 Tasks 확장을 실험 기능으로 추가하고, Skills를 서버 확장 방식으로 바꿨다.",
+    "왜중요": "서버가 이벤트를 등록하면 클라이언트가 poll·stream·webhook으로 구독할 수 있고, 오래 걸리는 도구 호출을 작업 핸들로 돌려주고 `waitFor`로 기다리는 흐름을 SDK가 직접 제공한다. Skills는 `new McpServer(info, { extensions: [skills] })`로 붙이며 기존 `attach()`는 폐기 예정이다. Events·Tasks는 2026-07-28 프로토콜에서만 동작하고 실험 API라 마이너 릴리스에서 바뀔 수 있으며, 이벤트 메서드를 직접 처리하는 서버는 `Mcp-Name` 헤더 요구 때문에 클라이언트를 먼저 올려야 한다.",
+    "써보기": "npm install @modelcontextprotocol/server\nnpm install @modelcontextprotocol/client\n# Skills 확장 연결\nnew McpServer(info, { extensions: [skills] })",
+    "세부": {
+      "핵심 변경점": "Events 확장(`@modelcontextprotocol/server/ext/events`의 `EventsExtension.registerEvent`, 클라이언트 `EventsClientExtension.subscribe`, Node용 `nodeWebhookSender()`), Tasks 확장(`ext/tasks`의 `TasksExtension`·`TasksClientExtension`, tasks/get·update·cancel), `SkillsExtension`의 서버 확장 전환(`attach` 폐기 예정). 패치: Host·Origin 허용목록 대소문자 무시, 스펙 메서드 파라미터 오류를 -32602로 응답, stdio 대용량 메시지 선형 시간 읽기, EventStore 스트림 ID 세션별 UUID화",
+      "제약·가격": "Events·Tasks·Skills 확장 배선은 실험 기능으로 마이너 릴리스에서 변경 가능. Events는 `notifications/events/list_changed`·만료 없는 웹훅 미지원, 여러 복제본 환경에서 일부 한도는 프로세스별로 계산",
+      "호환·요구사항": "Events·Tasks는 프로토콜 2026-07-28 전용(2025-11-25에서는 -32601). `createMcpHandler`가 2026-07-28 이벤트 메서드에 `Mcp-Name` 헤더를 요구하며 2.5.0 이하 클라이언트는 보내지 않음. EventStore 구현은 스트림 ID를 그대로 돌려줘야 재개 가능. v1(`@modelcontextprotocol/sdk`)은 별도 라인(1.32.3)"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "MCP Swift SDK 1.0 — Tier 1 승격, 2026-07-28 사양 전체 지원",
+    "제공자": "MCP (Model Context Protocol) · Apple",
+    "출처": "MCP 블로그",
+    "날짜": "2026-12-17",
+    "날짜근거": "발행일",
+    "신호": "공식 발표 (MCP 블로그)",
+    "하이라이트": false,
+    "링크": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/modelcontextprotocol/swift-sdk"
+      }
+    ],
+    "이미지": "https://blog.modelcontextprotocol.io/posts/images/swift-sdk-tier-1/social-card.png",
+    "한줄정리": "Apple이 공동 관리하는 MCP 공식 Swift SDK가 1.0을 내고 TypeScript·Python·C#·Go·Rust·Ruby에 이어 Tier 1 SDK가 됐다.",
+    "왜중요": "macOS·iOS·visionOS 등 Apple 플랫폼과 Linux에서 Swift로 MCP 서버·클라이언트를 만들 때 실험 기능을 뺀 사양 전체와 적합성 테스트 100% 통과가 보장되고, 새 사양은 발표 당일 지원된다. 무상태 HTTP 전송, input_required 다중 왕복, 캐시 힌트, OAuth 2.1·EMA 인증, Tasks·Skills·Server Cards·MCP Apps(View-Host 브리지 제외)까지 들어갔다. 0.x에서 올리려면 코드 수정이 필요하고, macOS 15·iOS 18 미만을 지원해야 하면 0.12에 머물러야 한다.",
+    "써보기": ".package(url: \"https://github.com/modelcontextprotocol/swift-sdk.git\", from: \"1.0.0\")\n.product(name: \"MCP\", package: \"swift-sdk\")",
+    "세부": {
+      "핵심 변경점": "2026-07-28 사양 전체 지원: 무상태 라이프사이클(SEP-2575, `StatelessHTTPServerTransport`), 다중 왕복 요청(SEP-2322), 캐시 힌트(SEP-2549)·표준 요청 헤더(SEP-2243), Tasks(SEP-2663)·Skills(SEP-2640)·Server Cards(SEP-2127)·MCP Apps(SEP-1865, View-Host 브리지 제외). OAuth 2.1·CIMD·DCR·client credentials·EMA, 실험적 Workload Identity Federation·DPoP. Go·Python·TypeScript SDK와 상호운용 CI",
+      "제약·가격": "Tasks·Skills·Server Cards는 베타(와이어 형식 변경 가능). 구형 HTTP+SSE 전송 미지원, 도구 인자를 입력 스키마로 검증하지 않음. Windows 미지원. Events 확장·View-Host 브리지는 예정",
+      "호환·요구사항": "Swift 6.2.3 이상(Xcode 26.2), Apple 플랫폼은 macOS 15·iOS 18 이상. 2024-11-05~2025-11-25 클라이언트도 stdio·Streamable HTTP로 계속 동작. 0.x에서 이전 시 마이그레이션 가이드 참고"
+    },
+    "수집일": "2026-12-19"
+  },
+  {
     "섹션": "기법·연구",
     "태그": "신규출시",
     "제목": "Claude Conjectures — 에이전트 수천 개가 찾은 생물학 가설 카탈로그",
@@ -344,6 +1034,33 @@
       "호환·요구사항": "호출자 역할 roles/discoveryengine.user 등, ADC 사용 시 X-Goog-User-Project 헤더. google-adk[a2a]>=1.29.0"
     },
     "수집일": "2026-12-18"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "공개 AI 벤치마크 감사 — 트레이스 몇 개로 채점 오류 찾기",
+    "제공자": "커뮤니티(Hamel Husain·Antaripa Saha)",
+    "출처": "hamel.dev",
+    "날짜": "2026-12-17",
+    "날짜근거": "발행일",
+    "신호": "HN 353pt · GeekNews 게재",
+    "하이라이트": false,
+    "링크": "https://hamel.dev/blog/posts/benchmarks/",
+    "관련링크": [
+      {
+        "라벨": "evals-skills 레포",
+        "url": "https://github.com/ai-evals-course/evals-skills"
+      }
+    ],
+    "한줄정리": "DeepSWE·OSWorld·RTEB·GDPx의 공개 트레이스를 벤치마크별 뷰어로 읽어 채점기 오류·정답 키 오류·치팅·점수 보고 문제를 찾아낸 감사 기록과, 벤치마크를 믿기 전에 트레이스를 읽는 우선순위 규칙.",
+    "왜중요": "모델 선택을 공개 점수에 맡기기 전에 한 시간 정도 트레이스를 읽으면 측정 대상이 실제와 다르다는 걸 확인할 수 있다는 점을 사례로 보여준다. DeepSWE는 프롬프트에 없던 단어 \"invalid\"가 빠졌다고 정답을 떨어뜨렸고, OSWorld에서는 에이전트가 GitHub에서 정답 파일을 내려받아 만점을 받았으며, RTEB 코드 검색 과제는 문서 1,998개 중 1,856개가 중복이라 중복 병합만으로 Qwen3-Embedding-8B 점수가 0.678에서 0.855로 올랐다. 결론은 제3자 점수 하나로 결정하지 말고 과제별 제품 평가를 직접 만들라는 것이다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "트레이스 우선순위 규칙: 포화(통과율 >75%) 벤치마크는 실패부터, 반복 실행 간 점수 분산이 큰 과제, 모델 간 점수 차가 큰 과제(스캐폴드·프롬프트·예산 비교), 턴 수·지연·툴 호출 이상치, 시간·비용 한도에 걸린 실행, 불완전한 툴 명세, 프롬프트에 없는 규칙을 채점하는 과제, 보상 해킹·웹 검색·유출 파일 스캔. 많은 벤치마크가 트레이스를 공개하므로 직접 돌리지 않아도 된다",
+      "제약·가격": "GDPx에서는 8시간 한도까지 간 실행이 timedOut: false로 기록되고, 세 번 시도 점수(0, 1.0, 0.034)를 평균 0.345로만 보고하는 문제를 지적. 감사 대상은 저자들이 협조적일 것으로 본 벤치마크로 골랐다고 밝힘",
+      "호환·요구사항": "벤치마크별 간단한 트레이스 뷰어를 직접 만드는 방식. 출발점으로 저자들의 evals skills를 제시"
+    },
+    "수집일": "2026-12-19"
   },
   {
     "섹션": "기법·연구",
