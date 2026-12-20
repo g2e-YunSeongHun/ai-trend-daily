@@ -2,6 +2,92 @@
   {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
+    "제목": "OpenCode 2.6.6 — 웹·원격 서버에서 GUI 플러그인 실행",
+    "제공자": "OpenCode",
+    "출처": "opencode.ai 체인지로그",
+    "날짜": "2026-12-20",
+    "날짜근거": "릴리스일",
+    "신호": "공식 체인지로그",
+    "하이라이트": false,
+    "링크": "https://opencode.ai/changelog/v2.6.6",
+    "관련링크": [
+      {
+        "라벨": "2.6.5",
+        "url": "https://opencode.ai/changelog/v2.6.5"
+      },
+      {
+        "라벨": "GitHub 릴리스",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6"
+      }
+    ],
+    "한줄정리": "실험적 GUI 플러그인을 OpenCode Web과 데스크톱의 원격 서버 연결에서도 쓸 수 있게 하고, 사이드바 그룹화와 Media 패널 무한 스크롤을 더한 OpenCode 릴리스다.",
+    "왜중요": "GUI 플러그인이 서버별로 격리돼 동작하면서 호스트 서버의 플러그인은 계속 로드된다. 원격·웹 클라이언트는 `GET /api/plugin/gui`의 `include=files`와 조건부 revision 파라미터로 번들을 한 번만 받고 바뀌지 않은 번들은 다시 받지 않는다(512 files / 2 MiB per file / 16 MiB total 제한). 전날 2.6.5에서는 프롬프트 전송·줄바꿈 단축키 재지정과 Google AI 플랜의 Gemini Helium high effort 기본 선택이 들어갔다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "웹·원격 서버 GUI 플러그인(#73679, #73713), 접을 수 있는 Pinned·Projects 헤더, Media 패널 무한 스크롤(24개 페이지네이션 → 48개씩 로드·캐시), 데스크톱 시작·스크롤·유휴 CPU/GPU 사용 개선. 2.6.5(12-19): Settings › Shortcuts › Prompt 단축키 재지정(Mod+Enter 전송 등), 프로젝트 그룹 헤더 새 세션·일괄 작업, Markdown·HTML 미리보기 Full width, Gemini Helium 기본(high effort)",
+      "제약·가격": "GUI 플러그인은 실험적 기능",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-12-21"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Claude API 비용 대비 성능 비교 — 작업당 비용 선형 축으로 재분석",
+    "제공자": "커뮤니티(Lukas Schwab)",
+    "출처": "lukasschwab.me",
+    "날짜": "2026-12-20",
+    "날짜근거": "주목일",
+    "신호": "HN 937pt (12/19 미국) · 원문 12/15",
+    "하이라이트": false,
+    "링크": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+    "관련링크": [
+      {
+        "라벨": "HN",
+        "url": "https://news.ycombinator.com/item?id=50971112"
+      }
+    ],
+    "한줄정리": "Artificial Analysis Intelligence Index 데이터를 작업당 비용·선형 축으로 다시 그려, Anthropic 모델과 같은 성능에서 더 싼 대안을 표로 정리한 글.",
+    "왜중요": "Fable과 GPT-6.3 Astra는 토큰 단가가 같지만($8/M input, $40/M output) Claude 모델이 같은 작업에 토큰을 훨씬 많이 써 작업당 비용 차이가 커진다는 분석이다. 저자 기준으로 $0.25~$25.00 예산 구간에선 OpenAI 모델이 가장 유리하고, Fable 5.2는 GPT-6.3 Astra 대비 +0.74 int에 4.3× 가격이며, Sonnet 5.5 (high) 대신 GPT-6.2 Sol (max)가 +20 int, 38% 저렴하다고 한다. 단일 메타 벤치마크(Intelligence Index) 기반이고 저자도 결론을 'Dubious'라 표시했으며 Vals Index 등 다른 지표는 Claude를 더 경쟁력 있게 본다고 밝혔다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "토큰 단가가 아니라 작업당 비용(cost per task)으로 모델을 고르자는 주장, 로그 축 대신 선형 축 플롯과 제공자별 우위 구간 표시",
+      "제약·가격": "Intelligence Index 한 지표 기준, 2026-12-15 시점 가격. 경쟁사 가격이 보조금으로 낮을 가능성도 저자가 언급",
+      "호환·요구사항": ""
+    },
+    "수집일": "2026-12-21"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.30.8 — ACP 세션 포크·닫기, Managed Agent 확장",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-19",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/f62d728ba8ffce50fbcc22f03544ad3152ba22db513bb118b3d13c0aa1ff9c8e/QwenLM/qwen-code/releases/tag/v0.30.8",
+    "한줄정리": "Qwen Code가 ACP 세션 포크·닫기·삭제와 MCP 도구 목록 자동 갱신을 지원하고, 임베디드 Managed Agent용 공식 Spring Boot Starter와 Web Shell 기능을 대거 더한 릴리스다.",
+    "왜중요": "ACP 클라이언트가 유휴·저장된 세션을 기록 재생 없이 새 독립 세션으로 포크할 수 있고, `closeSession`으로 진행 중인 턴과 도구 호출을 취소·정리할 수 있다. MCP 서버가 `notifications/tools/list_changed`를 보내면 도구 목록을 새로 고치며, 직접 ACP 세션도 Linux 도구 실행 샌드박스 안에서 돌릴 수 있다. 다만 이 버전은 Managed 런타임 릴리스 자산이 빠져 `qwen serve --managed`가 런타임을 받지 못하고, 0.30.6 이하의 Managed 로컬 DB는 초기화가 필요하다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "ACP `closeSession`·`unstable_deleteSession`·세션 포크, ACP `elicitation.form`으로 ask_user_question, MCP `notifications/tools/list_changed` 시 도구 갱신, 직접 ACP 세션 Linux 샌드박스, 임베디드 Managed Agent용 Spring Boot Starter, Web Shell 턴 북마크(최대 500턴)·메인테이너 PR 결정 콘솔·worktree 관리, MEMORY.md 사용 빈도 기반 순위",
+      "제약·가격": "알려진 문제: Managed 런타임 자산(qwen-managed-agent-server-0.30.8.jar) 누락으로 `qwen serve --managed` 불가(후속 수정판 예정, 0.30.6으로 롤백 가능). 0.30.6 이하 Managed 로컬 H2 DB는 Flyway 체크섬 오류로 초기화 필요",
+      "호환·요구사항": "파괴적 변경 없음(릴리스 노트 기준)"
+    },
+    "수집일": "2026-12-21"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
     "제목": "Pydantic AI 2.83.0 — Claude Code 위 실행 `ClaudeAgentModel`",
     "제공자": "Pydantic",
     "출처": "GitHub pydantic/pydantic-ai",
