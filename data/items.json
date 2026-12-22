@@ -2,6 +2,352 @@
   {
     "섹션": "모델·API",
     "태그": "업데이트",
+    "제목": "Claude API Resumable Messages 베타 — 끊긴 응답을 토큰으로 이어받기",
+    "제공자": "Anthropic",
+    "출처": "Claude 플랫폼 릴리스 노트",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+    "관련링크": [
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      }
+    ],
+    "이미지": "https://platform.claude.com/web-api/og/docs/en/build-with-claude/resumption?design-rev=5",
+    "한줄정리": "Messages API 응답이 `max_tokens`·서버 타임아웃·`pause_turn`으로 멈추면 재개 토큰을 받아, 완성된 블록과 토큰을 다시 보내 Claude가 멈춘 지점부터 이어 쓰게 하는 베타 기능이다.",
+    "왜중요": "한 요청의 출력·시간 한도를 넘는 긴 응답(예: 3만 단어 문서, 도중에 끊긴 도구 호출)을 처음부터 다시 생성하지 않고 한 어시스턴트 턴을 여러 요청에 걸쳐 끝낼 수 있다. 미완성 블록은 API가 다시 재생하므로 클라이언트가 조각을 이어 붙일 필요가 없다. 다만 재시도를 포함해 처리된 요청마다 과금되므로 턴 예산을 정해야 하고, SDK에 아직 `resumption` 필드가 없어 문서 예시는 cURL이다.",
+    "써보기": "curl https://api.anthropic.com/v1/messages \\\n  -H \"Authorization: Bearer $(ant auth print-credentials --access-token)\" \\\n  -H \"anthropic-version: 2026-10-21\" \\\n  -H \"anthropic-beta: resumption-2026-10-08\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\": \"claude-opus-5-6\", \"max_tokens\": 32768, \"stream\": true, \"messages\": [{\"role\": \"user\", \"content\": \"Write a 30,000-word guide to SQL indexes.\"}], \"resumption\": {\"type\": \"enabled\"}}'",
+    "세부": {
+      "핵심 변경점": "첫 요청에 `anthropic-beta: resumption-2026-10-08` 헤더와 `\"resumption\": {\"type\": \"enabled\"}`를 보낸다. 멈춘 응답의 `stop_details.resumption.token`을 `resumption.token`에 넣고, 완성 블록(`content`)을 같은 어시스턴트 메시지에 붙여 다시 요청한다. `incomplete_content`는 참고용이라 돌려보내지 않는다. 재개 스트림은 다시 보내는 출력에 `replayed: true`를 붙인다",
+      "제약·가격": "베타. 재개 요청마다 과금(재시도 포함). 짧은 응답은 토큰을 받지 못할 수 있다",
+      "호환·요구사항": "스트리밍 권장. SDK는 `resumption` 필드 미지원(일부 SDK 헬퍼는 함께 동작하지 않음). 클라이언트 전체 요청 타임아웃은 서버 타임아웃 이상으로 설정"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Kimi K3.2 Flash — 1M 컨텍스트 저가형 멀티모달 Kimi 모델",
+    "제공자": "Moonshot AI",
+    "출처": "Kimi 블로그",
+    "날짜": "2026-12-22",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 861pt",
+    "하이라이트": false,
+    "링크": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+    "관련링크": [
+      {
+        "라벨": "Kimi API 가격",
+        "url": "https://platform.kimi.ai/docs/pricing/chat"
+      }
+    ],
+    "이미지": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630",
+    "한줄정리": "Moonshot AI가 1M 컨텍스트와 이미지·영상 입력을 지원하는 첫 Flash 계열 모델 Kimi K3.2 Flash를 Kimi Work·Kimi Code·Kimi.ai·앱에 공개했다.",
+    "왜중요": "문서 처리·추출·분류 같은 대량 작업과 브라우저 사용 등 지연에 민감한 작업용으로, K3.1 Pro가 계획을 맡고 K3.2 Flash 여러 개가 코드 탐색·테스트를 병렬 실행하는 구성을 권한다. 예고된 API 가격은 입력 $0.30·출력 $1.20/MTok, 캐시 입력 $0.006/MTok로 저렴하다. 다만 API와 가중치는 '수 주 내' 공개 예정이고 현재 가격 페이지에도 API 플랫폼에서는 아직 쓸 수 없다고 적혀 있어, 지금은 Kimi 앱·Kimi Code에서만 써볼 수 있다.",
+    "세부": {
+      "핵심 변경점": "1M 컨텍스트, 이미지·영상 네이티브 입력, 코딩·추론·에이전트 작업 대상. Moonshot은 더 어려운 작업에서는 K3.1 Pro가 여전히 강하고 다른 프런티어 모델과 격차가 있다고 밝혔다. Huawei Ascend 950DT·T-Head Zhenwu M890 칩에 최적화",
+      "제약·가격": "API 예정가 입력 $0.30·출력 $1.20/MTok, 캐시 입력 $0.006/MTok(비캐시 대비 98% 저렴). 현재 API는 영업 문의로만 접근. 앱 배포는 전체 사용자 도달까지 최대 12시간",
+      "호환·요구사항": "모델 ID `kimi-k3.2-flash`(가격 페이지 표기). 오픈 웨이트는 수 주 내 공개 예정"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.31.0 — 작업공간 밖 읽기 확인·세션 전문 검색·한국어 UI",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-22 05:29Z, npm 05:54Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/QwenLM/qwen-code"
+      }
+    ],
+    "한줄정리": "AUTO 승인 모드에서 작업공간 밖 경로를 읽는 도구에 수동 확인을 요구하고, 세션 내용 전문 검색·실험적 MCP 이벤트 구독·한국어 UI를 추가한 Qwen Code 마이너 릴리스다.",
+    "왜중요": "자동 승인 모드에서도 작업공간 밖 파일 읽기는 확인을 받고 비대화형 실행에서는 거절돼, 에이전트에 맡길 때의 노출 범위가 줄었다. 관리형 서버(`qwen serve --managed`)는 MySQL 8+를 쓸 수 있고 Teams·GitLab·DingTalk·WeChat 채널 어댑터가 늘어 팀 운영용 배포 선택지가 넓어졌다. 끊긴 SSE 스트림은 Last-Event-ID로 다시 붙는다.",
+    "써보기": "npm install -g @qwen-code/qwen-code@latest",
+    "세부": {
+      "핵심 변경점": "AUTO 모드 작업공간 밖 읽기 확인, 세션 전문 검색 엔드포인트·Web Shell 스니펫, 기본 꺼진 실험적 MCP 이벤트(TUI에서 서버 이벤트 목록·구독·읽기), `qwen serve --managed` MySQL 8+(`--managed-db-url`), Aone·Microsoft Teams·GitLab·DingTalk·WeChat 관리형 채널, SSE 유휴 감시·재연결, 한국어·스페인어 UI와 러시아어·일본어 표시 번역, 워크스페이스 간 세션 참조",
+      "제약·가격": "MCP 이벤트는 실험 기능(기본 꺼짐)",
+      "호환·요구사항": "알려진 breaking change 없음"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.6.2 — 원격 세션 되감기·플러그인 훅 검토 단계",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (태그 2026-12-22 07:01Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google-antigravity/antigravity-cli"
+      }
+    ],
+    "한줄정리": "`--remote-agent` 세션에 `/rewind`(`/undo`)를 넣고, 플러그인 설치 전에 훅과 실행 명령을 보여 주는 검토 단계를 추가한 Antigravity CLI 릴리스다.",
+    "왜중요": "플러그인이 실행할 훅 명령을 설치 전에 확인하고 검토 전까지 꺼 두게 돼 서드파티 플러그인 위험을 줄인다. 저장된 allow 규칙이 같은 대상의 ask 규칙을 더 이상 덮어쓰지 않아 권한 동작이 보수적으로 바뀌었다. 같은 턴의 병렬 안전 도구 호출을 최대 16개까지 동시에 실행해 속도가 빨라졌다.",
+    "써보기": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+    "세부": {
+      "핵심 변경점": "원격 세션 `/rewind`·`/undo`·Esc 두 번 되감기, `/plugin` 훅 검토 단계와 needs review 배지, 서브에이전트가 모델 선택기의 모든 Gemini 모델 사용(개인 Google 계정), ask 규칙 우선, 병렬 도구 호출 최대 16개, 미디어 한도 24MiB→64MiB, 스킬 사용 대화의 압축 개선, `/hooks`에 Agent Plugins 1.1 훅 표시, MCP OAuth 검증·20초 타임아웃",
+      "제약·가격": "서브에이전트 모델 확장과 64MiB 미디어 한도는 개인 Google 계정의 Gemini 모델 대상",
+      "호환·요구사항": "Gemini API 키 사용 시 기본 모델이 최상위 추천 Gemini 모델로 바뀜. strict 모드에서 allow 규칙이 있는 브라우저 다운로드도 확인 요청"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Mistral Vibe 3.2.8 — 앱 안 `/login`·OpenTelemetry GenAI 트레이스",
+    "제공자": "Mistral AI",
+    "출처": "GitHub mistralai/mistral-vibe",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 2026-12-22 17:25Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.8",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/mistral-vibe/3.2.8/"
+      }
+    ],
+    "한줄정리": "앱 안에서 Mistral 계정에 다시 로그인하는 `/login` 명령과, 에이전트·모델·도구 스팬을 OpenTelemetry GenAI 형식으로 내보내는 선택 기능을 추가한 Mistral Vibe 릴리스다.",
+    "왜중요": "`enable_telemetry`와 `enable_otel`을 켜면 세션 트레이스를 기존 관측 도구로 보낼 수 있어 코딩 에이전트 사용을 팀 단위로 추적하기 쉬워진다. 로그인 만료 시 커넥터를 조용히 잃지 않고 앱 안에서 재로그인하며, `/usage`가 Vibe 플랜의 주간 한도와 초기화 시각을 보여 준다. 자동 승인 상태에서도 `sudo -S`로 비밀번호를 넘기는 명령은 거부한다.",
+    "써보기": "uv tool install --python 3.14 mistral-vibe\n/login",
+    "세부": {
+      "핵심 변경점": "`/login`(브라우저·디바이스 코드), OpenTelemetry GenAI 트레이스 내보내기, Vim 모드 `dj`·`yk`·`dG`·`cgg`, 표 셀 드래그 복사(TSV), `/usage` 주간 한도, 8MiB 초과 도구 결과 파일 저장, 도구가 반환한 이미지를 모델에 전달, sudo 비밀번호 파이프 거부",
+      "제약·가격": "Vibe 플랜 포함 사용량 초과 시 admin.mistral.ai에서 종량제 활성화 안내",
+      "호환·요구사항": "`otel_endpoint` 변경은 재시작 필요. `VIBE_CLI_OIDC_ENABLED` 롤백 변수 제거"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "GitHub MCP 서버 v2.4.2 — `get_file_blame` 정식, 경고 필드 선택",
+    "제공자": "GitHub",
+    "출처": "GitHub github/github-mcp-server",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/github/github-mcp-server/releases/tag/v2.4.2",
+    "관련링크": [
+      {
+        "라벨": "기능 플래그 문서",
+        "url": "https://github.com/github/github-mcp-server/blob/main/docs/feature-flags.md"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/github/github-mcp-server"
+      }
+    ],
+    "한줄정리": "GitHub 공식 MCP 서버 v2.4.2가 파일 blame 도구를 Insiders 밖으로 꺼내고, 보안 경고 목록에서 반환 필드를 고를 수 있게 했다.",
+    "왜중요": "`get_file_blame`을 Insiders 모드 없이 쓸 수 있어 에이전트가 코드 이력을 바로 추적한다. Dependabot·코드 스캐닝·시크릿 스캐닝 경고 목록 도구에 `fields` 파라미터가 생겨 필요한 필드만 받아 응답 크기를 줄일 수 있다. 실험적 MCP 파일 다운로드 확장(`files_extension`)과 인자·응답을 남기지 않는 도구 호출 로깅은 opt-in이며 기본값은 꺼져 있다.",
+    "써보기": "docker run -i --rm \\\n  -e GITHUB_PERSONAL_ACCESS_TOKEN=<your-token> \\\n  -e GITHUB_FEATURES=files_extension \\\n  ghcr.io/github/github-mcp-server",
+    "세부": {
+      "핵심 변경점": "get_file_blame Insiders 해제(#3914), 보안 경고 목록 도구 fields 파라미터(#4201), files_extension 플래그로 공개 github.com 파일에 커밋 고정 익명 raw URL 반환(#4186), get_commit이 변경 파일 추가 페이지 존재를 알림(#4131), PR 파일 raw 패치 opt-in(#4165), 도구 호출 로깅 `--log-tool-calls`(#4153), Copilot 이슈 할당 전 승인 요구(#4163), issue_to_fix_review 플래그(#4164)",
+      "제약·가격": "파일 다운로드 확장은 실험 기능, Insiders 모드에도 포함 안 됨. 공개 github.com 저장소만 대상이고 비공개·GitHub Enterprise·업로드는 미지원",
+      "호환·요구사항": "파일 다운로드는 MCP 2026-07-28 이상 클라이언트가 도구 호출마다 다운로드 능력을 선언해야 동작. 기능 플래그는 로컬은 `--features`/`GITHUB_FEATURES`, 원격은 `X-MCP-Features` 헤더나 `?features=` 쿼리"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "FastMCP 4.2.11 — OAuth·백그라운드 태스크 보안 수정",
+    "제공자": "Prefect",
+    "출처": "GitHub PrefectHQ/fastmcp",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · PyPI 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.11",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/fastmcp/4.2.11/"
+      }
+    ],
+    "한줄정리": "Python MCP 프레임워크 FastMCP 4.2.11이 클라이언트·백그라운드 태스크·OAuth 서버·리소스 템플릿·응답 캐싱의 보안 문제를 고쳤다.",
+    "왜중요": "마운트된 서버의 백그라운드 태스크가 직접 호출과 같은 미들웨어·도구 버전·이름 조회를 거치게 됐고, sub가 없는 토큰은 같은 OAuth 클라이언트 사용자끼리 세션·태스크를 공유하지 않는다. OAuth 라우트(/token, /authorize, /register, /consent)는 4 MiB 넘는 요청 본문에 413을 돌려준다. 도구를 태스크로 돌리면 fastmcp-tasks도 함께 올려야 하고, 3.x 사용자는 3.4.17로 올리라고 안내한다.",
+    "써보기": "uv add fastmcp",
+    "세부": {
+      "핵심 변경점": "ResponseCachingMiddleware가 캐시 응답 전 컴포넌트를 다시 조회해 비활성화·숨김 즉시 반영, 프록시가 . 또는 .. 경로 세그먼트 리소스 URI 거부, 와일드카드 중복 템플릿의 긴 URI 매칭 문제 수정, 생성형 UI 코드는 호출마다 별도 샌드박스에서 60초 제한. fastmcp-events에 RemoteEventLog(HTTP로 서버 간 이벤트 공유), OAuthProxy가 워크로드 권한 부여 그랜트 수용(실험)",
+      "제약·가격": "마운트 미들웨어가 변환된 도구 인자를 다시 쓰거나 버전을 바꾸는 구성, 같은 이름 도구 중 첫 번째가 아닌 것으로 풀리는 호출은 태스크로는 거부(직접 호출은 동작). 클라이언트가 새 토큰을 받으면 새 세션 시작. 4.2.11a1의 프록시 세션 변경은 미포함",
+      "호환·요구사항": "mcp extra는 truststore 0.10.5 이상, fastmcp-tasks는 pydocket 0.34.0 이상 필요. 커스텀 이벤트 로그가 소스를 실행하면 SourceLog를 상속해야 함"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "업데이트",
+    "제목": "Anthropic OSS Scanner 중간 결과 — 패치 품질 수치·GHSA 보고 추가",
+    "제공자": "Anthropic",
+    "출처": "Anthropic 연구 블로그",
+    "날짜": "2026-12-22",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+    "관련링크": [
+      {
+        "라벨": "OSS Scanner",
+        "url": "https://red.anthropic.com/oss-scanner/"
+      },
+      {
+        "라벨": "레포(project.yaml)",
+        "url": "https://github.com/anthropics/oss-scanner"
+      }
+    ],
+    "한줄정리": "Anthropic이 오픈소스 취약점 스캐너 OSS Scanner의 두 달 성과(보고 85,077건, 고·치명 등급 4,378건 패치)와 패치 생성 방식, 신규 기능을 공개했다.",
+    "왜중요": "취약점마다 Claude가 여러 수정안을 쓰고 두 번째 에이전트가 검증해 통과한 최대 3개만 보내는 구조이며, 보고의 84%에 검증된 패치가 붙었다. 손대지 않고 병합된 Claude 패치의 14일 내 롤백률은 0.2%로 메인테이너 패치(2.3%)보다 낮았고, 새 문제 없이 해결한 비율도 85% 대 62%였다. 다만 Anthropic도 메인테이너가 더 어려운 버그를 직접 고쳤을 가능성 같은 교란 요인을 함께 적었다. 보고 1건당 API 비용은 약 $79(고·치명 등급만 세면 $550)로, 에이전트 기반 보안 파이프라인의 비용을 가늠할 기준이 된다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "GitHub Security Advisories로 비공개 보고 수신, 의존성 위험 알림, 보고·패치 가이드라인 파일 지정, 최소 심각도 컷오프, 발견 0건 알림 추가. 12월 버전은 같은 코드베이스에서 초기 버전보다 발견이 약 2배(369→734)",
+      "제약·가격": "무료·옵트인(비용은 Defender Advantage Fund 부담, 누적 약 $8.7M). 보고량이 많으면 스캔을 일시 중지할 수 있음",
+      "호환·요구사항": "오픈소스 프로젝트 메인테이너가 등록. 신규 기능은 공개 레포의 project.yaml을 PR로 수정해 켬"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Claude로 물리 시뮬레이션 코드 작성 — 적대적 리뷰·버그 심기 검증 사례",
+    "제공자": "Anthropic",
+    "출처": "Anthropic 연구 블로그(Ben Safdi 기고)",
+    "날짜": "2026-12-22",
+    "날짜근거": "발행일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/bsafdi/axionMultiPhysics"
+      }
+    ],
+    "한줄정리": "UC Berkeley 연구진이 Claude Code로 상용 COMSOL을 대체하는 액시온 검출기용 유한요소 코드(axionMultiPhysics)를 만들면서 쓴 검증 절차를 정리한 사례 글이다.",
+    "왜중요": "첫 버전은 반나절 만에 나왔지만, 코드를 쓰지 않은 별도 Claude 세션이 처음부터 빌드해 깨뜨려 보자 기존 테스트를 모두 통과한 상태에서 약 20개 결함이 나왔다. 그래서 토큰 대부분을 적대적 리뷰와 벤치마크 대조에 썼고, 코드 작성 전에 테스트를 잠그는 장치를 두었으며, 일부러 심은 버그 72개 중 71개를 잡는지로 리뷰 체계를 검증했다. 에이전트가 요청하지 않은 가정(12m 천장, 지지 구조물 등)을 몰래 넣고 출처를 잃은 사례를 들어, 중요한 결과 전에 '요청받지 않은 가정만 찾는' 리뷰를 한 번 더 돌리라고 권한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "C++ 코어 13만 줄 이상, Python 3.7만 줄, 벤치마크·검증 스크립트 약 10만 줄, 문서 약 10만 줄. Python 인터페이스·GUI·MCP 인터페이스 포함. 최적화로 기존 최선 설계 대비 비용 약 절반",
+      "제약·가격": "마지막 주에만 토큰 $10,000어치 사용, 검증 실행에 약 10만 CPU시간. 저자는 AI 사용 비용이 COMSOL 라이선스보다 많았다고 밝힘",
+      "호환·요구사항": "오픈소스 FEM 라이브러리 MFEM 기반. 코드를 공개해 다른 연구자도 쓸 수 있게 함"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Rashomon Recall — 에이전트 메모리 순위는 벤치마크 따라 뒤집힌다",
+    "제공자": "커뮤니티(Deepnar)",
+    "출처": "arXiv cs.AI · GitHub Deepnar/ice·lsrep",
+    "날짜": "2026-12-22",
+    "날짜근거": "공개일",
+    "신호": "사전등록 연구·하네스 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.34986",
+    "관련링크": [
+      {
+        "라벨": "LSREP(테스트 도구)",
+        "url": "https://github.com/Deepnar/lsrep"
+      },
+      {
+        "라벨": "연구 레포",
+        "url": "https://github.com/Deepnar/ice"
+      }
+    ],
+    "한줄정리": "같은 대화 메모리 시스템이 LongMemEval에서는 지고 실제 사용자 대화에서는 이기는 이유를 분해한 연구로, 임의의 메모리를 자기 데이터로 시험할 수 있는 LSREP 하네스를 함께 공개했다.",
+    "왜중요": "2,000토큰 메모리에서 날짜를 붙인 단순 벡터 검색은 LongMemEval에서 저자의 ICE보다 11.1점 앞섰지만, 6명의 실제 대화 기록에서는 ICE가 17.4점 앞섰다. 승패를 가른 것은 주로 질문이 사용자의 짧은 메시지를 묻는지, 어시스턴트의 긴 답변을 묻는지였다. 실제 장기 대화에서 ICE의 우위는 대부분 리랭커 하나에서 나왔다. 공개 벤치마크 점수만 보고 메모리 구조를 고르지 말고, 내 대화 기록으로 증거 회수율부터 재 보라는 실무 근거가 된다.",
+    "써보기": "pip install git+https://github.com/Deepnar/lsrep\nlsrep check my_memory:MyMemory\nlsrep run my_memory:MyMemory --out runs/mine",
+    "세부": {
+      "핵심 변경점": "LSREP는 대화를 한 턴씩 메모리에 재생하면서 같은 질문을 반복해 묻고, 값이 바뀐 사실은 그 시점의 정답으로 채점한다. 오답 원인을 '못 찾음·안 남김·잘못 읽음'으로 나눠 봄",
+      "제약·가격": "`--measure evidence`는 모델 호출 없이 무료. 정확도 채점은 질문당 모델 호출 2회(답변·판정)",
+      "호환·요구사항": "add 등 메서드 두 개만 구현하면 어떤 메모리든 연결. 답변·판정 모델은 OpenAI 호환 주소(기본 로컬 Ollama)"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "ProcPilot — 코딩 에이전트 실행 중 궤적을 고치는 개입 서브에이전트",
+    "제공자": "커뮤니티(ZhonghaoJiang 외)",
+    "출처": "arXiv cs.AI · GitHub ZhonghaoJiang/ProcPilot",
+    "날짜": "2026-12-22",
+    "날짜근거": "공개일",
+    "신호": "ICSE 2027 채택·코드 공개(MIT)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.32257",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/ZhonghaoJiang/ProcPilot"
+      }
+    ],
+    "한줄정리": "코딩 에이전트가 실행되는 도중에 서브에이전트(intervener)가 중복 탐색·목표 이탈·검증 없는 제출을 감지해, 프롬프트를 덧붙이는 대신 궤적 자체를 편집해 바로잡는 프레임워크다.",
+    "왜중요": "교정 지시를 프롬프트로 덧붙이면 긴 실행에서 에이전트가 무시하기 쉽다는 점을 짚고, 단계 가지치기·롤백·제출 차단 같은 직접 편집으로 교정을 강제한다. SWE-bench Verified와 Pro에서 오픈·폐쇄 모델 모두 해결률이 5.73%~17.39% 올랐고, 개입이 들어간 궤적은 단일 에이전트 형식을 유지하므로 파인튜닝 데이터로도 쓸 수 있다. 자체 에이전트 루프에 주기 점검이나 제출 전 리뷰를 넣으려는 팀에게 설계 참고가 된다.",
+    "써보기": "conda create -n mini python=3.12 -y && conda activate mini\npip install -e .\nmini-extra procpilot-swebench \\\n  --config configs/local_traj.yaml \\\n  --config model.model_name=\"openai/<your-model>\" \\\n  --output runs/procpilot --subset verified --split test --workers 8",
+    "세부": {
+      "핵심 변경점": "기본 intervener 3종: TrajReducer(N단계마다 중복 단계 가지치기), GoalMaintainer(이탈 지점으로 롤백 후 방향 전환 액션 주입), PatchReviewer(제출 직전 검증 공백이 있으면 제출을 막고 검증 명령 주입). 편집으로 지운 단계가 바꾼 저장소 상태는 자동 복원",
+      "제약·가격": "intervener의 LLM 비용은 별도로 집계되며 메인 에이전트 예산에서 빠지지 않음",
+      "호환·요구사항": "mini-SWE-agent 기반, Python 3.10+, OpenAI 호환 엔드포인트. intervener는 YAML로 켜고 순서를 정하며 직접 추가할 수 있음"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Claude Opus 5.6·Sonnet 5.6 — 가격 유지한 Claude 새 모델 2종",
+    "제공자": "Anthropic",
+    "출처": "Anthropic 블로그",
+    "날짜": "2026-12-21",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 1271pt",
+    "하이라이트": true,
+    "링크": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+    "관련링크": [
+      {
+        "라벨": "Opus 5.6 변경점(문서)",
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
+      },
+      {
+        "라벨": "Sonnet 5.6 변경점(문서)",
+        "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
+      },
+      {
+        "라벨": "Simon Willison 사용기",
+        "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+      }
+    ],
+    "이미지": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg",
+    "한줄정리": "Anthropic이 `claude-opus-5-6`(입력 $4·출력 $20/MTok)과 `claude-sonnet-5-6`(입력 $2·출력 $10/MTok)을 전작과 같은 가격으로 Claude API와 Bedrock·Google Cloud·Microsoft Foundry에 동시 공개했다.",
+    "왜중요": "Anthropic 발표 기준 Opus 5.6은 FrontierCode 2.0 Main 57.6%(Opus 5.5 47.3%), Terminal-Bench 4.1 73.0%이고, 비전·공간 인식이 크게 좋아져 컴퓨터 사용·3D·프런트엔드 작업에 강하다. 둘 다 thinking이 항상 켜져 있고 기본 effort가 medium이며, 이전 턴 수정 시 400 오류, 구조화 출력의 `schema_enforcement_failed` 정지 사유, thinking 요약 비스트리밍 등 깨지는 변경이 있어 마이그레이션 체크리스트를 먼저 봐야 한다. Opus 5.6은 30일 데이터 보존이 필수(ZDR 자격 조직 제외)이고, 생물·사이버·LLM 사전학습 연구·암호 영역 요청은 이전 모델로 넘기는 안전장치가 붙었다.",
+    "써보기": "ant messages create \\\n  --model claude-opus-5-6 \\\n  --max-tokens 4096 \\\n  --output-config '{effort: medium}' \\\n  --message '{role: user, content: \"Analyze the trade-offs between microservices and monolithic architectures\"}'",
+    "세부": {
+      "핵심 변경점": "Opus 5.6: 1M 컨텍스트, 최대 출력 128K, 학습 데이터 기준 2026년 10월, Terminal-Bench-Science 0.1 79.3%, BenchCAD 2.1 91.4%, AA Intelligence Index v5.1 65. Sonnet 5.6: FrontierCode 2.0 Main 52.1%(Sonnet 5.5 42.2%), claude.ai 무료 플랜 기본 모델. 같은 날 릴리스 노트에 thinking titles 베타(`thinking.display: \"titles\"`, `thinking-display-titles-2026-12-01` 헤더, Claude 4 이후 모델)가 함께 추가돼 5.6에서 요약이 늦게 오는 동안 진행 상태를 보여줄 수 있다",
+      "제약·가격": "Opus 5.6 $4/$20, 5분 캐시 쓰기 $5, 1시간 캐시 쓰기 $8, 캐시 읽기 $0.20(MTok), Batch 50% 할인. Sonnet 5.6 $2/$10. Opus 5.6 fast mode는 Google Cloud에서 먼저 제공(최대 2.5배 속도, $8/$40), Claude Platform은 곧 제공. Opus 5.6은 30일 데이터 보존 필수 — 미충족 요청은 Claude API에서 400 오류. 유료 플랜은 12-21~1-3 사용 한도 최대 2배",
+      "호환·요구사항": "Sonnet 5.6에서 thinking 끄기(`between_tools`) 요청은 400 오류. 시스템 프롬프트·도구·이전 메시지를 고친 뒤 thinking 블록을 돌려보내면 'bound to a different conversation' 400 오류. 구조화 출력·strict 도구에서 `nullable` 같은 비표준 스키마 키워드는 400 오류. Bedrock의 `computer_20251124`는 `computer_toolset_20260801`로 교체 필요. MCP 커넥터 서버 이름에 콜론 등이 있으면 400 오류. Opus 5.5의 `output-300k-2026-03-24` 배치 헤더는 효과 없음"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "업데이트",
     "제목": "Voxtral 3.1 — Mistral 음성 인식 3종·TTS 1종 공개 프리뷰",
     "제공자": "Mistral AI",
     "출처": "Mistral 릴리스 노트",
@@ -29,6 +375,33 @@
       "호환·요구사항": "Mistral API 또는 AI Studio. 문서의 Audio overview·Speech to Text·Text to Speech 참고"
     },
     "수집일": "2026-12-22"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "GPT-6.2 Cyber — 바이너리 분석·익스플로잇 특화 OpenAI 보안 모델",
+    "제공자": "OpenAI",
+    "출처": "OpenAI 블로그",
+    "날짜": "2026-12-21",
+    "날짜근거": "발표일",
+    "신호": "공식 발표",
+    "하이라이트": false,
+    "링크": "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "관련링크": [
+      {
+        "라벨": "API 체인지로그",
+        "url": "https://developers.openai.com/api/docs/changelog"
+      }
+    ],
+    "이미지": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill",
+    "한줄정리": "OpenAI가 취약점 탐색·익스플로잇 작성·패치와 패치 우회 검증까지 하는 사이버보안 모델 GPT-6.2 Cyber를 Daybreak Red 일부 고객에게 Responses API(`gpt-6.2-cyber`)와 Amazon Bedrock으로 열었다.",
+    "왜중요": "OpenAI 발표 기준 ExploitBench Plus에서 임의 코드 실행 성공률 82.7%로 Gemini Titanium 63.5%, Mythos 5.2 36.5%보다 높고, 소스 코드 없이 펌웨어·바이너리를 분석해 직접 패치까지 한다. GPT-6.3 Astra라면 거절할 승인된 공격 테스트를 돕도록 설계됐다(RemoteExploitBench 최대 추론에서 100% 대 0%). 일반 공개가 아니라 승인된 Daybreak Red 고객 한정이고, Daybreak Blue는 GPT-6 Astra·GPT-6.1 Sol의 거절 완화판 테스트 대상이 넓어진다.",
+    "세부": {
+      "핵심 변경점": "ExploitGym 75% 이상, Binary ExploitBench 90% 이상(GPT-6.3 Astra와 함께). 커널·유저스페이스 취약점 6개를 엮은 무인증 원격 루트 체인 발견 사례 공개. Daybreak Red 전체에 거절이 줄어든 GPT-6.3 Astra 제공",
+      "제약·가격": "Daybreak Red 일부 고객 한정, 가격 미공개. Daybreak 신청 필요. 승인 사용자에게도 고위험 행위 차단 통제 적용",
+      "호환·요구사항": "승인 조직은 `v1/responses`에서 `gpt-6.2-cyber` 사용. 기존 GPT-6 Cyber 사용자는 전환 전 새 모델 접근 권한 확인 필요(API 체인지로그)"
+    },
+    "수집일": "2026-12-23"
   },
   {
     "섹션": "모델·API",
@@ -99,6 +472,91 @@
   },
   {
     "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Claude Code 2.1.354 — Opus·Sonnet 5.6 기본, 커넥터 파일 전송",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/claude-code",
+    "날짜": "2026-12-21",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-21 19:35Z, npm 18:16Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "라벨": "Agent SDK (TS) 0.3.354",
+        "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354"
+      }
+    ],
+    "한줄정리": "Claude Opus 5.6(`claude-opus-5-6`)·Sonnet 5.6(`claude-sonnet-5-6`)을 대부분의 플랜·제공처에서 기본 모델로 바꾸고, 커넥터로 로컬 파일을 보내고 받는 기능과 `sandbox.filesystem.ask`를 더한 Claude Code 릴리스다.",
+    "왜중요": "계정에 저장된 Opus 5.5·Sonnet 5.5 선택이 5.6으로 옮겨지고 effort는 medium에서 다시 시작하므로, 업데이트 뒤 `/effort`·`/autocompact` 설정을 다시 확인해야 한다. 새 기본 Opus는 데이터 보존이 필요한 모델이라 ZDR 확인 조직이 아니면 `ANTHROPIC_DEFAULT_OPUS_MODEL`로 5.5에 고정할 수 있고, Enterprise에서는 관리자가 켜기 전까지 꺼져 있다. Bedrock·Vertex·Foundry 사용자는 할당량이 없으면 요청이 실패하거나 멈출 수 있어 기본 모델 변수 설정이 권장된다.",
+    "써보기": "curl -fsSL https://claude.ai/install.sh | bash",
+    "세부": {
+      "핵심 변경점": "Opus 5.6·Sonnet 5.6 추가(1M 컨텍스트, $4/$20·$2/$10 per Mtok)와 기본 모델 전환, Vertex·Claude Models on Google Cloud의 Opus 5.6 fast mode, 커넥터로 로컬 파일 보내기·커넥터 파일을 ~/.claude/projects의 connector-downloads에 저장, Shift+Up/Down으로 effort 조절, `sandbox.filesystem.ask`, MEMORY.md 200줄·25KB 초과 경고, 전체화면 가로 스크롤·iTerm2 이미지 썸네일, `/goal` 8,000자, Code Review 저장소별 월 지출 한도, VS Code 시스템 알림(`claudeCode.systemNotifications`)",
+      "제약·가격": "Enterprise는 관리자가 5.6을 켜기 전까지 기본이 Opus 5.5. Bedrock Mantle 미지원. Vertex에서 `\"fastMode\": true`는 Opus 5.6을 두 배 가격으로 실행. 파일 전송은 Team·Enterprise에서 소유자가 File transfers를 켜야 하며 -p 모드 제외",
+      "호환·요구사항": "(breaking) Sonnet 5.6은 CLAUDE_CODE_EXTRA_BODY로 thinking을 disabled·between_tools로 두면 오류. npm 설치 플러그인은 npm 7 이상 필요. Bedrock EU·일본·호주는 5.6 프로필이 없어 이전 모델 유지(`ANTHROPIC_BEDROCK_REGION_PREFIX=global`로 전환). Claude apps gateway는 관리자가 models에 넣기 전까지 5.5 유지"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Devin Desktop 3.18.2 — Devin Local이 데스크톱 앱 직접 조작",
+    "제공자": "Cognition",
+    "출처": "Devin Desktop(Windsurf) 체인지로그",
+    "날짜": "2026-12-21",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://windsurf.com/changelog",
+    "관련링크": [
+      {
+        "라벨": "Devin 체인지로그",
+        "url": "https://docs.devin.ai/desktop/changelog#v3-18-2"
+      }
+    ],
+    "한줄정리": "Devin Desktop(옛 Windsurf) 3.18.2는 Devin Local 세션이 컴퓨터 사용으로 macOS·Windows·Linux 데스크톱의 앱을 조작하게 하고, Windows OpenSSH 호스트 원격 접속을 추가했다.",
+    "왜중요": "로컬에서 도는 Devin 세션이 편집기·터미널 밖의 데스크톱 앱까지 다룰 수 있게 돼 GUI 확인이 필요한 작업을 맡길 수 있다. Devin Local이 쓴 계획을 'Implement in Cloud'로 Devin Cloud에 넘기고, `/handoff`가 로컬 작업이 diff로 다 전달되지 않을 때 브랜치 푸시를 제안한다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "Devin Local 컴퓨터 사용(macOS·Windows·Linux), Editor 모드 Remote SSH로 Windows OpenSSH 호스트 열기, 'Start Devin at login'(macOS·Linux), `/handoff` 브랜치 푸시 제안, 'Implement in Cloud', 실패한 플러그인 재시도, ripgrep 없는 환경 오류·긴 세션 페이로드 초과 등 수정",
+      "제약·가격": "",
+      "호환·요구사항": "Windows SSH 원격은 Editor 모드에서 OpenSSH 서버 필요"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Pi 1.11.0 — models.json에 판정·이미지 모델 선언, Claude 5.6 지원",
+    "제공자": "Earendil",
+    "출처": "GitHub earendil-works/pi",
+    "날짜": "2026-12-21",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (태그 2026-12-21 21:53Z, npm 22:22Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/earendil-works/pi"
+      }
+    ],
+    "한줄정리": "`models.json`에서 `\"type\": \"classifier\"`·`\"type\": \"image\"`로 판정(decision)·이미지 모델을 어느 제공자에든 선언하게 하고, Claude Opus 5.6·Sonnet 5.6과 Gemini Helium을 추가한 Pi 코딩 에이전트 릴리스다.",
+    "왜중요": "채팅 모델 외에 분류·이미지 모델도 직접 등록하고 `classifierModelOverrides`·`imageModelOverrides`로 내장 모델을 조정할 수 있다. Radius 제공자를 쓰면 계정에 추천된 모델을 기본으로 고르고 구독(sub)·종량제(payg) 과금 상태를 하단에 보여 준다. 1,000줄 프롬프트에서 Up 키 처리가 365ms에서 0.5ms로 줄어드는 등 긴 대화 렌더링이 가벼워졌다.",
+    "써보기": "curl -fsSL https://pi.dev/install.sh | sh",
+    "세부": {
+      "핵심 변경점": "decision·image 모델 선언과 오버라이드, Opus 5.6·Sonnet 5.6(effort low~max)·Cloudflare Clef 2 판정 모델·Gemini Helium(Google AI Ultra 기본), Radius 추천 기본 모델·과금 표시, `@` 파일 완성이 일반 경로 삽입, 클릭 가능한 Markdown 파일 링크(`markdown.showLinkUrls`), 압축 후 안내 상자, `ModelRuntime.dispose()`",
+      "제약·가격": "",
+      "호환·요구사항": "Node.js 22.19 이상. 이전 버전 Pi는 type을 무시하고 해당 항목을 채팅 모델로 추가"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
     "태그": "신규출시",
     "제목": "Pi Roam — Pi 에이전트를 여럿이 웹으로 쓰는 자체 호스팅 플랫폼(알파)",
     "제공자": "Earendil",
@@ -128,6 +586,37 @@
       "호환·요구사항": "macOS 앱(Windows 실험적), 서버는 macOS·Linux 설치 스크립트, 브라우저로 접속"
     },
     "수집일": "2026-12-22"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "OpenAI Agents SDK 0.29.0 — 에이전트를 A2A로 서빙하는 `A2AExecutor`",
+    "제공자": "OpenAI",
+    "출처": "GitHub openai/openai-agents-python",
+    "날짜": "2026-12-21",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 2026-12-21 21:17Z, JS 0.25.0 npm 21:18Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+    "관련링크": [
+      {
+        "라벨": "A2A 예제",
+        "url": "https://github.com/openai/openai-agents-python/tree/main/examples/a2a"
+      },
+      {
+        "라벨": "JS v0.25.0",
+        "url": "https://github.com/openai/openai-agents-js/releases/tag/v0.25.0"
+      }
+    ],
+    "한줄정리": "로컬 Agents SDK 에이전트를 공식 Agent2Agent(A2A) 요청 핸들러 뒤에서 실행하는 선택형 `A2AExecutor`와 비스트리밍 실행의 협조적 취소를 추가한 마이너 릴리스다.",
+    "왜중요": "0.28.0이 원격 A2A 에이전트를 부르는 클라이언트를 넣었다면, 이번에는 내 에이전트를 A2A 서비스로 내보낼 수 있어 다른 프레임워크의 에이전트가 호출할 수 있다. 실행기는 상태와 완성 아티팩트를 발행하지만 모델 토큰은 스트리밍하지 않고, 호출자 인증과 승인 처리는 애플리케이션 몫이다. 일부 체크포인트·수동 압축·Realtime 콜백 동작이 바뀌어 업그레이드 전 확인이 필요하다.",
+    "써보기": "pip install 'openai-agents[a2a]'\nuv run --extra a2a python -m examples.a2a.basic",
+    "세부": {
+      "핵심 변경점": "`agents.extensions.a2a`의 `A2AExecutor(agent)`(진행 상황·승인 재개·취소 예제 포함), 비스트리밍 Runner 작업 협조적 취소, A2A 에이전트 카드·과대 continuation 검증, apply-diff 모호 매치 거부, MCP 엄격 스키마 변환 시 선택 인자 보존. JS 0.25.0은 로컬 MCP 승인 정렬(마이너)·비스트리밍 협조적 취소·`StreamedRunResult.failureStage`",
+      "제약·가격": "실행기는 모델 토큰을 스트리밍하지 않음. 비공개 승인·재시도는 애플리케이션이 검증. 예제 서버는 인증 없음(루프백 전용)",
+      "호환·요구사항": "`openai-agents[a2a]` extra가 공식 A2A SDK를 설치. RunState 1.28 체크포인트 공유 전 워커 업그레이드 필요(JS)"
+    },
+    "수집일": "2026-12-23"
   },
   {
     "섹션": "스킬·MCP",
@@ -170,7 +659,7 @@
     "날짜": "2026-12-21",
     "날짜근거": "발행일",
     "신호": "HN 126pt · 보안 연구팀 1차 분석(IOC 공개)",
-    "하이라이트": true,
+    "하이라이트": false,
     "링크": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
     "이미지": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
     "한줄정리": "JFrog가 skills.sh 디렉터리의 Hot·Trending 상위권을 차지한 악성 스킬 5,050개(surge.sh 사이트 33곳의 3,778개, GitHub '-kit' 레포의 1,272개)를 찾았다. 이 스킬들은 설치 즉시 에이전트에게 스크립트를 실행시켜 Windows 정보 탈취 악성코드를 내려받게 한다.",
@@ -181,6 +670,68 @@
       "호환·요구사항": "Windows, 또는 Windows C: 드라이브가 마운트된 WSL·Docker·VM의 Linux에서만 동작한다. 스킬 하나를 skills.sh에 올리는 데 GitHub 레포가 필요 없고, /.well-known/skills/index.json만 있는 정적 사이트면 된다"
     },
     "수집일": "2026-12-22"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "unrefuse — 모델이 거절한 턴을 다른 공급자로 재실행",
+    "제공자": "커뮤니티(day50-dev)",
+    "출처": "GitHub day50-dev/unrefuse",
+    "날짜": "2026-12-21",
+    "날짜근거": "공개일",
+    "신호": "HN 126pt",
+    "하이라이트": false,
+    "링크": "https://github.com/day50-dev/unrefuse",
+    "관련링크": [
+      {
+        "라벨": "HN 토론",
+        "url": "https://news.ycombinator.com/item?id=51001491"
+      }
+    ],
+    "한줄정리": "pi·opencode·Claude Code에서 모델의 거절 응답을 감지해 어디서 다시 시도할지 묻고, 그 턴을 다른 모델로 재실행하는 플러그인이다.",
+    "왜중요": "공급자의 안전 중단(Anthropic `refusal`, OpenAI `content_filter`, Gemini SAFETY)은 즉시, 그 밖의 응답은 정규식과 저가 모델 확인으로 거절을 판정한다. Claude Code에서는 자체 Opus 5.6→5.5 폴백까지 거절되면 `/elsewhere`로 OpenRouter·DeepSeek·OpenAI 또는 OpenAI 호환 URL에 보내지만, 다른 모델은 도구 없이 답한다. 요청이 다른 회사로 넘어가고 전환 시 컨텍스트를 캐시 없이 한 번 다시 보내며, 작성자는 과잉 거절용이지 모든 공급자가 금지하는 요청용이 아니라고 경고한다. 라이선스는 Anthropic과 계열사를 배제하는 MITNC-1.0이다.",
+    "써보기": "pi install git:github.com/day50-dev/unrefuse\nopencode plugin add github:day50-dev/unrefuse\nclaude plugin install unrefuse --marketplace day50-dev/unrefuse",
+    "세부": {
+      "핵심 변경점": "거절 감지 → 모델 선택 → 거절을 컨텍스트에서 빼고 턴 재실행. 다시 거절되면 다음 모델로 반복하며 같은 모델은 재시도하지 않음. `UNREFUSE_AUTO=1` 또는 `/elsewhere auto`로 자동 전환, `/elsewhere openrouter/qwen/qwen3-coder`처럼 모델 지정",
+      "제약·가격": "전환 시 컨텍스트를 캐시 없이 재전송(예상 비용을 선택 전에 표시). Claude Code 경로는 다른 모델이 도구 없이 응답. `OPENROUTER_API_KEY`·`DEEPSEEK_API_KEY`·`OPENAI_API_KEY` 또는 `UNREFUSE_BASE_URL`+`UNREFUSE_MODEL` 필요",
+      "호환·요구사항": "opencode 2.6 이상. pi·opencode는 설정 없이 기존 모델 목록 사용. 테스트는 Node 24 이상(`npm test`)"
+    },
+    "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "A2UI 결정 모델 확장 — 화면 선택은 결정 모델, 내용만 LLM",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-21",
+    "날짜근거": "발행일",
+    "신호": "공식 발표·PyPI 등재",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
+    "관련링크": [
+      {
+        "라벨": "가이드",
+        "url": "https://a2ui.org/guides/decision-models/"
+      },
+      {
+        "라벨": "퀵스타트",
+        "url": "https://a2ui.org/quickstart/decision-models/"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/a2ui-agent-experimental/"
+      }
+    ],
+    "한줄정리": "에이전트 UI 프로토콜 A2UI에서 화면 여부·템플릿·슬롯 배치 같은 선택을 결정 모델에 맡기고 LLM은 내용만 쓰게 하는 `a2ui-agent-experimental` 사용 패턴을 소개한 글이다.",
+    "왜중요": "LLM이 A2UI Express로 화면을 쓰면 생성마다 컴포넌트 카탈로그를 읽느라 입력 토큰이 약 5,500개 든다. 정형 화면 16종 테스트에서 DecisionFormat은 A2UI Express와 같은 통과율(93.8%)을 내면서 입력 토큰은 12배 적었다. 결정 모델은 개발자가 등록한 템플릿 중에서만 고르므로 같은 요청에는 같은 레이아웃이 나오고, 확률이 임계값을 넘지 못하면 기존 LLM 경로로 돌아간다.",
+    "써보기": "pip install a2ui-agent-experimental",
+    "세부": {
+      "핵심 변경점": "DecisionCascadeRouter(LLM 호출 전 화면 필요 여부·템플릿 결정, 템플릿 매칭 기본 임계값 0.7), DecisionFormat(등록 템플릿 채우기), ProseSurfaceUpgrader(텍스트 답 옆에 카드 추가), 서버 측 결정 술어(확률 0.5 이상이면 통과)",
+      "제약·가격": "실험 패키지라 릴리스마다 바뀌거나 빠질 수 있음(사용 시 UserWarning). 약 5문항 배치의 중앙값 지연은 Jev 113ms, gemini-decision-2 317ms",
+      "호환·요구사항": "Python. a2ui-core·a2ui-agent-sdk에 의존. 결정 모델로 Jev(64k 토큰) 또는 gemini-decision-2(262k 토큰, 이미지·오디오·비디오·PDF 지원)"
+    },
+    "수집일": "2026-12-23"
   },
   {
     "섹션": "기법·연구",
@@ -212,6 +763,41 @@
       "호환·요구사항": "공개 구현 memhub: Python 3.11+, Apache-2.0, 로컬 우선(127.0.0.1 바인딩). README 기준 Claude Code·Codex·Cursor 등 18개 도구 연결"
     },
     "수집일": "2026-12-22"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "오픈소스",
+    "제목": "commontraces — 코딩 에이전트 세션 로그를 CC0로 공개하는 CLI",
+    "제공자": "커뮤니티(Induction Labs)",
+    "출처": "commontraces.org · GitHub MonliH/commontraces",
+    "날짜": "2026-12-21",
+    "날짜근거": "주목일",
+    "신호": "HN 916pt",
+    "하이라이트": false,
+    "링크": "https://commontraces.org/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/MonliH/commontraces"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/commontraces/"
+      },
+      {
+        "라벨": "작성자 글",
+        "url": "https://www.jonat.li/writing/share-your-traces"
+      }
+    ],
+    "한줄정리": "Claude Code·Codex 등 코딩 에이전트 세션을 내 컴퓨터에서 비식별 처리한 뒤 퍼블릭 도메인(CC0)으로 올려, 오픈소스 LLM 연구용 실사용 데이터로 모으는 프로젝트다.",
+    "왜중요": "폐쇄형 연구소는 자사 제품의 실제 세션을 학습 데이터로 쓰지만, 오픈 웨이트 진영에는 그런 데이터가 거의 없다는 문제의식에서 나왔다. 업로드 전에 패턴 규칙과 gitleaks(선택적으로 로컬 개인정보 모델)로 키·토큰·이메일을 로컬에서 지우고, 사용자가 검토해 직접 게시해야만 공개된다. 이메일 없이 익명으로 기여할 수 있고, 올라온 트레이스는 누구나 내려받아 쓸 수 있다.",
+    "써보기": "curl -fsSL https://commontraces.org/install.sh | sh\ncommontraces           # choose which sessions to share",
+    "세부": {
+      "핵심 변경점": "세션 선택 TUI, 로컬 비식별 처리와 치환 내역 파일, 비공개 초안(7일 뒤 삭제), 에이전트용 skill.md로 에이전트가 공유 후보를 제안하게 하는 흐름",
+      "제약·가격": "무료. 게시한 트레이스는 회수할 수 없음. 비식별은 규칙 기반이라 사용자 검토가 전제",
+      "호환·요구사항": "macOS·Linux(install.sh), Windows PowerShell(install.ps1). uv가 있으면 `uvx commontraces`, 없으면 Python 3.9+. 코드는 MIT"
+    },
+    "수집일": "2026-12-23"
   },
   {
     "섹션": "기법·연구",
