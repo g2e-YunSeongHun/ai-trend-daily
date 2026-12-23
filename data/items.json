@@ -1,6 +1,213 @@
 [
   {
     "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "GLM-5.4 가중치 공개 — 754B 루프 트랜스포머 Hugging Face 배포",
+    "제공자": "Z.ai (Zhipu)",
+    "출처": "Hugging Face zai-org/GLM-5.4",
+    "날짜": "2026-12-23",
+    "날짜근거": "공개일",
+    "신호": "공식 HF 레포(Initial commit 12-23 11:21Z) · 좋아요 364 · HN 267pt",
+    "하이라이트": true,
+    "링크": "https://huggingface.co/zai-org/GLM-5.4",
+    "관련링크": [
+      {
+        "라벨": "vLLM 레시피",
+        "url": "https://recipes.vllm.ai/zai-org/GLM-5.4"
+      },
+      {
+        "라벨": "SGLang 쿡북",
+        "url": "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4"
+      },
+      {
+        "라벨": "BF16 가중치",
+        "url": "https://huggingface.co/zai-org/GLM-5.4-BF16"
+      }
+    ],
+    "이미지": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/zai-org/GLM-5.4.png",
+    "한줄정리": "Z.ai가 Loop Transformer 구조의 첫 플래그십 GLM-5.4 가중치를 Hugging Face에 공개해, SGLang·vLLM·TokenSpeed·Transformers로 직접 서빙할 수 있게 됐다.",
+    "왜중요": "11월 발표 때 '안전성 보강 뒤 공개'로 미뤄졌던 가중치가 풀려, 코딩 플랜·API 없이 1M 컨텍스트 플래그십을 자체 인프라에서 돌릴 수 있다. vLLM 레시피 기준 754B(활성 약 32B) MoE로, 기본 MXFP8 체크포인트(780 GB)는 Blackwell 또는 AMD Instinct MI350X/MI355X가 필요하고 아직 정식 vLLM 릴리스는 지원하지 않아 전용 이미지 `vllm/vllm-openai:glm54`를 써야 한다. 라이선스는 사용·수정·재배포를 허용하지만, 연매출 10억 달러 초과 Model as a Service 사업자는 상업 이용 전 Z.AI 보안 심사를 통과해야 한다.",
+    "써보기": "export VLLM_USE_RUST_FRONTEND=1\nvllm serve zai-org/GLM-5.4 \\\n  --tensor-parallel-size 4 \\\n  --attention-backend FLASHINFER_MLA_SPARSE \\\n  --kv-cache-dtype nvfp4_ds_mla \\\n  --kernel-config '{\"sparse_indexer_topk_backend\":\"flashinfer_gvr2\"}' \\\n  --tool-call-parser glm47 \\\n  --enable-auto-tool-choice \\\n  --reasoning-parser glm47",
+    "세부": {
+      "핵심 변경점": "가중치 공개(zai-org/GLM-5.4 기본 MXFP8, zai-org/GLM-5.4-BF16 별도). 754B 파라미터(비전 인코더·MTP 레이어 포함), 라우팅 전문가 256개 top-8, 토큰당 활성 약 32B, 1M 컨텍스트. 78개 디코더 레이어 = 프렐류드 26 + 2회 반복 28 + 코다 24, MLA + DSA 희소 어텐션(top-2048)",
+      "제약·가격": "GLM-5.4 License: 무상 사용·복제·수정·배포·파인튜닝 허용, 저작권 고지 유지. 연속 12개월 매출 10억 달러 초과 Model as a Service 운영자는 상업 이용 전 Z.AI 보안 심사 필요",
+      "호환·요구사항": "vLLM: vllm/vllm-openai:glm54(NVIDIA) 또는 vllm/vllm-openai-rocm:glm54(AMD) 이미지 필요, GB300 4-GPU 트레이(TP4)·B300 8-GPU(TP8)·MI350X/MI355X 8-GPU(DP8+EP8). 사고 모드 상시, chat template의 reasoning_effort는 low·high·max(기본 max). SGLang 쿡북은 11개 하드웨어 81개 레시피 제공"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.6.3 — 원격 세션 `/diff`·권한 플래그 경합 수정",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-23",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (태그 2026-12-23 04:03Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google-antigravity/antigravity-cli"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/2180cde799b4f84d1eeb24096a033d1cd84d5245d5229361ba94d6bbd92281c4/google-antigravity/antigravity-cli/releases/tag/1.6.3",
+    "한줄정리": "`--remote-agent` 세션에 원격 Git 저장소의 변경을 보여 주는 `/diff`를 넣고, 권한·샌드박스 플래그가 관리자 정책과 엇갈리던 시작 경합을 고친 Antigravity CLI 릴리스다.",
+    "왜중요": "원격 에이전트 세션에서 멈춘 환경을 깨우지 않고도 전체 변경(All Changes)과 턴별(Per Turn) diff를 볼 수 있다. `--dangerously-skip-permissions`가 이미 불러온 관리자 제어를 덮어쓰거나 관리자 정책 갱신이 `--sandbox`를 지우던 문제가 고쳐졌고, 원격 세션에서는 원격 권한 프리셋이 두 플래그보다 바로 우선한다. 사용할 수 없는 모델 오류는 재시도 없이 멈추고, print 모드는 타임아웃을 재시도 가능으로, TLS 인증서·사용 불가 모델 오류를 재시도 불가로 표시해 스크립트에서 다루기 쉬워졌다.",
+    "써보기": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+    "세부": {
+      "핵심 변경점": "`--remote-agent` 세션 `/diff`(Commit Tree는 숨김), 원격 세션 상태줄 스크립트에 원격 작업공간 `vcs` 필드 전달, 자동 대화 제목을 메시지 언어의 짧은 문장형으로, 모델 사용 불가·TLS·타임아웃 오류 메시지 개선, Agent View 요약에 최신 오류 표시",
+      "제약·가격": "",
+      "호환·요구사항": "plugin.json·mcp_config.json에 주석·후행 쉼표가 있어도 플러그인 MCP 서버 표시, 추적되지 않은 중첩 Git 저장소가 있어도 서브에이전트·`/swarm` 워크트리 생성, Windows 경로 완성·설정 파일 잠금 재시도 수정"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Codex CLI 0.180.0 — `codex exec`에 `--effort`, 장기 MCP 작업 추적",
+    "제공자": "OpenAI",
+    "출처": "GitHub openai/codex",
+    "날짜": "2026-12-23",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-23 01:47Z, npm 01:52Z) · Codex 체인지로그 게재",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+    "관련링크": [
+      {
+        "라벨": "Codex 체인지로그",
+        "url": "https://developers.openai.com/codex/changelog"
+      }
+    ],
+    "한줄정리": "`codex exec`·`codex review`에서 추론 노력 수준을 `--effort`로 지정하고, 오래 걸리는 MCP 작업을 끝까지 따라가며 진행 상황을 보여 주는 Codex CLI 릴리스다.",
+    "왜중요": "스크립트·CI에서 쓰는 `codex exec`가 노력 수준과 함께 서비스 티어·승인 검토자·웹 검색·메모리 읽기까지 명령에서 직접 정할 수 있게 돼 비대화형 실행을 세밀하게 조정할 수 있다. 오래 도는 MCP 작업을 완료까지 추적해 TUI와 `codex exec`에 실시간 진행 상황을 표시하고, 턴이 도는 중에도 새 세션 시작·이름이나 ID로 스레드 재개·설정 열기가 된다. 조건을 갖춘 workspace-write 세션은 이제 기본으로 자동 승인 검토를 쓰되, 명시한 검토자 선택과 관리 정책은 존중한다.",
+    "써보기": "npm install -g @openai/codex@0.180.0",
+    "세부": {
+      "핵심 변경점": "`codex exec`·`codex review`의 `--effort`(로컬 실행은 `--verbosity`·`--reasoning-summary`도 지원), `codex exec`에서 서비스 티어·승인 검토자·웹 검색·메모리 읽기 제어, workspace-write 세션 자동 승인 검토 기본값, 장기 MCP 작업 진행 표시, 턴 실행 중 새 세션·스레드 재개·설정, 분할 보기에서 파일 링크 열기",
+      "제약·가격": "자동 승인 검토 기본값은 조건을 갖춘(eligible) workspace-write 세션에만 적용",
+      "호환·요구사항": "자동 컨텍스트 압축이 들어올 프롬프트 텍스트까지 계산해 컨텍스트 초과 감소, Linux 샌드박스 권한을 심볼릭 링크·바인드 마운트 전반에 적용, TUI 진단 로그 순환 기록 기본 활성화"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "Supabase MCP 0.23.0 — 쿼리 결과를 표·차트로 보여주는 `show_query`",
+    "제공자": "Supabase",
+    "출처": "GitHub supabase/mcp",
+    "날짜": "2026-12-23",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 · npm `@supabase/mcp-server-supabase` 0.23.0·MCP 레지스트리 등재(12-23)",
+    "하이라이트": false,
+    "링크": "https://github.com/supabase/mcp/releases/tag/mcp-server-supabase-v0.23.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@supabase/mcp-server-supabase"
+      },
+      {
+        "라벨": "설정 문서",
+        "url": "https://supabase.com/docs/guides/getting-started/mcp#step-2-configure-your-ai-tool"
+      }
+    ],
+    "한줄정리": "Supabase 공식 MCP 서버 0.23.0이 SQL 쿼리 결과를 사용자에게 표로 보여주는 `show_query` 도구와 차트가 붙은 쿼리 뷰(MCP Apps)를 추가했다.",
+    "왜중요": "\"최신 사용자 보여줘\" 같은 요청에서 행 데이터는 사용자 화면의 뷰로만 가고 모델에는 행 수만 돌아가므로, 결과를 보여주려고 컨텍스트에 행을 쏟아붓지 않아도 된다. `show_query`는 서버 모드와 관계없이 읽기 전용으로 실행되고 최대 1,000행·JSON 100,000바이트까지만 보내며 넘치면 잘렸다고 표시한다. 함께 `--http`에서 `--project-ref`·`--read-only`를 거부하도록 바뀌었으니 HTTP 모드 설정을 쓰던 경우 확인이 필요하다.",
+    "써보기": "{\n  \"mcpServers\": {\n    \"supabase\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.supabase.com/mcp\"\n    }\n  }\n}",
+    "세부": {
+      "핵심 변경점": "`show_query` 도구·쿼리 뷰 추가, 쿼리 뷰에 차트 추가, issues 뷰가 openaiPluginExtensions 뒤에서 전체 화면 선언 가능. 수정: WHERE가 서브쿼리에만 있는 UPDATE 확인 요구, 데이터 API 역할이 접근 가능한 RLS 미적용 테이블만 경고, 빈 project ref는 범위 없음으로 처리, update_storage_config fileSizeLimit 바이트 단위 검증, 파티션 테이블 행 수 보고",
+      "제약·가격": "`show_query`는 읽기 전용·쓰기 금지, 최대 1,000행·100,000바이트. 뷰는 MCP Apps를 지원하는 클라이언트에서 표시",
+      "호환·요구사항": "원격 서버 https://mcp.supabase.com/mcp (로그인 시 조직 선택), 로컬 CLI는 http://localhost:54321/mcp(도구 일부만). `--http`와 `--project-ref`·`--read-only` 동시 사용 불가"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "Rotoscoper — 원본 사이트의 모션을 측정해 재현하는 에이전트 스킬",
+    "제공자": "커뮤니티(DainoJung)",
+    "출처": "GitHub DainoJung/rotoscoper",
+    "날짜": "2026-12-23",
+    "날짜근거": "주목일",
+    "신호": "GeekNews 게재(Show GN, 12-23) · npm `rotoscoper` 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/DainoJung/rotoscoper",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/rotoscoper"
+      },
+      {
+        "라벨": "GeekNews",
+        "url": "https://news.hada.io/topic?id=39551"
+      }
+    ],
+    "한줄정리": "링크만 주면 원본 페이지를 실제 브라우저로 열어 레이아웃·인트로 애니메이션·스크롤·호버를 측정하고, 재현한 페이지와의 차이를 에이전트에게 넘겨 수치가 맞을 때까지 고치게 하는 스킬 겸 CLI다(MIT).",
+    "왜중요": "코딩 에이전트에게 사이트를 따라 만들게 하면 스크린샷은 비슷해도 스프링·지연·스크롤 구간 같은 모션 값은 추측에 그치는데, 이를 3개 뷰포트 측정과 diff 표로 바꿔 준다. Claude Code·Codex·Cursor 등 Agent Skills를 읽는 에이전트에서 쓸 수 있고 계정이나 원본 편집 권한 없이 공개 URL이면 된다. CLI가 기본으로 익명 사용 데이터(명령, 대상 도메인, 결과 수치 등)를 보내므로 `roto telemetry off`나 `ROTO_TELEMETRY=0`으로 끌 수 있고, 결과물 공개 갤러리 공유는 처음 한 번 묻고 동의해야만 전송된다.",
+    "써보기": "npx skills add DainoJung/rotoscoper\n/rotoscoper https://example.com\nnpx -y rotoscoper sharing off",
+    "세부": {
+      "핵심 변경점": "`roto measure`·`compare`·`trace`·`report`·`showcase`·`bench` 명령, 측정 함수(`measure`, `scrollSequence`, `hoverProbe`, `traceMotion`)를 Playwright 호환 page에 쓸 수 있는 라이브러리 제공. Claude Code 플러그인으로도 설치 가능(`/plugin marketplace add DainoJung/rotoscoper`, `/plugin install rotoscoper@rotoscoper`)",
+      "제약·가격": "무료(MIT). 익명 텔레메트리 기본 켜짐(`ROTO_TELEMETRY=0`·`DO_NOT_TRACK=1`로 끔). `showcase`는 ffmpeg 필요",
+      "호환·요구사항": "Node 18.3+, 첫 사용 시 Chromium 다운로드. 첫 커밋 2026-12-16, npm 첫 등재 12-17, 12-23에 0.10.0·0.11.0 배포"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "certify — 에이전트 벤치마크 향상이 선택 편향을 견디는지 비트로 검정",
+    "제공자": "커뮤니티(ChatterjeeAyan/certifiable-agent-progress)",
+    "출처": "arXiv cs.AI",
+    "날짜": "2026-12-23",
+    "날짜근거": "발행일",
+    "신호": "arXiv 2612.36344 · 코드·데이터 공개(MIT)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.36344",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/ChatterjeeAyan/certifiable-agent-progress"
+      }
+    ],
+    "한줄정리": "프롬프트 튜닝·설정 K개 중 최선 고르기 같은 사후 선택에 '비트' 비용을 매겨, 두 에이전트의 과제별 통과/실패 결과로 보고된 향상이 실제로 인증되는지 계산하는 논문과 CLI 도구.",
+    "왜중요": "에이전트 하네스·프롬프트를 벤치마크 점수를 보며 고르면 그 선택 자체가 증거를 소모한다. 도구는 과제별 0/1 결과 CSV로 과제 수준 증거(부호 검정)와 레포지토리 수준 증거를 비트로 계산하고, 미리 적어 둔 K개 설정 그리드는 log2 K 비트로 비용을 매긴다. 논문은 SWE-bench Verified 최고점 74.8포인트 상승이 새 과제 기준으로는 인증되지만, 레포 12개뿐이라 새 레포로 일반화하는 주장은 최대 7.7비트 선택까지만 감당한다고 분석한다. 내부 평가에서 '이 설정이 정말 나은가'를 판단할 때 필요한 승리 수를 미리 계획하는 데 쓸 수 있다.",
+    "써보기": "python certify/certify.py compare outcomes.csv --env repo --bits 4\npython certify/certify.py plan\npython certify/certify.py price --grid 16",
+    "세부": {
+      "핵심 변경점": "증거 > b + log2(1/δ)이면 인증. 손실이 없으면 선택 1비트마다 깨끗한 승리 1개가 더 필요하다는 경험칙. `compare`에 --json 출력 지원. 저장소에 SWE-bench 감사·ALFWorld·코딩 사전등록 연구 재현 코드 포함",
+      "제약·가격": "과제당 실행 1회를 선택 전에 지정해야 하며 여러 실행 중 최고값 보고도 선택 비용에 포함. 사전 분포는 평가 데이터를 보기 전에 고정해야 함",
+      "호환·요구사항": "certify 도구는 numpy·scipy만 필요. 전체 재현은 Python 3.11, 일부 실험은 GPU(vLLM)"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "SPIRE — 실패 후 복구 경험으로 에이전트 스킬 설명·지침을 고친다",
+    "제공자": "커뮤니티(win521424/SPIRE)",
+    "출처": "arXiv cs.AI",
+    "날짜": "2026-12-23",
+    "날짜근거": "발행일",
+    "신호": "arXiv 2612.37318 · 코드 공개(Apache 2.0)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.37318",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/win521424/SPIRE"
+      }
+    ],
+    "한줄정리": "스킬 라이브러리를 쓰는 에이전트가 실패 후 재시도로 성공한 경험을 이용해 스킬 설명(언제 고를지)과 지침(어떻게 쓸지)을 수정하고, 선택·반성·실행 단계별로 보상을 따로 매겨 정책도 학습하는 프레임워크.",
+    "왜중요": "최종 보상만 보면 '처음부터 맞힌 것'과 '틀렸다가 스킬을 바꿔 맞힌 것'이 구분되지 않는다는 문제를 겨냥한다. 선택 오류 뒤에는 스킬 설명에 선택 힌트를, 실행 오류 뒤에는 지침에 실행 가이드를 덧붙이고 원본 스킬은 보존한 채 수정본을 따로 저장하며, 롤아웃 묶음마다 사례 카드를 남겨 이후 과제에서 검색한다. Qwen3-4B로 4개 분포 내 과제군에서 Skill Hit 95.1%, Task Success 92.2%를 냈고, 고정된 스킬·사례 라이브러리만 옮겨도 시험한 7개 모델 모두 Skill Hit이 올랐다고 보고한다(Work in progress 논문).",
+    "써보기": "git clone https://github.com/win521424/SPIRE.git\ncd SPIRE\npython -m pip install -e .\npython -m examples.recovery",
+    "세부": {
+      "핵심 변경점": "수정 우선순위 P1~P4(선택 힌트 추가·선택 시점 명확화·반복 오류 지침 보완·실행 가이드 추가), 사이클당 스킬별 수정 최대 1회. 단계별 보상(선택은 집합 F1, 실행·재시도는 검증기 결과)과 채널별 정규화를 쓰는 GRPO 손실 제공",
+      "제약·가격": "예제(examples.recovery)는 CPU에서 모델 호출 없이 돌아가는 스크립트 데모. 실제 학습에는 사용자 모델·과제 카탈로그·검증기가 필요",
+      "호환·요구사항": "Python 3.10+, NumPy. 정책 업데이트는 PyTorch(`python -m pip install -e '.[rl]'`)"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "모델·API",
     "태그": "업데이트",
     "제목": "Claude API Resumable Messages 베타 — 끊긴 응답을 토큰으로 이어받기",
     "제공자": "Anthropic",
@@ -84,6 +291,32 @@
   {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
+    "제목": "LiteLLM 1.115.0 — MCP 서버별 가드레일·호출자 인증 프로필로 도구 호출",
+    "제공자": "BerriAI",
+    "출처": "GitHub BerriAI/litellm",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-22 21:49Z) · PyPI 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/BerriAI/litellm/releases/tag/v1.115.0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/litellm/1.115.0/"
+      }
+    ],
+    "한줄정리": "LLM 게이트웨이 LiteLLM이 MCP 서버마다 가드레일을 붙이고, 호출자에게 부여된 인증 프로필의 자격 증명으로 MCP 도구를 호출하도록 한 릴리스다.",
+    "왜중요": "게이트웨이 뒤에 여러 MCP 서버를 둔 팀이 서버 단위로 가드레일을 걸고, 키·팀별로 `mcp_tool_search` 순위를 달리할 수 있다. MCP 도구 호출과 카탈로그 조회, REST 경로가 호출자에게 부여된 인증 프로필의 자격 증명으로 처리돼 공용 자격 증명 하나로 묶지 않아도 된다. 라우터에는 캐시 읽기를 배포 TPM에서 빼는 `tpm_counts_cached_tokens`가, complexity router에는 최대 32개 사용자 정의 티어가 추가됐다.",
+    "세부": {
+      "핵심 변경점": "MCP 서버별 가드레일, 키·팀별 `mcp_tool_search` 순위, 관리 API의 OAuth 신원 바인딩, 호출자 인증 프로필로 도구 호출·카탈로그 조회, `tpm_counts_cached_tokens`, complexity router 사용자 정의 티어 최대 32개, 가상 키를 Google Secret Manager에 기록, Google 구독 트래픽을 LiteLLM으로 중계(antigravity), `/v1/messages`에서 `base_model` 지정 배포 서빙",
+      "제약·가격": "",
+      "호환·요구사항": "Docker 이미지 `ghcr.io/berriai/litellm:v1.115.0`(cosign 서명 검증 안내 포함)"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
     "제목": "Antigravity CLI 1.6.2 — 원격 세션 되감기·플러그인 훅 검토 단계",
     "제공자": "Google",
     "출처": "GitHub google-antigravity/antigravity-cli",
@@ -134,6 +367,65 @@
       "호환·요구사항": "`otel_endpoint` 변경은 재시작 필요. `VIBE_CLI_OIDC_ENABLED` 롤백 변수 제거"
     },
     "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Pydantic AI 2.84.0 — 코딩 에이전트 Pax·Harness 1.0 출시",
+    "제공자": "Pydantic",
+    "출처": "GitHub pydantic/pydantic-ai",
+    "날짜": "2026-12-22",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (태그 2026-12-22 22:07Z) · PyPI pydantic-ai-pax·pydantic-ai-harness 1.0.0 등재",
+    "하이라이트": false,
+    "링크": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0",
+    "관련링크": [
+      {
+        "라벨": "Pax 문서",
+        "url": "https://pydantic.dev/docs/ai/pax/"
+      },
+      {
+        "라벨": "PyPI pydantic-ai-pax",
+        "url": "https://pypi.org/project/pydantic-ai-pax/1.0.0/"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/ab975fca08335169072d093dc57913695b788b1a663fc3bca22bf32227a5e2d5/pydantic/pydantic-ai/releases/tag/v2.84.0",
+    "한줄정리": "Pydantic AI가 에이전트 하네스 Pydantic AI Harness와 그 위의 터미널 코딩 에이전트 Pax를 1.0으로 내고, Claude Opus 5.6·Sonnet 5.6 지원을 더한 릴리스다.",
+    "왜중요": "Pax와 Harness가 Pydantic AI와 고정된 마이너 버전 차이를 두는 1.0으로 출시돼 정식 버전으로 쓸 수 있게 됐다. Pax에는 Claude Code를 통해 로그인하는 `/login claude-agent`, 세션 상태를 버전 붙은 JSON으로 내보내는 `pax sessions --json`, 저장된 모든 세션 검색, `!` 셸 줄을 입력창 옆에서 실행하는 기능, 최소 구성 Freehand 코딩 플러그인(옵트인)이 들어갔다. 라이브러리 쪽은 `claude-opus-5-6`·`claude-sonnet-5-6` 지원, Fish Audio 실시간·전사 모델, MCP 도구 결과의 `_meta` 보존이 추가됐다.",
+    "써보기": "uv tool install pydantic-ai-pax\npax",
+    "세부": {
+      "핵심 변경점": "Pydantic AI Harness·Pax 1.0, `/login claude-agent`, `pax sessions --json`, 세션 검색 인덱스, 자동 압축 이벤트 표시, GPT-6.3 Astra 지속 추론 기본 활성화, Claude Opus 5.6·Sonnet 5.6 지원, `FishAudioProvider`·`FishAudioAgentsRealtimeModel`·`FishAudioTranscriptionModel`, Peers를 `PeerNetwork`·`PeerEndpoint`·`SqlitePeerNetwork` 중심으로 재설계, `CompactionSurvival`로 압축 후에도 최신 파트 유지",
+      "제약·가격": "Freehand 플러그인은 옵트인",
+      "호환·요구사항": "Python, PyPI `pydantic-ai` 2.84.0 · `pydantic-ai-pax` 1.0.0 · `pydantic-ai-harness` 1.0.0"
+    },
+    "수집일": "2026-12-24"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "claude-api 스킬 — Opus 5.6 기본값, 비동기 도구·`user-profiles` 추가",
+    "제공자": "Anthropic",
+    "출처": "GitHub anthropics/skills",
+    "날짜": "2026-12-22",
+    "날짜근거": "공개일",
+    "신호": "공식 레포 병합 (PR #2448)",
+    "하이라이트": false,
+    "링크": "https://github.com/anthropics/skills/pull/2448",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/anthropics/skills"
+      }
+    ],
+    "한줄정리": "Anthropic 공식 `claude-api` 스킬이 기본 모델을 `claude-opus-5-6`로 바꾸고 비동기 도구·사용자 프로필·베타 헤더 정리·Terraform 프로바이더 가이드와 Rust SDK 가이드를 추가했다.",
+    "왜중요": "에이전트가 Claude API 코드를 짤 때 참고하는 스킬이라, 새로 나온 Opus 5.6·Sonnet 5.6과 최근 기능을 학습 시점의 낡은 패턴 대신 문서 기준으로 쓰게 된다. 새 `/claude-api user-profiles` 서브커맨드는 프로젝트의 모든 Claude 호출에 고객별 프로필 ID를 붙이고 테스트하는 절차를 실행하며, 비동기 도구 가이드는 `status: \"running\"` tool_result로 느린 도구를 먼저 응답하고 나중에 결과를 보내는 방식을 다룬다. 베타 헤더 가이드는 GA가 된 10개 베타 중 `files-api-2025-04-14`·`skills-2025-10-02`는 지우면 응답 형태가 바뀐다고 경고한다.",
+    "써보기": "/plugin marketplace add anthropics/skills\n/claude-api user-profiles",
+    "세부": {
+      "핵심 변경점": "기본 모델 Claude Opus 5.6(`claude-opus-5-6`), 현행 Sonnet은 Sonnet 5.6. 신규 파일 shared/async-tools.md, shared/managed-agents-async-tools.md, shared/user-profiles.md(+profile_check.py), shared/beta-header-migration.md, shared/terraform.md, rust/ 가이드 전체, C# Managed Agents, Ruby batches·Files API. 서브커맨드 표에 `user-profiles` 추가. SDK 예제·플랫폼 지원 표·감사(audit)·thinking 블록 가이드 갱신",
+      "제약·가격": "Terraform 프로바이더는 베타(호환성 깨지는 변경 예상). 비동기 도구는 별도 베타 헤더 없음",
+      "호환·요구사항": "마켓플레이스 `anthropic-agent-skills`의 `claude-api` 플러그인(.claude-plugin/marketplace.json)으로 제공. Claude Code·Agent Skills 지원 클라이언트"
+    },
+    "수집일": "2026-12-24"
   },
   {
     "섹션": "스킬·MCP",
@@ -250,6 +542,28 @@
       "호환·요구사항": "오픈소스 FEM 라이브러리 MFEM 기반. 코드를 공개해 다른 연구자도 쓸 수 있게 함"
     },
     "수집일": "2026-12-23"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Google 공급망 AI 플랫폼 — 시맨틱 계약·SQL 검증을 원격 MCP로",
+    "제공자": "Google",
+    "출처": "Google Developers Blog",
+    "날짜": "2026-12-22",
+    "날짜근거": "발행일",
+    "신호": "공식 엔지니어링 사례",
+    "하이라이트": false,
+    "링크": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+    "관련링크": [],
+    "이미지": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/meta_hydrogen_1200x630.2e16d0ba.fill-1200x600.jpg",
+    "한줄정리": "Google이 100개 이상의 데이터 소스에 걸친 데이터센터 공급망 질의를 ADK·Gemini 4 Hydrogen·BigQuery·Spanner·MCP로 처리하는 내부 플랫폼의 설계를 공개한 사례 글.",
+    "왜중요": "넓은 ERP·BOM 스키마를 프롬프트에 통째로 넣으면 잘못된 조인과 필수 필터 누락이 생긴다며, 업무 개념별로 정식 테이블·필수 WHERE 필터·스냅샷 고정·소스 우선순위를 담은 버전 관리 '시맨틱 계약'을 먼저 조회하게 하는 concept-first 라우터를 쓴다. 생성된 GoogleSQL은 실행 전에 sqlglot AST로 검증하고, 같은 라우터·스키마 카탈로그·SQL 도구를 원격 MCP 서버로 노출해 운영자 채팅과 IDE 코딩 에이전트가 같은 IAM 경계를 공유한다. 사내 데이터 에이전트나 text-to-SQL 도구를 설계할 때 바로 참고할 패턴이다(글의 코드 조각은 내부 객체를 참조해 그대로 실행되지는 않는다).",
+    "세부": {
+      "핵심 변경점": "에이전트 지시문에 'Always call resolve_business_concept first'를 넣어 SQL 생성 전에 개념 해석을 강제. 정형 경로는 sqlglot AST 변환·검증 후 Spanner/BigQuery 실행, 구문·스키마 오류 시 자동 재시도·수정. 비정형 계약 감사는 agent search로 후보를 좁힌 뒤 병렬 워커가 JSON 필드를 추출하고 집계·검증은 결정론적 Python이 맡음",
+      "제약·가격": "Google 내부 플랫폼 사례. 공개 패키지나 레포는 없음. 권고: 시맨틱 계약을 코드로 관리, 계산은 LLM이 아니라 Python·SQL로, 모든 답에 소스 테이블·스냅샷 날짜·문서 조항 표시",
+      "호환·요구사항": "Agent Development Kit(ADK), Model Context Protocol(원격 MCP 서버 + SSO·2단계 IAM)"
+    },
+    "수집일": "2026-12-24"
   },
   {
     "섹션": "기법·연구",
