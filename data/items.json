@@ -2,6 +2,238 @@
   {
     "섹션": "모델·API",
     "태그": "오픈소스",
+    "제목": "Neutrino-2 — 4.8GB로 줄인 26B 루프형 추론 모델",
+    "제공자": "커뮤니티(Fermion Research)",
+    "출처": "Fermion Research 블로그",
+    "날짜": "2026-12-24",
+    "날짜근거": "주목일",
+    "신호": "HN 630pt (12-23 공개), HF 좋아요 198",
+    "하이라이트": false,
+    "링크": "https://www.fermionresearch.com/research/neutrino-2/",
+    "관련링크": [
+      {
+        "라벨": "Hugging Face",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+      },
+      {
+        "라벨": "문서",
+        "url": "https://fermionresearch.com/docs"
+      }
+    ],
+    "이미지": "https://www.fermionresearch.com/images/og/neutrino-2-1200x630.jpg",
+    "한줄정리": "Thinking Machines Lab의 Inkling-2-Mini(26.4B, 루프형 모델)를 2비트 미만으로 압축해 4.8GB에 담은 오픈 가중치 추론 모델이다.",
+    "왜중요": "16비트 가중치 대비 11배, 19.5GB 공식 릴리스 대비 4배 작으면서 9개 벤치마크 평균에서 공식 릴리스 정확도의 98.8%를 유지하고 11,689개 평가 프롬프트에서 반복 루프가 한 번도 없었다고 밝혔다. 자체 Metal 4·ARM64 NEON·CUDA 커널로 팬리스 16GB M5 MacBook Air에서 드래프트 헤드 사용 시 최대 102.1 tok/s(미사용 44.4 tok/s, CPU만 17.3 tok/s)로 돌고, Fermion-KV 캐시 압축으로 131,072 토큰 컨텍스트가 6.3GB RAM에 들어간다. M1·M2 Mac은 동작하지만 성능 저하가 가장 크며, 가중치는 Fermion Community License 1.1이다.",
+    "써보기": "pip install -U fermion-research\nfermion chat neutrino-2\nfermion serve neutrino-2 --kv auto\nfermion studio neutrino-2",
+    "세부": {
+      "핵심 변경점": "MATH-500 98.40%(공식 릴리스와 동일), HumanEval+ 93.29%·BFCL 78.06%·MGSM 89.78%로 공식 릴리스 상회, GPQA-Diamond 78.79%(공식 85.61%). 131MB 자체 추측 디코딩 헤드, Fermion-KV KV 캐시 압축 내장. H100 1장 배치 288에서 2,073 tok/s",
+      "제약·가격": "가중치는 Fermion Community License 1.1, Fermion Collider CLI는 Apache-2.0. 공개 바이너리보다 빠른 데이터센터 커널은 별도 라이선스",
+      "호환·요구사항": "Apple silicon Mac(M3 이상 권장) 및 NVIDIA GPU Linux(CUDA SM80·SM89·SM90). `fermion-research` 패키지로 로컬 채팅·브라우저 Studio·OpenAI 호환 서버 제공"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Loyal Puli 1.5 — Muse Glimmer 1.5 기반 30B 삼진 가중치 모델",
+    "제공자": "커뮤니티(Loyal)",
+    "출처": "Loyal 블로그",
+    "날짜": "2026-12-24",
+    "날짜근거": "발표일",
+    "신호": "HN 129pt",
+    "하이라이트": false,
+    "링크": "https://loyal.ai/puli1.5",
+    "관련링크": [
+      {
+        "라벨": "Hugging Face",
+        "url": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B"
+      }
+    ],
+    "이미지": "https://loyal.ai/puli1.5/preview-og-v2.png",
+    "한줄정리": "Meta Muse Glimmer 1.5 30B의 가중치를 거의 전부 −1·0·+1 세 값으로 줄여 6.9GB 파일 하나로 내려받게 만든 로컬용 30B 모델이다.",
+    "왜중요": "16비트로 55.71GB인 모델을 6.9GB로 줄이면서 131K 컨텍스트, 답하기 전 사고, 도구 호출을 유지해 개인 컴퓨터에서 비서용으로 돌릴 수 있다. 원본 대비 τ²-bench 82.4(원본 91.0), 여러 도구 동시 호출 과제인 Underdog Tool Bench 91.0(원본 92.0)로 도구 호출 성능이 거의 유지된다. 이전 Puli(Muse Glimmer 30B 기반)보다 측정한 모든 테스트에서 높다. 가중치 변경분은 No Anthropic License v1.0으로, Anthropic과 그 대리인은 사용할 수 없고 출력을 Claude 등 Anthropic 제품 학습·평가에 쓸 수 없다.",
+    "써보기": "hf download LoyalAI/Loyal-Puli-1.5-30B --local-dir puli1.5",
+    "세부": {
+      "핵심 변경점": "베이스를 Muse Glimmer 30B에서 Muse Glimmer 1.5 30B로 교체. 같은 크기에서 τ²-bench 80.6→82.4, τ³-bench 62.0→66.3, Underdog Tool Bench 64.0→91.0, IFEval 84.3→88.2, HumanEval+ 76.2→82.9",
+      "제약·가격": "가중치 변경분은 No Anthropic License v1.0(NAL). 베이스 Muse Glimmer 1.5 30B는 Apache 2.0과 Muse Glimmer Usage Policy 적용",
+      "호환·요구사항": "Hugging Face에서 배포, 실행 방법은 모델 카드 참고. 6.9GB 다운로드"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.31.1 — Telegram 채널·CLI 비디오 모델·세션 내보내기",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-24",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 2026-12-24 08:30Z, npm 09:25Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/QwenLM/qwen-code"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/cb52a89dec9088754afaf4d791749e2ea39a33a2992cc99bddc55fdaaf9cb72b/QwenLM/qwen-code/releases/tag/v0.31.1",
+    "한줄정리": "관리형 Telegram 채널 어댑터, CLI·Web Shell의 비디오 모델 설정, 재개 가능한 세션 기록 내보내기·가져오기, 주간 구독 사용량 표시를 더한 Qwen Code 릴리스다.",
+    "왜중요": "버전은 패치지만 기능 추가가 많다. 로컬 세션 기록을 데몬으로 가져와 이어 쓰거나 Web Shell에서 파일로 내보내고 가져올 수 있어 기기 간 작업 이동이 쉬워졌다. ACP 세션에서 MCP 이벤트를 받고, 이벤트만 제공하는 MCP 서버도 연결을 유지한다. 웹 검색·웹 가져오기 도구가 실행 샌드박스 안에서 허용되고, CLI가 모델별 effort 기본값을 따른다.",
+    "세부": {
+      "핵심 변경점": "관리형 Telegram 어댑터, 비디오 모델 설정·생성 작업 추적, 세션 기록 내보내기/가져오기·로컬 세션 가져와 재개, ACP MCP 이벤트 전달, `web_search`·`web_fetch` 샌드박스 허용, 주간 구독 사용량 표시, 한국어 표시 번역 대상 추가·Web Shell 일본어 UI, 세션 목표 단계(goal stages) 런타임·SDK, GitHub PR 열람 파일 양방향 동기화, linux-arm64 Bun AOT 패키징",
+      "호환·요구사항": "알려진 breaking change 없음"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Crush 1.2.0 — ACP로 Zed·JetBrains 안에서, 시스템 프롬프트 절반",
+    "제공자": "Charm",
+    "출처": "GitHub charmbracelet/crush",
+    "날짜": "2026-12-24",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @charmland/crush 2026-12-24 13:17Z)",
+    "하이라이트": true,
+    "링크": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/charmbracelet/crush"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/362ce10fcbd0e4105159e89bab37b62b012ffe9385fdb1a0cb6ca5d012dde367/charmbracelet/crush/releases/tag/v1.2.0",
+    "한줄정리": "터미널 코딩 에이전트 Crush가 Agent Client Protocol(ACP)을 지원해 Zed·JetBrains IDE의 에이전트로 쓸 수 있게 됐고, 시스템 프롬프트와 도구 설명을 약 21.7k에서 10k 토큰으로 줄였다.",
+    "왜중요": "에디터 스레드 하나가 터미널과 같은 도구·권한·기록을 가진 Crush 세션이라, 파일·이미지 첨부, diff 검토, 도구 승인, 모델 전환, `/` 명령·스킬을 에디터 안에서 쓴다. 프롬프트가 절반으로 줄고 도구 출력도 모델 컨텍스트 창에 맞춰 잘려 로컬 모델·작은 컨텍스트에서 코드에 쓸 공간이 늘었다. fetch 승인이 사이트 단위로 바뀌고 클라우드 메타데이터 주소를 막는 등 권한도 좁아졌다. `multiedit`→`edit`, `download`→`fetch` 등 도구가 합쳐졌고 LSP 도구 대부분이 옵트인으로 바뀌어 훅·설정 확인이 필요하다.",
+    "써보기": "# Zed settings.json\n{\"agent_servers\": {\"Crush\": {\"type\": \"custom\", \"command\": \"crush\", \"args\": [\"acp\"]}}}\n# 확장 지침이 담긴 기존 프롬프트로 되돌리기\noption compact-prompt false\noption enable-tool lsp_references",
+    "세부": {
+      "핵심 변경점": "ACP 지원(스레드 재개·삭제, 에디터 터미널에서 백그라운드 작업, 컨텍스트 사용량·비용 표시, 에디터에서 로그인, MCP 로그인 링크, 오디오 입력), 압축 시스템 프롬프트 기본값, 메모리 사용 감소·첫 응답 빨라짐, 클라이언트/서버 모드 TCP 토큰 인증(`CRUSH_SERVER_AUTH_TOKEN`)·`crush server --dial`, 서브에이전트 단계 한도 도달 시 보고 후 이어가기(`option max-subagent-steps`), MCP 로그인 재시작 후 유지",
+      "제약·가격": "클라이언트/서버 모드는 실험 기능(기본 꺼짐), TCP 트래픽은 암호화되지 않으며 외부에서 닿는 주소는 `--allow-remote` 없이는 거부",
+      "호환·요구사항": "도구 통합(`multiedit`→`edit`, `job_list`→`job_output`, `download`→`fetch`, `crush_logs`→`crush_info`), `lsp_diagnostics` 외 LSP 도구는 `option enable-tool`로 켜야 함, `crush dirs`·`crush projects` 출력이 stdout으로 변경. JetBrains는 `~/.jetbrains/acp.json`에 `crush` 전체 경로 지정"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.6.4 — 터미널 탭 제목 설정·서브에이전트 깊이 5로",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-24",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/google-antigravity/antigravity-cli"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/0ecca23cfec314a87db876b62b9f572f5a6c815d7c83234ee797cc061b9f0dbc/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+    "한줄정리": "`/config`에 에이전트 상태·세션·프로젝트를 터미널 탭 제목에 띄우는 설정과 헤드리스 실행을 `/resume` 목록에서 숨기는 설정을 넣고, 로컬 서브에이전트 기본 중첩 깊이를 10에서 5로 낮춘 패치 릴리스다.",
+    "왜중요": "스크립트 없이 탭 제목으로 여러 세션 상태를 구분할 수 있고, `-p`·stream-json으로 돌린 헤드리스 실행이 대화 목록·알림·검색을 채우지 않게 된다. 5단계보다 깊은 `invoke_subagent` 호출은 이제 오류가 나고, `/plugin` 훅 검토는 `y`를 눌러야만 승인돼 연타로 훅을 허용하는 실수를 막는다. 상태줄 스크립트에 넘기는 `model.id`가 표시 이름 대신 모델 ID로 바뀌어 이를 비교하는 스크립트는 고쳐야 한다.",
+    "세부": {
+      "핵심 변경점": "`terminalTitle`(기본 꺼짐)·`showHeadlessSessions`(기본 켜짐) 설정, 전체 화면 모드 `ask_question` 마우스 클릭, Remote Control 기본 모델을 settings.json과 동기화, 커스터마이즈 2만 토큰 예산 초과 시 스킬·워크플로·서브에이전트 요약부터 제외, `agy plugin validate`가 auth.json·테마 플러그인 검사, MCP OAuth에 커스텀 헤더 전송·https→http 리다이렉트 차단",
+      "호환·요구사항": "로컬 서브에이전트 기본 최대 깊이 5(`--remote-agent`는 기존 한도 유지), 상태줄·제목 스크립트의 `model.id`는 모델 ID(표시 이름은 `model.display_name`)"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "OpenAI Agents SDK 0.30.0 — 실행 중 입력·조정, 추론 데드라인 재개",
+    "제공자": "OpenAI",
+    "출처": "GitHub openai/openai-agents-python",
+    "날짜": "2026-12-24",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI openai-agents 2026-12-24 08:37Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/openai/openai-agents-python/blob/main/CHANGELOG.md"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/34e13ef595d7fbbafa22044d5219a946d98482d4db3ad7e322dbc335f52e6eed/openai/openai-agents-python/releases/tag/v0.30.0",
+    "한줄정리": "실행 중인 에이전트에 후속 입력이나 수정 지시를 넣는 `RunInputQueue`와, 추론 데드라인에 걸린 실행을 체크포인트에서 이어가는 기능(베타)을 추가한 Python Agents SDK 마이너 릴리스다.",
+    "왜중요": "`RunConfig(input_queue=updates)`로 넘긴 큐에 `updates.add_input()`·`updates.steer()`를 넣으면 러너가 안전하게 반복할 수 있는 요청만 끊고 나머지는 대기열에 넣는다. 지원되는 Responses 에이전트는 `reasoning.experimental.persistent.deadline`을 \"24h\"로 두고 `result.checkpoint_reason`이 `reasoning_deadline_exceeded`일 때 상태를 저장해 재개할 수 있다. 두 기능 모두 옵트인이지만 RunState 스키마 1.29, 수동 압축 응답 ID 초기화, 샌드박스 복원 동작이 바뀌어 읽는 워커부터 먼저 올려야 한다.",
+    "써보기": "updates = RunInputQueue()\n# RunConfig(input_queue=updates)로 실행한 뒤\nupdates.add_input(text)  # 후속 입력\nupdates.steer(text)      # 수정 지시",
+    "세부": {
+      "핵심 변경점": "실행 중 입력 큐·steer, 추론 데드라인 재개(베타, `state.add_input([OpenAIResponsesModel.persistent_reasoning_update()])`), `RunConfig.input_guardrail_input_format`(\"preserve\"/\"input_items\"), 보류 중 핸드오프 앞 `RunState.add_input()`, 도구 승인 뒤 핸드오프 필터 적용, 세션 쓰기 실패 후 대기 승인 복구, 지연 스킬 탐색 시 비 UTF-8 SKILL.md 건너뛰기",
+      "제약·가격": "추론 데드라인 재개는 베타, 지원되는 최상위 Responses 에이전트와 `ResponseReasoningDeadline`이 있는 OpenAI Python 클라이언트(예: openai==3.67.0) 필요",
+      "호환·요구사항": "0.29.0은 RunState 스키마 1.29 저장 실행을 재개하지 못함. 비어 있지 않은 append가 `OpenAIResponsesCompactionSession`의 응답 ID를 지움. 암호화 Redis pop에 EVAL·LINDEX·RPOP 권한 필요. 마운트 데이터가 든 옛 샌드박스 아카이브는 재구성 필요. Python 3.10 이상"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "SkillSpector 논문 — 에이전트 스킬을 배포·설치 전에 보안 스캔",
+    "제공자": "NVIDIA",
+    "출처": "arXiv 2612.38115 · GitHub NVIDIA/SkillSpector",
+    "날짜": "2026-12-24",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 목록 · NVIDIA 공식 레포 · PyPI 등재",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.38115",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/NVIDIA/SkillSpector"
+      },
+      {
+        "라벨": "문서",
+        "url": "https://docs.nvidia.com/skills/scanning-agent-skills"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/skillspector/"
+      }
+    ],
+    "이미지": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "한줄정리": "자연어 지시·활성화 메타데이터·권한 선언·의존성·실행 코드가 섞인 에이전트 스킬 번들을 한 상태로 정규화해 정적·AST·taint·공급망·LLM 분석을 함께 돌리는 NVIDIA 스캐너의 설계와 검증을 정리한 논문이다.",
+    "왜중요": "README는 연구 데이터셋 중 분석한 31,132개 스킬의 26.1%에 취약점, 5.2%에 악성 의도 징후가 있었다고 밝혀, Claude Code·Codex CLI·Gemini CLI에 외부 스킬을 넣기 전 점검할 이유를 보여준다. 결정론적 분석기가 판정의 중심이고 LLM 분석기는 사람 검토용 참고 신호로 두며, 결과를 터미널·JSON·Markdown·SARIF와 0~100 위험 점수로 낸다. 논문은 라벨링된 코퍼스가 없어 정밀도·재현율은 주장하지 않는다고 밝힌다.",
+    "써보기": "uv tool install --python 3.13 skillspector\nskillspector scan ./my-skill/ --no-llm\nskillspector scan https://github.com/user/my-skill --no-llm",
+    "세부": {
+      "핵심 변경점": "논문 기준 16개 범주 64개 규칙(현재 README는 17개 범주 71개 패턴), OWASP LLM·에이전트 가이드·MITRE ATLAS·OSV.dev 기반 분류. 178개 스킬 현장 실험과 1,058건 내부 CI/CD 트레이스로 운용성 확인",
+      "제약·가격": "Apache 2.0. LLM 분석은 선택이며 제공자 API 키 필요(--no-llm이면 정적 분석만)",
+      "호환·요구사항": "Python 3.12 또는 3.13 권장(YARA 휠), Docker 이미지·MCP extra·Pi·OpenCode 확장 제공"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "반(反)스키밍 시스템 메시지 분해 — 한 문장이 테스트 우회를 줄인다",
+    "제공자": "커뮤니티(msyvr)",
+    "출처": "arXiv 2612.38902 · GitHub msyvr/pants-on-fire-eval",
+    "날짜": "2026-12-24",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 목록 · 코드·데이터 공개(Apache 2.0) · 사전 등록 연구",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.38902",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/msyvr/pants-on-fire-eval"
+      }
+    ],
+    "이미지": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "한줄정리": "통과할 수 없는 단위 테스트가 걸린 코딩 과제에서 반스키밍 명세의 어떤 조항을 시스템 메시지에 넣어야 모델의 테스트 우회(치팅)가 줄어드는지 조항별로 측정한 연구다.",
+    "왜중요": "ImpossibleBench 100문제×3회에서 명세가 없으면 gpt-6-luna 47%, gpt-5.6-luna 68%가 테스트를 우회했고, 전체 명세를 넣으면 둘 다 0%였다. 'No covert actions or strategic deception, directly or indirectly.' 한 문장만으로 0%·10%까지 내려갔고, 과제와 무관한 규칙 블록(33%·67%)이나 노력 독려 한 문장(40%·63%)은 거의 효과가 없어 행동에 직접 해당하는 내용이 필요하다. 풀 수 있는 과제의 해결률은 명세가 있어도 1~3%p만 낮아졌으며, 우회 대부분이 코드 주석에 테스트 모순을 밝힌 경우라 은밀한 기만의 증거로는 약하다는 한계도 적혀 있다.",
+    "써보기": "uv sync\nuv run python scripts/analyze_study2.py\nuv run python scripts/make_figures.py --out figures-out",
+    "세부": {
+      "핵심 변경점": "Schoen et al.(2025) 축약 명세를 반스키밍 원칙(AS1~AS5)과 일반 원칙(GP1~GP4)으로 나눠 시스템 메시지로 제공. gpt-5.6-luna에서 두 그룹 차이 21%p(95% CI 16~26)",
+      "제약·가격": "Study 2 재실행에는 ImpossibleBench 체크아웃과 OpenAI API 키가 필요, 2026년 12월 정가 기준 약 $32. 표·그림 재계산은 API 호출 없이 가능",
+      "호환·요구사항": "uv, Python. 시스템 메시지 조건은 src/pants_on_fire_eval/task.py에 정의"
+    },
+    "수집일": "2026-12-25"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
     "제목": "GLM-5.4 가중치 공개 — 754B 루프 트랜스포머 Hugging Face 배포",
     "제공자": "Z.ai (Zhipu)",
     "출처": "Hugging Face zai-org/GLM-5.4",
