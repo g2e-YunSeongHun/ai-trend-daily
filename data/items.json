@@ -2,6 +2,93 @@
   {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
+    "제목": "Qwen Code 0.32.0 — 스킬의 MCP 의존성 안내·원샷 실행 훅·`pinSkills` 제거",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-26",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm @qwen-code/qwen-code latest, 12-26T07:35Z)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/QwenLM/qwen-code/blob/main/CHANGELOG.md"
+      },
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      }
+    ],
+    "한줄정리": "Qwen Code 0.32.0은 스킬을 켤 때 설정되지 않은 MCP 의존성을 알려 주고, 원샷 실행에서도 PermissionRequest 훅을 묻고 서브에이전트를 같은 모드로 돌리며, serve의 `pinSkills`를 없앴다.",
+    "왜중요": "헤드리스·원샷 실행에서도 권한 훅이 동작해 자동화 파이프라인의 승인 정책을 대화형과 맞출 수 있다. `qwen serve`는 `pinSkills`를 제거하고 스킬을 설치 경로에서 바로 실행하는 호환성 깨짐 변경이 있으므로 고정 스킬 설정을 쓰던 데몬은 확인이 필요하다. 이 밖에 예약 작업 웹훅 트리거, Web Shell 작업공간 파일 탐색·편집, \"/ 텍스트\" 입력을 알 수 없는 명령 대신 모델로 보내는 수정이 들어갔다(릴리스 노트 본문 대신 v0.31.1..v0.32.0 커밋 로그 기준).",
+    "써보기": "npm install -g @qwen-code/qwen-code@latest",
+    "세부": {
+      "핵심 변경점": "feat(skills) 스킬 활성화 시 미설정 MCP 의존성 표시, feat(core) 원샷 실행의 PermissionRequest 훅·서브에이전트 모드, feat(qwen) 새 CLI에 serve·daemon 명령, feat(serve) 예약 작업 웹훅 트리거·전달 로그, MCP elicitation 배관(기본 꺼짐). Swarm 런타임은 추가됐다가 같은 릴리스에서 되돌려짐",
+      "제약·가격": "",
+      "호환·요구사항": "Breaking: feat(serve)! `pinSkills` 제거, 스킬은 설치 경로에서 실행"
+    },
+    "수집일": "2026-12-27"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "업데이트",
+    "제목": "MCP 레퍼런스 서버 v2.10.0 — git 보안 수정·filesystem `--compact-tree`",
+    "제공자": "Model Context Protocol",
+    "출처": "GitHub modelcontextprotocol/servers",
+    "날짜": "2026-12-26",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm·PyPI 배포 12-25T23:46Z, KST 12-26)",
+    "하이라이트": true,
+    "링크": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+    "관련링크": [
+      {
+        "라벨": "filesystem CHANGELOG",
+        "url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/CHANGELOG.md"
+      },
+      {
+        "라벨": "PyPI mcp-server-git",
+        "url": "https://pypi.org/project/mcp-server-git/"
+      },
+      {
+        "라벨": "npm server-filesystem",
+        "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"
+      }
+    ],
+    "한줄정리": "공식 MCP 레퍼런스 서버 v2.10.0은 git 서버의 보안 권고(GHSA-wmqp-mjqx-wrvr)를 고치고, filesystem 서버 2.6.0에 `directory_tree` 출력을 압축하는 `--compact-tree` 플래그와 대용량 파일 읽기 제한을 넣었다.",
+    "왜중요": "`mcp-server-git`을 쓰고 있다면 2026.12.25 버전으로 올려야 보안 수정이 적용된다. filesystem 서버는 `--compact-tree`를 켜면 큰 트리에서 모델이 쓰는 토큰이 약 절반으로 줄고(기본값은 꺼짐), `read_text_file`이 `head`·`tail` 없이 4 MiB 넘는 파일을 거부하므로 큰 파일을 통째로 읽던 워크플로는 동작이 바뀐다. everything 서버 2.5.1은 TypeScript SDK 2.6.0부터 Events 메서드에 `Mcp-Name` 헤더가 필요하다는 점을 문서화했다.",
+    "써보기": "mcp-server-filesystem --compact-tree /path/to/dir1",
+    "세부": {
+      "핵심 변경점": "git: GHSA-wmqp-mjqx-wrvr 수정(오류 메시지 처리·테스트 변경), MCP Python SDK 2.4.1. filesystem 2.6.0: `--compact-tree`, `read_text_file` 4 MiB 제한·바이너리 파일 거부(`read_media_file` 안내), `read_multiple_files` 호출당 4 MiB, `edit_file` 탭·공백 혼합 들여쓰기 배수 오류 수정, 빈 `oldText` 거부, `move_file`이 심볼릭 링크 원본을 거부, Node `--permission` 모델에서 `create_directory` 수정. everything 2.5.1: `MCP_AUTH_TOKENS` 설정 시 세션을 초기화한 주체에 묶음",
+      "제약·가격": "",
+      "호환·요구사항": "filesystem은 npx 실행 시 Node.js 24 이상. git은 Python 3.11 이상. SDK 2.5.0 이하 클라이언트는 Streamable HTTP Events 호출에 `Mcp-Name` 헤더를 보내지 않아 HTTP 400을 받을 수 있음"
+    },
+    "수집일": "2026-12-27"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Bash만 쓰는 코딩 에이전트 — read·write·edit 빼고 토큰 20~38% 절감",
+    "제공자": "커뮤니티(ytimesy)",
+    "출처": "ytimesy 블로그",
+    "날짜": "2026-12-26",
+    "날짜근거": "주목일",
+    "신호": "HN 112pt (12-26 등록, 글 발행 12-25)",
+    "하이라이트": false,
+    "링크": "https://ytimesy.com/blog/bash-only",
+    "관련링크": [],
+    "한줄정리": "코딩 에이전트에서 read·write·edit 도구를 빼고 bash만 남겨도 GPT-6.3 Astra·Opus 5.6 등 4개 모델이 240회 실행을 모두 통과했고 입력 토큰은 20~38% 줄었다는 실측 글.",
+    "왜중요": "도구 목록이 짧아지면 매 단계 다시 읽는 컨텍스트가 줄어, 열 개 과제 모두에서 토큰이 감소했다(중첩 블록 수정 −44%, Makefile −40%). 작성자의 실제 에이전트 설정(GPT-6.3 Astra)에서는 입력 토큰 −59%, 단계 −49%, 비용 $0.278→$0.150으로 차이가 더 컸다. 8주간 Claude Code 기록에서도 Opus 5.6은 코드 편집에 edit 도구를 한 번도 쓰지 않았다고 해, 자체 에이전트의 도구 구성을 줄일 근거가 된다. 다만 작은 GPT 모델은 도구 유무와 관계없이 30개 중 26개 통과였다.",
+    "세부": {
+      "핵심 변경점": "10개 과제(따옴표·백틱·Makefile 탭·Windows 줄바꿈·유사 블록) × 4모델 × 3회, 도구 4개 vs bash만. 4개 도구가 있어도 read 사용 0회",
+      "제약·가격": "",
+      "호환·요구사항": "과제·숨은 검사·Claude Code 기록의 도구 사용 집계 스크립트 공개"
+    },
+    "수집일": "2026-12-27"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
     "제목": "Copilot for JetBrains — 자동화 cron 예약·MCP elicitation 응답",
     "제공자": "GitHub",
     "출처": "GitHub 체인지로그",
