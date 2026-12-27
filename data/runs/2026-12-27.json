@@ -1,0 +1,273 @@
+{
+ "target": "2026-12-27",
+ "run_at": "2026-12-28T03:30+09:00",
+ "sources_checked": [
+  {
+   "section": "모델·API",
+   "source": "anthropic.com/news",
+   "latest_seen": "2026-12-21",
+   "note": "페이지 상단 날짜 표기 외 12-27 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "platform.claude.com 릴리스 노트(overview)",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "openai.com/news/rss.xml",
+   "latest_seen": "2026-12-23",
+   "note": "12-24 이후 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "developers.openai.com/api/docs/changelog",
+   "latest_seen": "-",
+   "note": "12-24~28 날짜 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "blog.google AI RSS",
+   "latest_seen": "2026-12-21",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "deepmind.google/blog/rss.xml",
+   "latest_seen": "2026-12-27",
+   "note": "Dedicated cryptanalysis safeguards for Gemini (포함)"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.google.dev/gemini-api 체인지로그",
+   "latest_seen": "-",
+   "note": "12-24~28 날짜 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "docs.x.ai/developers/release-notes",
+   "latest_seen": "-",
+   "note": "12-24~28 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "mistral.ai/news, ai.meta.com/blog",
+   "latest_seen": "-",
+   "note": "12-24~28 날짜 항목 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "huggingface.co/blog/feed.xml",
+   "latest_seen": "2026-12-21",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "HF API 트렌딩 40",
+   "latest_seen": "2026-12-24",
+   "note": "12-25 이후 생성 모델 트렌딩 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "PyPI anthropic·openai·google-genai·mistralai, npm 대응 SDK",
+   "latest_seen": "-",
+   "note": "12-27 릴리스 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "registry.npmjs.org 코딩 에이전트·SDK·MCP 41개",
+   "latest_seen": "2026-12-27",
+   "note": "codex 0.181.0-alpha.24~30(프리릴리스), amp 해시 빌드, qwen-code 나이틀리, letta-code 0.34.125 패치, ai(Vercel) 7.1.21·6.0.354·5.0.304 패치"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "pypi.org 에이전트 프레임워크·SDK 31개",
+   "latest_seen": "2026-12-27",
+   "note": "crewai 1.15.55(12-26 22:02Z, 현지 12-26)·dev 빌드, haystack-ai dev 빌드만"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "code.claude.com/docs/en/changelog",
+   "latest_seen": "2026-12-24",
+   "note": "이후 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "developers.openai.com/codex/changelog",
+   "latest_seen": "-",
+   "note": "12-24~28 날짜 항목 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "cursor.com/changelog",
+   "latest_seen": "-",
+   "note": "12-24~28 날짜 항목 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "github.blog/changelog/feed/",
+   "latest_seen": "2026-12-26",
+   "note": "Secret scanning(Anthropic·Baseten 탐지기) 이후 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "windsurf.com/changelog",
+   "latest_seen": "2026-12-25",
+   "note": "이후 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "registry.modelcontextprotocol.io updated_since=2026-12-26T15:00Z",
+   "latest_seen": "2026-12-27",
+   "note": "첫 페이지 100건, 소규모 서비스 대량 등록·버전 갱신 위주, 주요 벤더 공식 서버 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "github.com/kirinonakar/ImageWorker (익명 git clone)",
+   "latest_seen": "2026-12-28",
+   "note": "첫 커밋 12-22, v1.0.9·v1.1.0 태그 12-27 KST, README MCP 설정 확인"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "GeekNews RSS",
+   "latest_seen": "2026-12-28",
+   "note": "최신 20건. AI 관련: ImageWorker(포함), CosyAI, OSAI Defense"
+  },
+  {
+   "section": "기법·연구",
+   "source": "simonwillison.net atom",
+   "latest_seen": "2026-12-27",
+   "note": "12-27 글 3건: Git 저장소 정적 호스팅 링크, Armin Ronacher 연말 글 링크, Colin Percival 인터뷰 — 기법 글 아님"
+  },
+  {
+   "section": "기법·연구",
+   "source": "developers.googleblog.com feed",
+   "latest_seen": "-",
+   "note": "날짜 없는 최신 20건, 기수록·과거 글"
+  },
+  {
+   "section": "기법·연구",
+   "source": "HN Algolia(created_at_i 1798329600~1798459200, points>50)",
+   "latest_seen": "2026-12-27",
+   "note": "27건(실행 시점 18:04Z까지). AI 관련: DeepMind 암호해독 안전장치 112pt, Epoch EUV 195pt, WorldFlow 102pt, Intel D270 114pt"
+  }
+ ],
+ "unavailable": [
+  {
+   "source": "reddit.com r/ClaudeAI·r/LocalLLaMA·r/MachineLearning·r/mcp RSS(t=day, t=week)",
+   "reason": "RSS가 'Not Found' Atom만 반환, 20초 간격 3회 재시도 실패"
+  },
+  {
+   "source": "gh api·api.github.com·GitHub 릴리스(anthropics/claude-code, openai/codex, google-gemini/gemini-cli, modelcontextprotocol/servers, anthropics/skills 등)",
+   "reason": "클라우드 GitHub 제한 — npm·PyPI·공식 체인지로그로 대체"
+  },
+  {
+   "source": "anthropic.com/engineering",
+   "reason": "HTML에서 날짜 목록 추출 실패(날짜 문자열 없음)"
+  },
+  {
+   "source": "arXiv",
+   "reason": "일요일 TARGET이라 규칙상 건너뜀"
+  }
+ ],
+ "candidates": [
+  {
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "발표일 2026-12-27 (RSS 14:50Z, extract.py)",
+   "reason": "Gemini API 사용자에게 바로 영향 있는 안전장치·정책 변경"
+  },
+  {
+   "url": "https://github.com/kirinonakar/ImageWorker",
+   "title": "ImageWorker",
+   "section": "스킬·MCP",
+   "decision": "포함",
+   "date_basis": "주목일 2026-12-27 (GeekNews 12-27 23:31 KST, v1.1.0 태그 12-27)",
+   "reason": "GeekNews 게재 + README에 MCP 설정·CLI 안내"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "title": "Endings and Beginnings (Armin Ronacher)",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-27",
+   "reason": "의견 글"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+   "title": "Publishing Git repos with a static site generator",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-27",
+   "reason": "AI 무관"
+  },
+  {
+   "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+   "title": "WorldFlow",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "날짜 미확정",
+   "reason": "공개일 확정 불가, 코드·실무 적용 방법 불명확"
+  },
+  {
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+   "title": "Intel GPU D270",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-23",
+   "reason": "날짜 범위 밖, 하드웨어 발표"
+  },
+  {
+   "url": "https://osaidefense.org/",
+   "title": "OSAI Defense",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "2026-12-13",
+   "reason": "정책 옹호 사이트, 날짜 범위 밖"
+  },
+  {
+   "url": "https://news.hada.io/topic?id=39796",
+   "title": "CosyAI 협동조합 셀프 호스팅",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "원본 2026-12-01",
+   "reason": "날짜 범위 밖, 출자 모집 단계"
+  },
+  {
+   "url": "https://pypi.org/project/crewai/1.15.55/",
+   "title": "crewai 1.15.55",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-26 22:02Z(미국 현지 12-26)",
+   "reason": "날짜 범위 밖, 패치 릴리스"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@letta-ai/letta-code/v/0.34.125",
+   "title": "letta-code 0.34.125",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-27",
+   "reason": "연속 패치, 노트 미확인(GitHub 제한)"
+  },
+  {
+   "url": "https://www.npmjs.com/package/ai/v/7.1.21",
+   "title": "Vercel AI SDK 7.1.21",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-27",
+   "reason": "연속 패치, 체감 변경 미확인"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@openai/codex/v/0.181.0-alpha.30",
+   "title": "Codex 0.181.0-alpha.24~30",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-27",
+   "reason": "프리릴리스"
+  }
+ ],
+ "verification": "포함 2건: DeepMind 글은 extract.py(date=2026-12-27)·RSS로, ImageWorker는 익명 git clone 태그·GeekNews 게시 시각으로 날짜 확인. 요약의 모델명·명령·설정은 원문/README 문자열과 대조"
+}

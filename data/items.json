@@ -1,5 +1,58 @@
 [
   {
+    "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Gemini 암호해독 안전장치 — 암호 체계 공격 요청 차단 시작",
+    "제공자": "Google",
+    "출처": "Google DeepMind 블로그",
+    "날짜": "2026-12-27",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 112pt",
+    "하이라이트": true,
+    "링크": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "관련링크": [],
+    "이미지": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+    "한줄정리": "Google이 최신 Gemini 모델(현재 Carbon·Neon)에 널리 쓰이는 암호 체계를 깨거나 그 바탕이 되는 난이도 가정을 약화시키려는 요청을 막는 안전장치를 배포하기 시작했다.",
+    "왜중요": "Generative AI Prohibited Use Policy도 개정해 모델로 널리 쓰이는 암호의 보안을 낮추는 사용을 금지 사항으로 명시한다. 포스트 양자 암호로의 코드 이전, 암호 라이브러리 적용, 보안 리뷰, 교육·교과서 수준의 암호해독 알고리즘 학습, 수학 증명 생성·검증은 계속 지원한다고 밝혔다. 다만 이중 용도 가드레일이라 불필요한 거절이 가끔 생길 수 있다고 인정했으므로, 암호·보안 관련 작업을 Gemini API로 돌리는 팀은 거절 응답 처리를 점검해 둘 만하다.",
+    "세부": {
+      "핵심 변경점": "최신 Gemini 모델(Carbon, Neon)에 암호해독 전용 안전장치 배포 시작, Prohibited Use Policy에 암호 보안 약화 목적 사용 금지를 명시하도록 개정 예정",
+      "제약·가격": "오탐으로 인한 불필요한 거절이 발생할 수 있으며 계속 개선 중이라고 밝힘",
+      "호환·요구사항": "배경: 12월 2일 NSA·CISA·ONCD의 포스트 양자 암호 전환 가속 권고, Google은 다른 AI 연구소·인터넷 기업 7곳과 함께 전환 지원을 약속"
+    },
+    "수집일": "2026-12-28"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "ImageWorker — Python 없는 로컬 이미지·영상 생성 앱, CLI·MCP 지원",
+    "제공자": "커뮤니티(kirinonakar)",
+    "출처": "GitHub kirinonakar/ImageWorker · GeekNews",
+    "날짜": "2026-12-27",
+    "날짜근거": "주목일",
+    "신호": "GeekNews 게재 (레포 12-22 첫 커밋, 12-27 v1.1.0 태그)",
+    "하이라이트": false,
+    "링크": "https://github.com/kirinonakar/ImageWorker",
+    "관련링크": [
+      {
+        "라벨": "GeekNews",
+        "url": "https://news.hada.io/topic?id=39793"
+      },
+      {
+        "라벨": "다운로드",
+        "url": "https://github.com/kirinonakar/ImageWorker/releases/latest"
+      }
+    ],
+    "한줄정리": "Rust + GPUI로 만들고 stable-diffusion.cpp·GGML CUDA로 추론하는 Windows용 로컬 이미지·동영상 생성 앱으로, GUI 외에 CLI와 stdio MCP 서버를 함께 제공한다.",
+    "왜중요": "Python·PyTorch 없이 기존 ComfyUI 모델 폴더를 그대로 읽어 FLUX.3, Qwen-Image 2.1, Z-Image, Wan 2.2, LTX 2.5 등을 돌리고, MCP로 연결하면 에이전트가 생성·편집·업스케일을 직접 호출할 수 있다. 오래 걸리는 작업은 백그라운드로 실행된다. 배포 바이너리는 Windows x64, RTX 50 시리즈, CUDA 13 환경만 대상으로 한다.",
+    "써보기": "{\n  \"mcpServers\": {\n    \"imageworker\": {\n      \"command\": \"D:/ImageWorker/dist/iw.exe\",\n      \"args\": [\"mcp\"]\n    }\n  }\n}",
+    "세부": {
+      "핵심 변경점": "이미지 생성·영역/마스크 편집, 동영상 생성, RealESRGAN 등 업스케일, FILM 프레임 보간, 로컬 프롬프트 개선, 모델 캐싱·VRAM 제한·SageAttention 3 지원. CLI(`iw.exe generate`, `iw doctor` 등)와 MCP 서버 제공",
+      "제약·가격": "오픈소스. 배포판은 SM120a(RTX 50 시리즈) 대상, CUDA 13 cuBLAS와 MSVC 런타임 필요",
+      "호환·요구사항": "Windows x64 전용. 기본 모델 폴더는 ComfyUI portable models 경로이며 `--root`로 변경 가능"
+    },
+    "수집일": "2026-12-28"
+  },
+  {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
     "제목": "Qwen Code 0.32.0 — 스킬의 MCP 의존성 안내·원샷 실행 훅·`pinSkills` 제거",
