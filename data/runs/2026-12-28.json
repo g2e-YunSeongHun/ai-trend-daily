@@ -1,0 +1,455 @@
+{
+ "target": "2026-12-28",
+ "run_at": "2026-12-29T03:13+09:00",
+ "sources_checked": [
+  {
+   "section": "모델·API",
+   "source": "anthropic.com/news",
+   "latest_seen": "2026-12-23",
+   "note": "12-28 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "platform.claude.com 릴리스 노트(overview·api)",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "openai.com/news/rss.xml",
+   "latest_seen": "2026-12-23",
+   "note": "12-24 이후 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "developers.openai.com/api/docs/changelog",
+   "latest_seen": "2026-12-21",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "blog.google RSS",
+   "latest_seen": "2026-12-28",
+   "note": "12-28은 소비자용 Search 팁 글 1건뿐(제외)"
+  },
+  {
+   "section": "모델·API",
+   "source": "deepmind.google/blog/rss.xml",
+   "latest_seen": "2026-12-27",
+   "note": "이미 수록된 12-27 글이 최신"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.google.dev/gemini-api/docs/changelog",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.meta.com/blog·research.meta.ai/blog",
+   "latest_seen": "2026-12-18",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "mistral.ai/news·docs.mistral.ai 릴리스 노트",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "huggingface.co/blog/feed.xml",
+   "latest_seen": "2026-12-21",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "HF 트렌딩·최신 모델 API(주요 조직 목록 포함)",
+   "latest_seen": "2026-12-24",
+   "note": "12-27~28 생성된 트렌딩 모델 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "docs.x.ai/developers/release-notes",
+   "latest_seen": "2026-12-14",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "api-docs.deepseek.com 뉴스",
+   "latest_seen": "2026-12-14",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "kimi.ai/blog",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "docs.z.ai 릴리스 노트",
+   "latest_seen": "2026-08-26",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @anthropic-ai/claude-code·code.claude.com/docs/en/changelog",
+   "latest_seen": "2026-12-24",
+   "note": "2.1.358(12-24) 이후 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @anthropic-ai/claude-agent-sdk·PyPI claude-agent-sdk",
+   "latest_seen": "2026-12-24",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @openai/codex·developers.openai.com/codex/changelog",
+   "latest_seen": "2026-12-28",
+   "note": "12-28은 0.181.0-alpha.33(프리릴리스)뿐, 체인지로그 최신 12-23"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "cursor.com/changelog",
+   "latest_seen": "2026-12-07",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @google/gemini-cli·git ls-remote google-gemini/gemini-cli",
+   "latest_seen": "2026-12-18",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "github.blog/changelog/feed/",
+   "latest_seen": "2026-12-26",
+   "note": "Copilot 항목은 12-24가 최신(수록됨)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @github/copilot",
+   "latest_seen": "2026-12-26",
+   "note": "프리릴리스만"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "open-vsx·git ls-remote cline/cline, RooCodeInc/Roo-Code",
+   "latest_seen": "2026-12-16",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI aider-chat",
+   "latest_seen": "2026-02-12",
+   "note": "비활성"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "zed.dev/releases/stable",
+   "latest_seen": "2026-12-16",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "code.visualstudio.com/updates",
+   "latest_seen": "2026-12-15",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI openai-agents·langgraph·langchain·google-adk·crewai·litellm 등",
+   "latest_seen": "2026-12-28",
+   "note": "crewai 12-28 빌드는 .dev 나이틀리, 나머지 신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "blog.langchain.com",
+   "latest_seen": "2026-12-26",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI pydantic-ai·익명 git clone pydantic/pydantic-ai",
+   "latest_seen": "2026-12-28",
+   "note": "2.85.0 (12-28 17:33 UTC)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @qwen-code/qwen-code·익명 git clone QwenLM/qwen-code",
+   "latest_seen": "2026-12-28",
+   "note": "0.33.1 (12-28 03:53 UTC)"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "registry.modelcontextprotocol.io (updated_since=2026-12-28, 37페이지)",
+   "latest_seen": "2026-12-28",
+   "note": "주요 서비스 신규 공식 서버 없음, 기존 서버 버전 업만"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "blog.modelcontextprotocol.io",
+   "latest_seen": "2026-12-17",
+   "note": "신규 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "modelcontextprotocol/modelcontextprotocol·registry·servers (익명 git clone)",
+   "latest_seen": "2026-12-28",
+   "note": "사양 릴리스 없음, 12-28은 문서·운영 변경"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "anthropics/skills·anthropics/claude-plugins-official (익명 git clone)",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "npm @modelcontextprotocol/sdk 등·PyPI mcp·fastmcp",
+   "latest_seen": "2026-12-23",
+   "note": "신규 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "fastapi.tiangolo.com/release-notes·PyPI fastapi",
+   "latest_seen": "2026-12-28",
+   "note": "0.169.0(12-27) MCP 지원, 0.170.0(12-28)은 HEAD 지원만"
+  },
+  {
+   "section": "기법·연구",
+   "source": "anthropic.com/engineering",
+   "latest_seen": "2026-11-25",
+   "note": "신규 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "developers.googleblog.com/rss",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "simonwillison.net/atom/everything",
+   "latest_seen": "2026-12-27",
+   "note": "12-28 글 없음(18:05 UTC 기준)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "latent.space/feed",
+   "latest_seen": "2026-12-28",
+   "note": "연말 회고 글 1건(제외)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "interconnects.ai/feed",
+   "latest_seen": "2026-12-19",
+   "note": "신규 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "oneusefulthing.org/feed",
+   "latest_seen": "2026-12-21",
+   "note": "신규 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "newsletter.pragmaticengineer.com/feed",
+   "latest_seen": "2026-12-23",
+   "note": "신규 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "HN Algolia (12-28 00:00~12-29 12:00 UTC, points>50)",
+   "latest_seen": "2026-12-28",
+   "note": "40건 검토"
+  },
+  {
+   "section": "기법·연구",
+   "source": "GeekNews RSS",
+   "latest_seen": "2026-12-29",
+   "note": "피드 20건(12-28 13:00 KST 이후분만 포함)"
+  },
+  {
+   "section": "기법·연구",
+   "source": "arXiv cs.CL·cs.AI RSS·/list/new",
+   "latest_seen": "2026-12-25",
+   "note": "연말 휴무로 12-28 신규 목록 없음"
+  }
+ ],
+ "unavailable": [
+  {
+   "source": "reddit.com r/ClaudeAI·r/LocalLLaMA·r/MachineLearning·r/mcp RSS",
+   "reason": "20초 간격 4회 시도 모두 404 'Not Found' Atom 또는 429"
+  },
+  {
+   "source": "gh api·api.github.com·GitHub 릴리스 페이지(pydantic-ai, qwen-code, claude-code, codex, gemini-cli 등)",
+   "reason": "클라우드 GitHub 제한 — 익명 git clone·npm·PyPI·공식 체인지로그로 대체"
+  },
+  {
+   "source": "qwen.ai/blog·qwen.ai/research",
+   "reason": "JS 렌더링으로 목록 확인 불가 — HF Qwen 조직 목록으로 대체"
+  },
+  {
+   "source": "z.ai/blog",
+   "reason": "404 — docs.z.ai 릴리스 노트로 대체"
+  },
+  {
+   "source": "news.hada.io 글 HTML",
+   "reason": "403 — RSS만 확인"
+  },
+  {
+   "source": "GeekNews 12-28 00:00~13:00 KST 게시분",
+   "reason": "RSS가 최신 20건만 제공해 해당 시간대 누락"
+  }
+ ],
+ "candidates": [
+  {
+   "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0",
+   "title": "Pydantic AI 2.85.0",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-28 (PyPI upload_time)",
+   "reason": "MCP 서버 스킬·Pax 명령 등 사용자 기능 추가 마이너 릴리스"
+  },
+  {
+   "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+   "title": "Qwen Code 0.33.1",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2026-12-28 (npm time 03:53 UTC, 태그 커밋 +0800 12-28)",
+   "reason": "컨텍스트 도구·암호화 백업 등 새 기능. 릴리스 노트는 커밋 메시지로 확인"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@openai/codex/v/0.181.0-alpha.33",
+   "title": "Codex CLI 0.181.0-alpha.33",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm time 2026-12-28",
+   "reason": "프리릴리스"
+  },
+  {
+   "url": "https://pypi.org/project/crewai/1.15.56/",
+   "title": "CrewAI 1.15.56",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2026-12-27 (PyPI 21:57 UTC)",
+   "reason": "날짜 범위 밖, 12-28 빌드는 .dev 나이틀리"
+  },
+  {
+   "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+   "title": "FastAPI MCP 지원 (app.mcp())",
+   "section": "스킬·MCP",
+   "decision": "포함",
+   "date_basis": "주목일 2026-12-28 (HN 117pt), 릴리스 0.169.0은 2026-12-27",
+   "reason": "12-27 회차에서 누락됐던 공개 오픈소스 릴리스가 12-28 HN에서 주목 — 주목일 규칙 적용"
+  },
+  {
+   "url": "https://github.com/YeongCheon/upcast",
+   "title": "Upcast — 영상 업로드 CLI·에이전트 스킬",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "Show GN 2026-12-28, npm 첫 배포 2026-12-06",
+   "reason": "특정 콘텐츠 제작 용도, GN 원문 링크 미확인"
+  },
+  {
+   "url": "https://github.com/google/three-live",
+   "title": "Three-Live MCP 2.1.0",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "레지스트리 2.1.0 2026-12-28, 등록 2026-11-07",
+   "reason": "기존 서버 버전 업, 신호 없음"
+  },
+  {
+   "url": "https://conversations.lemonade.com/api/v1/mcp",
+   "title": "Lemonade 보험 MCP 1.0.0",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "레지스트리 첫 등재 2026-12-28",
+   "reason": "소비자 서비스, 개발자 워크플로 무관·신호 없음"
+  },
+  {
+   "url": "https://docs.vendure.io/mcp",
+   "title": "Vendure 문서 MCP 1.0.0",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "레지스트리 첫 등재 2026-12-28",
+   "reason": "틈새 프레임워크 문서 검색, 신호 없음"
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/registry",
+   "title": "MCP 레지스트리 v1.8.46",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "커밋 2026-12-28",
+   "reason": "운영 배포 변경, 써볼 것 없음"
+  },
+  {
+   "url": "https://obryant.dev/p/little-software-factory/",
+   "title": "My little software factory",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "발행일 2026-12-28 (본문 'Published 28 Dec 2026')",
+   "reason": "HN 136pt, 에이전트 권한 분리·GitOps 배포 구성의 구체 사례"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.32252",
+   "title": "Riemann-8K",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "제출일 2026-12-19",
+   "reason": "날짜 범위 밖, 12-22에 이미 주목받음"
+  },
+  {
+   "url": "https://alexandershov.github.io/playing-chess-with-astra-and-fable/",
+   "title": "Playing Chess with Astra and Fable",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-15",
+   "reason": "날짜 범위 밖"
+  },
+  {
+   "url": "https://echo.ls/smb1-ace/",
+   "title": "Running neural nets in Super Mario Bros. via ACE",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-27",
+   "reason": "날짜 범위 밖, LLM 실무 기법 아님"
+  },
+  {
+   "url": "https://x.com/MilesCranmer/status/2137236204248764563",
+   "title": "MNIST 95% in 154 bytes",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "X 게시 2026-12-27",
+   "reason": "날짜 범위 밖, X 게시물"
+  },
+  {
+   "url": "https://latent.space/p/ai-media-2026/",
+   "title": "AI Media in 2026",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-28",
+   "reason": "연말 트렌드 회고·의견 글"
+  },
+  {
+   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+   "title": "6 ways to stick to your 2027 resolutions with Search",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발표일 2026-12-28",
+   "reason": "소비자용 검색 팁, 모델·API 변화 아님"
+  },
+  {
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+   "title": "Claude Desktop 관련 논란 (HN 2307pt)",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "HN 게시 2026-12-28",
+   "reason": "트위터·기사 기반 논란, 공식 원문·제품 변화 없음"
+  }
+ ],
+ "verification": "포함 4건: Pydantic AI는 PyPI upload_time, Qwen Code는 npm time·태그 커밋, FastAPI는 PyPI·공식 릴리스 노트(0.169.0 2026-12-27)와 HN 게시 시각, obryant.dev는 extract.py(date=2026-12-28)로 날짜 확인. 명령·옵션·수치는 FastAPI 튜토리얼·pydantic-ai docs/capabilities/mcp.md·qwen-code 커밋/소스 문자열과 대조"
+}
