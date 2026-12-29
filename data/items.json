@@ -1,5 +1,343 @@
 [
   {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "MiniCPM-o 5.5 — 35B-A3B 전이중 옴니모달 에이전트 모델 가중치 공개",
+    "제공자": "OpenBMB",
+    "출처": "Hugging Face openbmb/MiniCPM-o-5_5",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "공식 오픈소스 공개 (Apache-2.0, HF 트렌딩)",
+    "하이라이트": true,
+    "링크": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/OpenBMB/MiniCPM-o"
+      },
+      {
+        "라벨": "vLLM 가이드",
+        "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5/vllm.md"
+      },
+      {
+        "라벨": "GGUF",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf"
+      }
+    ],
+    "이미지": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/openbmb/MiniCPM-o-5_5.png",
+    "한줄정리": "OpenBMB가 실시간 비디오·오디오 스트림을 계속 받으면서 말하기·추론·도구 호출을 동시에 하는 35B-A3B MoE 전이중 옴니모달 모델 MiniCPM-o 5.5의 가중치와 배포 가이드를 Apache-2.0으로 공개했다.",
+    "왜중요": "OmniAgent-Flow는 시분할 다중화로 지각·음성 생성·추론·도구 실행을 한 타임라인에 섞어, 도구가 도는 동안에도 장면을 보고 대화하며 사용자가 끼어들면 바로 대응한다. 원문은 Omni-StreamingEval 76.6, FDB v1.5 86.4, FDB v3 60.0으로 100B 미만 옴니모달 모델 중 SOTA라고 주장한다. LES 2.0으로 메모리를 82%(42.4 → 7.58 GiB) 줄여 M4 iPad에서 로컬 실시간 동작이 가능하다고 한다. API는 12-23에 먼저 공개됐고 이번에 BF16·GGUF·AWQ·GPTQ 가중치와 vLLM·SGLang-Omni·llama.cpp 가이드가 나왔다.",
+    "써보기": "pip install -U 'vllm[audio]'\nexport MODEL_PATH=\"$HOME/models/MiniCPM-o-5_5\"\nhf download openbmb/MiniCPM-o-5_5 --local-dir \"$MODEL_PATH\"",
+    "세부": {
+      "핵심 변경점": "OmniAgent-Flow 전이중 도구 호출, DuFlex(컨텍스트 스트림·프롬프트·툴 스키마로 무엇을 감시하고 언제 말할지 조정), CPM-o Desktop + AgentBus로 Codex·Claude Code 같은 백그라운드 에이전트와 공유 메모리 조율, LES 2.0",
+      "제약·가격": "Apache-2.0. 커스텀 코드라 --trust-remote-code 필요. 벤치마크 비교는 제공자 주장",
+      "호환·요구사항": "vLLM(vllm[audio], 실시간은 vllm-omni), SGLang-Omni, llama.cpp/llama.cpp-omni, Transformers. Ascend·Intel 등 Day-0 지원"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Kanti Tiny — 엔진 포함 254KB, 마이크로컨트롤러용 영어 TTS",
+    "제공자": "커뮤니티(Kanti AI)",
+    "출처": "GitHub kantiai/kanti-tts",
+    "날짜": "2026-12-29",
+    "날짜근거": "주목일",
+    "신호": "Show HN 136pt, PyPI·npm kanti-tts 1.0.0 등재(12-29)",
+    "하이라이트": false,
+    "링크": "https://github.com/kantiai/kanti-tts",
+    "관련링크": [
+      {
+        "라벨": "HF 가중치",
+        "url": "https://huggingface.co/kantiml/kanti-tiny"
+      },
+      {
+        "라벨": "SDK",
+        "url": "https://github.com/kantiai/kanti-sdk"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/kanti-tts/"
+      }
+    ],
+    "한줄정리": "Kanti Tiny는 음성 가중치·엔진·발음 사전을 모두 합쳐 254KB인 순수 C99 신경망 영어 TTS로, 메모리 할당 없이 24kHz 음성을 만들며 Apache-2.0으로 공개됐다.",
+    "왜중요": "espeak-ng나 ONNX Runtime 없이 동작해 ESP32-S3(PSRAM) 같은 마이크로컨트롤러에 온디바이스 음성 출력을 넣을 수 있다. 원문 실측으로 ESP32-P4 벡터 유닛에서는 음성 1초에 연산 약 0.5초, ESP32-C3에서는 약 6초가 걸린다. 영어 전용이고 희귀 단어 약 5분의 1, 희귀 이름 3분의 1 이상을 잘못 발음한다는 제약이 명시돼 있다. 레포는 12-27에 올라왔고 12-29 Show HN과 PyPI·npm 배포로 처음 주목받았다.",
+    "써보기": "git clone https://github.com/kantiai/kanti-tts\ncd kanti-tts\nmake kanti\n./kanti \"Your coffee is ready.\" kanti.wav\nmake test",
+    "세부": {
+      "핵심 변경점": "Kanti Tiny 259,878 bytes(보이스 가중치·룩업 테이블·엔진·사전·규칙 포함), 작업 메모리 약 0.5MB, safetensors 가중치 별도 제공",
+      "제약·가격": "Apache-2.0. 영어 전용. Kanti Small(5.4MB) 가중치는 추후 공개 예정",
+      "호환·요구사항": "Python pip install kanti-tts, 웹·Node npm install kanti-tts. ESP32 WROOM·ESP8266·Pico 등은 메모리 부족"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "Marlin-4B·9B — 루프형 LM 순환 KV 메모리로 만든 소형 추론 모델",
+    "제공자": "커뮤니티(Simeron Technologies)",
+    "출처": "GitHub simeronAI/marlin",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "HN 195pt (공개 당일)",
+    "하이라이트": false,
+    "링크": "https://github.com/simeronAI/marlin",
+    "관련링크": [
+      {
+        "라벨": "HF Marlin-4B",
+        "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+      },
+      {
+        "라벨": "논문",
+        "url": "https://arxiv.org/abs/2612.39723"
+      },
+      {
+        "라벨": "데모",
+        "url": "https://huggingface.co/spaces/SimeronAI/Marlin-4B-Demo"
+      }
+    ],
+    "한줄정리": "Qwen3.5-4B 기반 2.6GB(Q4_K_M) Marlin-4B가 6개 시험 평균 66.0%, Apple M4 Max에서 114.9 tok/s를 내며, 루프형 LM의 중간 상태를 전용 KV 슬롯에 기록하는 `marlin-kv` 라이브러리와 함께 공개됐다.",
+    "왜중요": "추가 파라미터 없이 중간 상태를 입력 임베딩 공간에 투영해 KV 슬롯(B=512)에 쓰는 방식으로, 짧은 사고 예산에서 속도와 정답률을 함께 노린다. Marlin-4B는 Gemma 3 12B(63.9%)보다 평균이 높지만, 원문도 Qwen3.5-9B(68.8%)·Qwen3-14B가 평균에서는 여전히 앞선다고 밝힌다. Marlin-9B는 GPQA Diamond 62.1%(기본 9B 대비 +12.6pp)·HumanEval 90.8%를 2.6배 빠른 디코드로 낸다. Ollama·llama.cpp로 바로 돌릴 수 있고 원시 평가 JSON도 함께 올라와 있다.",
+    "써보기": "ollama run hf.co/SimeronAI/Marlin-4B --hidethinking",
+    "세부": {
+      "핵심 변경점": "Marlin-4B(Qwen3.5-4B), Marlin-9B(Qwen3.5-9B, drop-in k=1), Marlin-4B-Dory(NVIDIA Dory 2.0-4B 기반 자기 증류), marlin-kv PyTorch 라이브러리",
+      "제약·가격": "4B·9B Apache-2.0, Dory는 OpenMDW-1.1. 수치는 제공자 자체 평가(zero-shot greedy)",
+      "호환·요구사항": "Qwen3.5 GGUF는 llama.cpp 1.2.0(build 13368) 이상"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.34.0 — 턴당 도구 호출 1000회 상한·MCP 자동 재연결",
+    "제공자": "Alibaba Qwen",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-29",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm latest, 2026-12-29 01:19 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code"
+      },
+      {
+        "라벨": "PR #22857",
+        "url": "https://github.com/QwenLM/qwen-code/pull/22857"
+      }
+    ],
+    "한줄정리": "Qwen Code가 한 턴의 도구 호출을 기본 1000회로 제한하고, 원샷 실행이 항상 결과와 종료 코드를 남기며, 끊긴 MCP 서버를 데몬·ACP에서 자동으로 다시 연결하도록 바뀌었다.",
+    "왜중요": "그동안 `model.maxToolCallsPerTurn`을 비워 두면 무제한이었지만 이제 대화형·헤드리스·데몬/ACP 세션과 각 서브에이전트 실행에 1000회 상한이 걸린다(0 이하로 두면 해제). 원샷 실행이 턴 한도·예산에 걸리거나 중단돼도 마지막 JSON/stream-JSON 메시지로 결과를 쓰고, SIGTERM은 143, 프롬프트 누락은 42로 끝나 스크립트에서 판정하기 쉬워졌다. 웹 셸에서 플랜 승인 시 모델·effort·승인 모드를 고르고 새 하위 세션에서 실행하는 기능, 오프라인 Managed H2 백업·복원도 추가됐다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "턴당 도구 호출 기본 상한 1000(#22857), 원샷 실행 결과·종료 코드(#22827), 데몬·ACP MCP 서버 재연결(#22461), 플랜 승인 시 모델·effort·승인 모드 선택(#22839), 승인된 플랜을 새 하위 세션에서 실행(#22386), 오프라인 Managed H2 백업·복원(#22783), 데스크톱 트레이 작업 센터(#22529)",
+      "제약·가격": "상한은 model.maxToolCallsPerTurn을 0 이하로 두면 해제",
+      "호환·요구사항": "npm @qwen-code/qwen-code 0.34.0"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.6.5 — 상태줄 `model.quota_bucket`·헤드리스 스트리밍",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-29",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (CHANGELOG 태그 커밋 2026-12-29 03:24 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md"
+      }
+    ],
+    "한줄정리": "Antigravity CLI 1.6.5는 사용자 상태줄·터미널 제목 스크립트에 선택 모델의 쿼터 버킷을 알려 주는 `model.quota_bucket` 필드를 추가하고, `-p`·stream-json 실행이 응답 텍스트를 도착 즉시 내보내도록 바꿨다.",
+    "왜중요": "상태줄 스크립트에서 현재 모델을 실제로 제한하는 쿼터 버킷을 바로 표시할 수 있다. 헤드리스(`-p`, `--input-format stream-json`) 실행은 대화형 타이핑 애니메이션 속도에 묶이지 않고 바로 스트리밍된다. `/swarm`의 작업 지시·보드 글이 따옴표 없는 `@mention`류 자리표시자를 거부하지 않게 됐고, MCP 도구 스키마 캐시 경합·Gemini Developer API 세션의 thinking 누락 등 다수 버그가 수정됐다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "상태줄·터미널 제목 JSON에 model.quota_bucket, -p·stream-json 즉시 스트리밍, /swarm 자리표시자 멘션 허용, /resume 대용량 기록 반응성 개선",
+      "제약·가격": "",
+      "호환·요구사항": "수정: GEMINI_API_KEY 세션 thinking 누락, MCP 스키마 캐시 경합, agy-node MCP 서버 node 폴백, --json-schema BOM 허용 등"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "OpenCode 2.7.0 — Code Mode에서 OpenCode API·`fetch()` 호출",
+    "제공자": "OpenCode",
+    "출처": "opencode.ai 체인지로그",
+    "날짜": "2026-12-29",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://opencode.ai/changelog/v2.7.0",
+    "관련링크": [
+      {
+        "라벨": "체인지로그",
+        "url": "https://opencode.ai/changelog"
+      }
+    ],
+    "한줄정리": "OpenCode 2.7.0은 Code Mode 스크립트가 허용된 OpenCode API 경로를 `fetch(\"opencode:///api/...\")`로 부르게 하고, 독립 `webfetch` 도구를 Code Mode 안의 `fetch()`로 대체했다.",
+    "왜중요": "새 `opencode_api` 권한으로 스크립트가 OpenCode 자체를 제어할 수 있고, 웹 가져오기는 기존 `webfetch` 권한으로 계속 통제된다. 서브에이전트는 백그라운드 작업이 끝날 때까지 기다린 뒤 보고하고, `persistent: true`로 서버를 계속 띄워 둘 수 있으며, 압축 체크포인트가 서브에이전트·진행 중 작업을 유지한다. Code Mode 셸 명령은 기본 10분 타임아웃(0이면 해제)이 생겼고, 이름 붙인 LiteLLM 게이트웨이 여러 개 연결, 터미널 `/side`(`/btw` 별칭)·`/usage`도 추가됐다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "opencode_api 권한·Code Mode fetch(), webfetch 도구 대체, 서브에이전트 백그라운드 작업 대기, 다중 LiteLLM 게이트웨이, Revert (keep files), /side·/usage, /connect에 Claude Agent용 claude auth login 안내, 디스크·MCP 스킬이 외부 플러그인보다 먼저 로드",
+      "제약·가격": "subagent_join·codemode_shell_timeout·opencode_api·compaction_jobs·litellm_gateways가 상시 활성화되고 남은 experimental.<flag> 설정은 무시됨. ctrl+u 키바인드는 /usage로 대체",
+      "호환·요구사항": "no_project는 실험적 Desktop Home 폴더 설정으로 대체"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "Prisma create-db MCP — 계정 없이 임시 Postgres를 만드는 원격 MCP",
+    "제공자": "Prisma",
+    "출처": "Prisma 문서",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "공식 문서 · 공식 MCP 레지스트리 등재(io.prisma.create-db/mcp 1.0.0)",
+    "하이라이트": false,
+    "링크": "https://www.prisma.io/docs/postgres/introduction/npx-create-db",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/prisma/create-db"
+      },
+      {
+        "라벨": "llms.txt",
+        "url": "https://create-db.prisma.io/llms.txt"
+      }
+    ],
+    "한줄정리": "Prisma가 로그인·계정 없이 임시 Prisma Postgres 데이터베이스를 만들어 주는 원격 MCP 서버(`https://create-db.prisma.io/mcp`)와 버전 붙은 HTTP API를 공개했다.",
+    "왜중요": "`npx`를 실행할 수 없는 채팅 앱 속 에이전트도 도구 `create_temporary_prisma_postgres_database`(선택 인자 region·ttl·name)와 `list_regions`로 바로 DB를 받아 직결·풀링 연결 문자열과 claim URL을 얻을 수 있다. DB는 기본 72시간(또는 지정 ttl) 뒤 삭제되며, 그 전에 무료 Prisma 계정으로 claim하면 유지된다. IP당 분당 MCP 20개, HTTP 5개 한도가 있고, 계정 안 DB 관리는 로그인형 기존 Prisma MCP 서버를 쓰라고 안내한다.",
+    "써보기": "claude mcp add --transport http create-db https://create-db.prisma.io/mcp\n# 또는 HTTP로\ncurl -X POST https://create-db.prisma.io/v1/databases -H 'Content-Type: application/json' -d '{\"region\": \"eu-west-3\", \"ttl\": \"24h\"}'",
+    "세부": {
+      "핵심 변경점": "인증 없는 Streamable HTTP 원격 MCP 서버, 도구 2개, /v1 HTTP API",
+      "제약·가격": "미claim DB는 72시간 기본 수명(ttl 30m·1h~72h). IP당 분당 MCP 20개·HTTP 5개",
+      "호환·요구사항": "다른 클라이언트는 원격 MCP 서버(Streamable HTTP) URL https://create-db.prisma.io/mcp, 인증 없음으로 추가. CLI 대안 npx create-db@latest --json (Node.js 20.12+)"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "AutoSE — 소형 로컬 오픈 웨이트 모델에 맞춘 코딩 에이전트",
+    "제공자": "AutoSE-Labs",
+    "출처": "arXiv 2612.41927",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 목록 · 오픈소스",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.41927",
+    "관련링크": [
+      {
+        "라벨": "사이트",
+        "url": "https://autose.dev"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/AutoSE-Labs/autose"
+      }
+    ],
+    "한줄정리": "로컬 런타임이 실제로 제공하는 컨텍스트 창에 맞춰 예산을 잡고, 모델 밖에서 파싱한 요구사항 원장으로만 완료를 인정하는, 자기 기기의 소형 모델용 오픈소스 코딩 에이전트다.",
+    "왜중요": "로컬 런타임이 모델 지원치보다 훨씬 작은 컨텍스트로 서빙하며 오래된 메시지를 조용히 버리고, 소형 모델은 도구 호출 형식을 자주 깨뜨리며 '완료' 주장이 자주 틀린다는 문제를 설계로 다룬다. 런타임을 스스로 찾고, 작업 난이도에 맞는 깊이의 워크플로로 라우팅하며, 모든 부수효과를 검토·되돌릴 수 있게 한다. SWE-rebench 42개 작업에서는 mini-swe-agent·OpenHands와 같은 수를 풀었고, 장기 DeepSWE 20개 작업(27B 모델)에서는 목표 테스트 29%를 통과해 다른 에이전트(최대 1.9%)를 앞섰지만 어느 쪽도 작업을 완전히 해결하진 못했다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "런타임 자동 탐지, 실제 서빙 컨텍스트 기준 예산, 작업 깊이별 워크플로 라우팅, 요구사항 원장 기반 완료 판정, 웹 대시보드·터미널 인터페이스",
+      "제약·가격": "오픈소스. 수치는 저자 보고값, 개발자 21명 사용자 연구",
+      "호환·요구사항": "명령 한 줄 설치(원문), 로컬 모델 런타임 필요"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "FastLoop — 루프형 LM 추론을 학습 없이 2배 이상 가속",
+    "제공자": "David Berghaus 외",
+    "출처": "arXiv 2612.43564",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 목록 · 코드 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.43564",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/David-Berghaus/fastloop"
+      }
+    ],
+    "한줄정리": "토큰마다 레이어 블록을 여러 번 재사용하는 루프형 언어 모델을 위해, 연속 토큰의 루프를 병렬 실행하고 루프별 캐시를 최근 토큰에만 두며 프롬프트를 루프 한 번으로 prefill하는 학습 불필요 추론 라이브러리다.",
+    "왜중요": "병렬 디코더는 greedy·top-p 모두 순차 디코딩과 같은 토큰을 낸다고 증명돼 정확하고, 캐시 두 가지 지름길은 근사라 다운스트림 평가로 검증했다. Dory1.0-4B에서 4-loop 디코딩보다 2배 이상 빠르면서 메모리는 1-loop 수준이고, 추론·지시 따르기·장문·에이전트 벤치에서 유의한 정확도 손실이 없었다. 이 덕에 Dory는 Qwen3.5-4B 정도의 메모리로 AIME 2025·SWE-bench Verified에서 Qwen3.5-9B와 비슷한 성능을 낸다. CUDA 엔진과 함께 llama.cpp·MLX 포트가 있어 소비자 기기에서 루프형 오픈 모델을 돌릴 때 참고할 만하다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "루프 병렬 디코딩(정확), 윈도 루프별 KV 캐시·단일 루프 prefill(근사)",
+      "제약·가격": "병렬 디코더는 Ouro·Huginn도 가속",
+      "호환·요구사항": "CUDA 엔진, llama.cpp·MLX 포트"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "ProvGauge — RAG·에이전트 메모리 평가를 같은 토큰 예산으로 감사",
+    "제공자": "ProvSight",
+    "출처": "arXiv 2612.43880",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 목록 · 코드 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.43880",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/ProvSight/ProvGauge"
+      }
+    ],
+    "한줄정리": "RAG·에이전트 메모리 시스템의 보고 정확도가 검색 없이 풀리는 질문, 잘못 채점하는 judge·정답키, 서로 다른 토큰 예산 비교 때문에 왜곡되는지를 팀 자신의 질문·코퍼스·로그로 검사하는 오픈소스 감사 도구다.",
+    "왜중요": "진단은 문서 없이 정확도를 재는 Regime, judge 패널과 정답키를 점검하는 Grader Audit, 같은 토큰에서 flat retrieval과 비교하는 Lift 세 가지다. LoCoMo 400문항으로 Mem0를 감사하니 같은 증거 토큰에서는 Mem0가 14~16pt 앞섰지만, 베이스라인에도 Mem0가 메모리 구축에 쓴 토큰을 주자 flat retrieval이 6~7pt 앞섰다. 200문항으로 10pt 향상을 97~100% 검출하고 동등 오판은 0.5%였으며, 정답키 감사의 실제 키 플래그는 절반 이상이 오탐이라 사람 검토가 필요하다. 메모리·검색 아키텍처를 도입하기 전에 '정말 나아졌나'를 따져 볼 때 쓸 만하다.",
+    "써보기": "",
+    "세부": {
+      "핵심 변경점": "Regime·Grader Audit·Lift 진단, 진단별 finding(상태·방법·한계·재현 명령)과 Markdown·JSON 보고서",
+      "제약·가격": "엄격한 judge를 모든 시스템에 똑같이 적용하면 Mem0 우위가 약 절반으로 줄어듦. 정답키 오류 문항 제거 후 flat retrieval 5.2pt 우위는 다수결 채점에서 유의하지 않음",
+      "호환·요구사항": "코드 GitHub ProvSight/ProvGauge"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "SWE-Xplorer — 반복 트리 탐색으로 코딩 에이전트 수리율↑·비용↓",
+    "제공자": "kagnlp (Mahir Labib Dihan 외)",
+    "출처": "arXiv 2612.44936",
+    "날짜": "2026-12-29",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 목록 · 코드·궤적 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.44936",
+    "관련링크": [
+      {
+        "라벨": "프로젝트",
+        "url": "https://mahirlabibdihan.github.io/SWE-Xplorer/"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/kagnlp/SWE-Xplorer"
+      }
+    ],
+    "한줄정리": "반복마다 대안 경로를 탐색하고, 같은 코드 상태에 도달한 경로의 정보를 합친 뒤 유망한 경로만 남기며, 마지막에 토너먼트로 최선 패치를 고르는 코딩 에이전트 트리 탐색 프레임워크다.",
+    "왜중요": "단순히 스텝·브랜치를 늘리는 대신 탐색 반복 횟수에 계산을 쓰는 방식으로, SWE-bench Verified(gpt-5-mini)에서 반복 3→5회로 54.6%→61.4%를 냈다(기존 SWE-Search는 54.2%→54.8%). 보고된 API 비용은 SWE-Search보다 64.9%, 평균 실행 시간은 32.2% 낮고, 원문은 Claude Code·OpenHands보다 해결률이 높으면서 비용이 적다고 밝힌다. 로컬 웹 GUI와 VS Code 확장이 함께 공개돼 바로 돌려볼 수 있다.",
+    "써보기": "git clone --recurse-submodules https://github.com/kagnlp/SWE-Xplorer.git\ncd SWE-Xplorer && uv sync --extra dev\nuv run python scripts/swe_xplorer.py",
+    "세부": {
+      "핵심 변경점": "explore → reconcile(같은 코드 상태 병합) → prune 반복 후 토너먼트 선택. 프로젝트 페이지 기준 작업당 $0.14 vs $0.39, DeepSeek-V4-Flash로 Verified 65.4%",
+      "제약·가격": "수치는 저자 보고값",
+      "호환·요구사항": "mini-SWE-agent 백본, 로컬 GUI http://127.0.0.1:8765"
+    },
+    "수집일": "2026-12-30"
+  },
+  {
     "섹션": "도구·에이전트",
     "태그": "업데이트",
     "제목": "Qwen Code 0.33.1 — 모델용 `get_context_remaining`·암호화 백업",
