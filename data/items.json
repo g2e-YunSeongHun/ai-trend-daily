@@ -2,6 +2,286 @@
   {
     "섹션": "모델·API",
     "태그": "오픈소스",
+    "제목": "Xing4.1-Flash — Ascend로 학습한 285B(활성 17B) 에이전트 코딩 모델",
+    "제공자": "China Telecom (XingChen AGI Lab)",
+    "출처": "Hugging Face XingChen-AGI/Xing4.1-Flash",
+    "날짜": "2026-12-30",
+    "날짜근거": "공개일",
+    "신호": "공식 오픈 웨이트 공개 (Apache-2.0, HF 트렌딩 ♥20)",
+    "하이라이트": true,
+    "링크": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "관련링크": [
+      {
+        "라벨": "vLLM 플러그인",
+        "url": "https://github.com/XingChen-AGI/xing4-vllm-plugin"
+      },
+      {
+        "라벨": "기술 보고서",
+        "url": "https://huggingface.co/papers/2611.22115"
+      }
+    ],
+    "이미지": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/XingChen-AGI/Xing4.1-Flash.png",
+    "한줄정리": "China Telecom 산하 XingChen AGI Lab이 Ascend 910C 8,192장과 MindSpore로 학습한 285B(토큰당 활성 17B) MoE 에이전트·코딩 모델 Xing4.1-Flash의 가중치를 Apache-2.0으로 공개했다.",
+    "왜중요": "Xing 4 시리즈의 에이전트·코딩 강화판으로 MLA + DeepSeek Sparse Attention + IndexShare(4개 층이 Top-K 인덱스 공유) 구조에 네이티브 1M 컨텍스트를 지원한다. 원문은 Codex·OpenCode·Pi·Claude Code 등 주요 에이전트 하네스와 호환된다고 밝히며, SWE-Bench ProMax 65.6, Toolathlon 78.09 등에서 DeepSeek-V4.1-Flash-1017·GLM-5.3과 비교한 수치를 제시한다(일부는 내부 평가). 가중치는 PyTorch safetensors로 변환돼 있어 vLLM 플러그인이나 SGLang으로 띄울 수 있지만 BF16 기준 약 8×80 GB 메모리가 필요하다.",
+    "써보기": "vllm serve ${MODEL_PATH} --host 0.0.0.0 --port 8000 --served-model-name Xing4.1-Flash --tensor-parallel-size 8 --trust-remote-code --gpu-memory-utilization 0.90 --max-num-seqs 4 --enable-auto-tool-choice --reasoning-parser xing4_0 --tool-call-parser xing4_0",
+    "세부": {
+      "핵심 변경점": "Ascend 910C 특성에 맞춘 넓고 얕은 구조(45층, hidden 4096), 에이전트·코드용 어휘로 토큰 압축률 에이전트 16%·코딩 23% 개선, 사고 모드 on/off, OpenAI 호환 API로 구조화 출력·함수 호출 지원",
+      "제약·가격": "Apache-2.0. 벤치마크 일부는 내부 평가(†표시는 Artificial Analysis 리더보드). 권장 파라미터 에이전트·코드 temperature 0.8, top_p 0.95, repetition_penalty 1.05",
+      "호환·요구사항": "vLLM 공식 out-of-tree 플러그인(XingChen-AGI/xing4-vllm-plugin), SGLang은 PR #63234 기반 소스 빌드, vLLM-Ascend 지원. ${MODEL_PATH}는 로컬 경로 또는 XingChen-AGI/Xing4.1-Flash. BF16 가중치만 약 8×80 GB"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "LLaDA3.0-Air-Preview — 블록 확산 자기추측 디코딩 VLM 공개",
+    "제공자": "inclusionAI (Ant Group)",
+    "출처": "Hugging Face inclusionAI/LLaDA3.0-Air-Preview",
+    "날짜": "2026-12-30",
+    "날짜근거": "공개일",
+    "신호": "공식 오픈 웨이트 공개 (MIT, HF ♥31)",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+    "관련링크": [
+      {
+        "라벨": "기술 블로그",
+        "url": "https://www.inclusion-ai.org/LLaDA3.0/"
+      },
+      {
+        "라벨": "SGLang 브랜치",
+        "url": "https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe"
+      },
+      {
+        "라벨": "LLaDA3.0 컬렉션",
+        "url": "https://huggingface.co/collections/inclusionAI/llada30"
+      }
+    ],
+    "이미지": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inclusionAI/LLaDA3.0-Air-Preview.png",
+    "한줄정리": "Ant Group·inclusionAI가 블록 확산(BD)으로 토큰을 병렬 초안 작성하고 자기회귀(AR) 한 번으로 검증하는 자기추측 디코딩(Self-Spec)을 넣은 1,000억 파라미터급 비전-언어 모델 LLaDA3.0-Air-Preview의 가중치를 MIT 라이선스로 공개했다.",
+    "왜중요": "별도 드래프트 모델 없이 같은 모델 안에서 초안·검증을 하므로, 같은 모델의 AR 디코딩 대비 종단 속도가 일반 작업 3.27×, 에이전트 작업 2.44×(모델 스텝당), 비전-언어 2.58× 빨랐다고 원문은 밝힌다. Ling-3.2-Air(124B-A5.5B MoE, KDA + Gated MLA 하이브리드 어텐션)를 이어 학습했고 AIME 2026 93.33, GPQA Diamond 86.11, Terminal-Bench 2.1 73.03을 제시한다. 다만 실행에는 SGLang 전용 브랜치와 BF16·FlashAttention-3 지원 GPU 4장, 약 233 GiB 스냅샷이 필요하다.",
+    "써보기": "MODEL=\"$PWD/LLaDA3.0-Air-Preview\"\nhf download \"$REPO_ID\" --local-dir \"$MODEL\"\npython -m sglang.launch_server --model-path \"$MODEL\" --served-model-name llada3 --tp-size 4 --attention-backend fa3 --max-running-requests 1 --llada3-fast self-spec --host 127.0.0.1 --port 30000",
+    "세부": {
+      "핵심 변경점": "BiKDA(블록 내 양방향·블록 간 인과), SOLDIFF(마스크 토큰 공개 순서 학습), 백본 재실행 없이 후속 후보를 재채점하는 correction head. 서버 옵션 --llada3-fast ar/bd로 AR·단독 BD 전환, --disable-llada3-vision으로 텍스트 전용",
+      "제약·가격": "MIT 라이선스. 프리뷰. 벤치마크는 제공자 주장이며 모델별 설정이 다름. 네이티브 262,144 토큰, 기본 명령은 73,728 토큰까지, 4× YaRN으로 1,048,576 토큰(1M 부근 멀티모달 정확도는 미검증)",
+      "호환·요구사항": "Linux, BF16·FlashAttention-3 지원 GPU 4장, SGLang asahi/llada3_moe 브랜치. REPO_ID는 이 모델의 Hugging Face ID로 설정. OpenAI 호환 /v1/chat/completions 제공"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.35.0 — Swarm 오케스트레이션 패널·`qwen backup doctor`",
+    "제공자": "Alibaba(Qwen)",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.35.0"
+      },
+      {
+        "라벨": "백업 복구 문서",
+        "url": "https://github.com/QwenLM/qwen-code/blob/main/docs/users/backup-recovery.md"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/c57d84c76257a0510871144f58284b7fa5809605661769530428447058a19abc/QwenLM/qwen-code/releases/tag/v0.35.0",
+    "한줄정리": "Qwen Code 0.35.0은 serve·Web Shell에 데몬 우선 Swarm 오케스트레이션과 UI 패널을 넣고, 백업 스냅샷을 읽기 전용으로 검증하는 `qwen backup doctor`를 추가한 릴리스다.",
+    "왜중요": "여러 워커 에이전트를 데몬에서 묶어 돌리고 Web Shell 패널에서 지켜볼 수 있게 됐다. 원샷 실행의 텍스트 출력이 마지막 답만이 아니라 턴마다 모든 답을 출력하도록 바뀌었고, Event Inbox가 학습한 SKILL.md 초안을 작업공간에 설치·롤백하는 흐름도 들어갔다. 백업 doctor는 게시·복구·삭제 없이 커밋된 스냅샷을 점검한다.",
+    "써보기": "npm install -g @qwen-code/qwen-code@latest\nqwen backup doctor --from LOCATION --repository-id ID --key-file KEY [--restore-parent DIR]",
+    "세부": {
+      "핵심 변경점": "serve·Web Shell 데몬 우선 Swarm 오케스트레이션과 UI 패널(#22615), 읽기 전용 백업 doctor(#22984), 원샷 실행이 각 턴의 답을 모두 출력(#23019), 학습된 SKILL.md 초안의 작업공간 설치·롤백(#23102), ACP에서 모델 재시도 대기 건너뛰기(#23114), Managed Agent Shell 도구용 세션·턴 환경 변수(#22813), 실패한 Mod 훅을 확장 상세 화면에 표시(#23081)",
+      "제약·가격": "Managed Agent Shell 환경 변수는 운영자가 `qwen.managed-agent.shell-environment-keys`에 허용 이름을 적어야 켜진다(기본 꺼짐). 백업 doctor의 잔여물 검사는 Linux에서만 구현·검증됨",
+      "호환·요구사항": "npm @qwen-code/qwen-code 0.35.0"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "LiteLLM 1.116.0 — Google Cloud의 Claude 공급자·에이전트 메모리(베타)",
+    "제공자": "BerriAI",
+    "출처": "LiteLLM 릴리스 노트",
+    "날짜": "2026-12-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://docs.litellm.ai/release_notes/v1.116.0/v1-116-0",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/litellm/1.116.0/"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0"
+      }
+    ],
+    "이미지": "https://docs.litellm.ai/img/og/4da7baf8aa89c4760d15.png",
+    "한줄정리": "LLM 게이트웨이 LiteLLM 1.116.0은 Anthropic이 관리하는 Google Cloud의 Claude(claude.googleapis.com) 공급자, 콘텐츠 검색과 네이티브 MCP 도구를 갖춘 에이전트 메모리(베타), 아티팩트 스레드 댓글을 추가했다.",
+    "왜중요": "Anthropic 배포에 Claude 구독 OAuth 자격 증명과 계정 페일오버가 들어갔고 claude-opus-5-6·claude-sonnet-5-6 가격·한도가 반영됐다. OTLP로 프록시 운영 지표를 내보내는 옵션, 가드레일 초기화 실패 시 프록시 시작을 거부하는 옵션, 부팅 시 `LITELLM_SALT_KEY` 교체도 추가됐다. 커스텀 가격 과금 방식과 `POST /model/update` 동작이 바뀌어 업그레이드 전 확인이 필요하다.",
+    "써보기": "pip install 'litellm[proxy]==1.116.0'",
+    "세부": {
+      "핵심 변경점": "claude.googleapis.com 공급자(PR #57694), Claude 구독 OAuth·계정 페일오버(PR #59837, #59895), `/v1/memory`와 함께 쓰는 베타 메모리(PR #59860, #60050), 아티팩트 스레드 댓글(PR #59871, #60049), OTLP 운영 지표 푸시(PR #57416), `LITELLM_MIGRATE_FROM_SALT_KEY`로 솔트 키 교체(PR #58756), /v1/messages 강제 웹 검색이 루프 상한까지 반복되며 입력 토큰을 약 3배 과금하던 문제 수정(PR #58672)",
+      "제약·가격": "커스텀 가격 배포는 공급자가 총비용을 돌려주면 그 값으로 과금(기존 동작은 `litellm_settings.custom_pricing_overrides_provider_returned_cost: true`). 부분 커스텀 가격의 미설정 토큰 단가는 $0 대신 비용 맵 단가 적용. Claude 구독 OAuth는 일반 HTTP 요청이 테스트에서 429를 받아 공식 Claude Code 클라이언트 사용 권장. 솔트 키 교체는 롤링 재시작 미지원",
+      "호환·요구사항": "DB 마이그레이션 4개 추가(아티팩트 댓글·에이전트 메모리). v1.115.0 이전에서 올리면 v1.115.0 브레이킹 변경도 확인"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Mistral Vibe 3.2.10 — `/export` 대화 저장·`!` 셸 명령 병렬 실행",
+    "제공자": "Mistral AI",
+    "출처": "GitHub mistralai/mistral-vibe",
+    "날짜": "2026-12-30",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스",
+    "하이라이트": false,
+    "링크": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.10",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/mistral-vibe/3.2.10/"
+      },
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/mistralai/mistral-vibe/blob/main/CHANGELOG.md"
+      }
+    ],
+    "한줄정리": "Mistral의 코딩 에이전트 CLI Vibe 3.2.10은 대화를 Markdown으로 저장하는 `/export`, 턴과 나란히 도는 `!` 셸 명령, `/loop` 일시정지, 스마트 승인 분류기 타임아웃 설정 등을 추가했다.",
+    "왜중요": "`/export [path]`로 세션 전체를 `vibe-session-<id>.md`로 남길 수 있고, `!` 셸 명령이 실행 중인 턴을 기다리지 않고 바로 돈다(이때 출력은 모델 컨텍스트에 들어가지 않는다고 알려준다). `--prompt` 실행은 답을 기다리지 않고 모호함을 스스로 해소·검증하도록 바뀌었고, `find -L`·훅이 있는 저장소의 읽기 전용 `git` 등에 승인을 요구하도록 권한 검사가 강화됐다.",
+    "써보기": "uv tool install --python 3.14 mistral-vibe\n/export [path]",
+    "세부": {
+      "핵심 변경점": "`/export`, Vim `W`·`B`·`E`·`gE`·`ge`·`g_` 모션, 로딩 줄에 이번 턴 생성 토큰 수 표시, `/loop` 관리자에서 `p`로 일시정지·재개, `smart_approve_classifier_timeout_seconds`(기본 10), `vibe-acp`의 ACP `session/set_title` 지원, 백그라운드 프로세스 설명 표시, `/sandbox`",
+      "제약·가격": "프로젝트 `.vibe/config.toml`과 에이전트 프로필의 자격 증명 라우팅 base URL·전역 도구 승인 우회 설정은 무시됨. 잘못된 타임아웃 값(`api_timeout = 0` 등)은 이제 로드 시점에 실패",
+      "호환·요구사항": "PyPI mistral-vibe 3.2.10"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Beating Neural Nets with Code — 코딩 에이전트로 신경망 없이 ImageNet 66%",
+    "제공자": "커뮤니티(Jiayi Weng)",
+    "출처": "trinkle23897.github.io",
+    "날짜": "2026-12-30",
+    "날짜근거": "주목일",
+    "신호": "HN 261pt · GeekNews 게재 (글 발행 12-24)",
+    "하이라이트": false,
+    "링크": "https://trinkle23897.github.io/beating-neural-nets/",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Trinkle23897/beating-neural-nets"
+      }
+    ],
+    "이미지": "https://trinkle23897.github.io/beating-neural-nets/figures/code-vs-nets-card.jpeg",
+    "한줄정리": "가중치 대신 실행 결과를 보고 정책 코드 자체를 반복 수정하는 '휴리스틱 학습(HL)'을 코딩 에이전트(6.2·6.3 Astra)에 맡겨 ImageNet·Atari·MuJoCo·바둑에서 신경망 기준선과 비교한 실험 글과 재현 레포.",
+    "왜중요": "신경망·사전학습 특징·경사하강법 없이 에이전트가 쓴 ImageNet-1K 분류기가 top-1 66.0%로 AlexNet(56.5%)을 앞섰고(두 에이전트 모두 Fisher 벡터+릿지 회귀를 선택), 바둑에서는 300회 반복 자기대국으로 다듬은 약 2,000줄 C++ 프로그램이 Pachi 500을 상대로 512판 중 384판(75%)을 이겼다. 다만 다른 시각 과제 4개에서는 CNN에 뒤졌다. 프롬프트·스킬과 기록된 결과가 공개돼 있어, '에이전트가 코드를 고치고 스스로 채점해 버전을 고르는' 반복 루프를 자기 문제에 적용해 볼 근거가 된다.",
+    "써보기": "python3 verify.py\npython3 go/replay.py\npython3 -m pip install numpy matplotlib\npython3 figures/plot.py",
+    "세부": {
+      "핵심 변경점": "Atari 57개 게임에서 이전 글(LBG) 최고치 대비 53승 2무 2패, MuJoCo 11개 과제에서 Minari 신경망 정책 대비 7승 1무 3패. CIFAR-100은 import 없이 1.62 MB 코드·규칙으로 test 72.07%(ResNet-20 69.06%)",
+      "제약·가격": "실험은 max 설정의 6.2·6.3 Astra로 수행. 레포는 서드파티 데이터셋·ROM·상대 엔진 실행 파일을 포함하지 않음",
+      "호환·요구사항": "검증 스크립트는 Python 3.12 표준 라이브러리만 필요. 가중치·예측 배열은 Git LFS(GIT_LFS_SKIP_SMUDGE=1로 대용량 생략 가능)"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "에이전트 메모리 스키마 — 이름만 선언하면 목록 항목을 더 잃는다",
+    "제공자": "커뮤니티(ac12644/vayl)",
+    "출처": "arXiv cs.CL",
+    "날짜": "2026-12-30",
+    "날짜근거": "공개일",
+    "신호": "arXiv 2612.46553 · 오픈소스 Vayl(PyPI vayl-mcp)로 실험",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.46553",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/ac12644/vayl"
+      },
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/vayl-mcp/"
+      }
+    ],
+    "한줄정리": "키마다 현재 값 하나를 유지하고 새 진술이 옛 값을 대체하게 하는 에이전트 메모리 규칙이 안전하려면 선언 스키마에 무엇이 들어가야 하는지를 오픈소스 메모리 계층 Vayl로 측정한 논문.",
+    "왜중요": "실제 추출기 3종(Claude Haiku 5.5, Claude Sonnet 5.6, Qwen3.5-9B; 22,266회 호출)에서 슬롯을 이름만 선언하면 아무것도 선언하지 않을 때보다 목록의 유효 항목 손실이 커졌다(6.1%→16.7%, 0.6%→38.3%, 31.7%→82.2%). 별칭(alias)을 넣고 목록 슬롯을 표시하자 손실이 0%, 0%, 1.7%로 줄었다. 키 기반 메모리를 설계한다면 스키마에 이름뿐 아니라 다중성(목록 여부)과 별칭을 함께 적고, 추출기가 그 이름을 실제로 쓰는지 확인해야 한다.",
+    "써보기": "pip install vayl-mcp\nvayl-demo",
+    "세부": {
+      "핵심 변경점": "스크립트 추출기로는 연결되지 않은 갱신의 낡은 값을 200/200 제거했지만 이름이 흔들리거나 선언되지 않은 목록에서는 600/800 실패. StaleBench 실제 변경 사실 200건에서는 결과가 혼재했고, '더 새로운 평서문이 이긴다' 규칙은 새 200건에서 놓친 현재 값을 47%→3%로 줄임(Haiku, 선언 없음)",
+      "제약·가격": "Mem0·Graphiti와의 비교는 부록의 초기 파일럿 수준. Vayl 자체 저자가 쓴 연구",
+      "호환·요구사항": "Vayl은 VAYL_SLOT_SCHEMA로 JSON 스키마나 프리셋을 지정하고, 슬롯마다 aliases·multi 필드를 둔다(문서 기준). Claude Code·Cursor 등 MCP 클라이언트에서 사용"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "툴 결과의 날짜·시간·금액을 사람이 읽는 형태로 — 환각 검출 84→97%",
+    "제공자": "커뮤니티(kofoworola/jev-format-study)",
+    "출처": "arXiv cs.CL",
+    "날짜": "2026-12-30",
+    "날짜근거": "공개일",
+    "신호": "arXiv 2612.46346 · 하니스·데이터·점수 공개, 사전 등록 분석 계획",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.46346",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/kofoworola/jev-format-study"
+      }
+    ],
+    "한줄정리": "에이전트가 툴 결과로 쓴 답변의 환각을 결정 모델(확률을 돌려주는 분류형 모델)로 검증할 때, 툴 결과 표현의 어떤 속성이 정확도를 좌우하는지 64개 포맷으로 실험한 연구.",
+    "왜중요": "여섯 가지 포맷 속성 중 효과가 있는 것은 '날짜·시간·금액을 사람이 읽는 형태로 쓰기' 하나였고, 이것만 적용해도 정확도가 84.0%에서 97.4%로 올랐다(주효과 +13.8점). JSON 대신 줄글, 잡음 키 제거 등 나머지 다섯은 1점 미만이었다. 원인은 요일과 현지 시간으로, 원시 JSON에서는 틀린 요일의 80%, 시간대 오류의 77%를 놓쳤다. 최적 포맷에서 결정 모델은 LLM 판정자(98.5%)와 유의차 없는 97.5%를 약 1/90 비용으로 냈으므로, 툴 결과를 모델에 넘길 때 요일·시간대·통화를 명시해 주는 것만으로 검증 비용을 크게 줄일 수 있다.",
+    "써보기": "uv sync\ncp -n .env.example .env\nuv run python scripts/check_config.py\nuv run python scripts/analyze.py --split test",
+    "세부": {
+      "핵심 변경점": "10개 앱 25개 액션의 1,300개 홀드아웃 사례로 Jev 평가. 개발에 쓰지 않은 앱 3개에서도 +14.8점, 다른 결정 모델 3종에서도 +6.1~+9.9점. 여섯 속성을 모두 적용한 포맷은 최고 포맷과 같은 98.6%에 길이는 절반, 호출당 비용 43% 감소",
+      "제약·가격": "레이블은 저자 1인이 181개 표본을 검토, 두 번째 검토자는 아직. 실험 재실행에는 OpenRouter API 키 필요(분석 재현은 키 불필요, 비용 없음)",
+      "호환·요구사항": "uv. 실제 호출 스크립트는 기본 5건 드라이런, 실제 호출은 --live"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "에이전트 변경 테스트 — 1회 전후 비교는 무변경도 52~73% 오판",
+    "제공자": "커뮤니티(tanukansalgit/tau2-change-eval)",
+    "출처": "arXiv cs.CL",
+    "날짜": "2026-12-30",
+    "날짜근거": "공개일",
+    "신호": "arXiv 2612.45641 · 코드·대화 28,500건 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.45641",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/tanukansalgit/tau2-change-eval"
+      },
+      {
+        "라벨": "대화 데이터(Zenodo)",
+        "url": "https://doi.org/10.5281/zenodo.25724290"
+      }
+    ],
+    "한줄정리": "프롬프트·툴·모델을 바꾼 뒤 벤치마크를 전후 한 번씩 돌려 판단하는 관행이 얼마나 틀리는지 τ-bench 2.0 retail에서 측정하고, 과제 유형별 순차 게이트라는 대안을 코드로 공개한 논문.",
+    "왜중요": "2점 기준으로 전후 1회 비교는 아무것도 바꾸지 않은 변경의 52~73%를 개선이나 퇴보로 판정했고, 총점 비교는 한 과제 유형에만 생긴 퇴보를 약 5%(오경보율 수준)밖에 잡지 못했다. 대안인 '변경 전 에이전트를 10회 돌려 재사용 → 변경 후 매 실행마다 총점과 모든 과제 유형을 검정 → 하나라도 명확히 나쁘면 차단, 5회 내 문제 없으면 배포' 방식은 큰 유형에서 심어 둔 큰 퇴보를 96~100% 잡았다. 같은 변경이 gpt-4.1-mini에는 +3.5점, Qwen-3-32B에는 -5.4점이었으므로 모델을 바꾸면 결과를 재사용하지 말아야 한다.",
+    "써보기": "git clone https://github.com/sierra-research/tau2-bench && cd tau2-bench\ngit checkout 989d3285\ngit clone https://github.com/tanukansalgit/tau2-change-eval.git research\nbash research/reproduce.sh\nuv run --no-project --python 3.12 --with-requirements research/requirements.txt python research/scripts/gate_example.py",
+    "세부": {
+      "핵심 변경점": "gpt-4.1-mini(17,100 대화)·Qwen-3-32B(11,400 대화)로 무변경 복제와 13개 변경을 각 10회 실행. gpt-4.1-mini 기준 무변경 에이전트 오차단은 1회 비교 32% → 제안 방식 6%. 탐지 한계는 실행 횟수보다 유형당 과제 수에 더 좌우됨",
+      "제약·가격": "변경당 대화 수가 114건에서 최대 570건으로 늘어남. 과제 8개뿐인 cancel 유형은 -20점 퇴보도 53%만 탐지",
+      "호환·요구사항": "uv, τ-bench v2.0.0(commit 989d3285) 하위 research/ 폴더 배치. 재현은 모델 호출 없이 1~3분. 자기 에이전트는 scripts/gate_example.py의 표시된 줄을 pass/fail 결과로 교체"
+    },
+    "수집일": "2026-12-31"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
     "제목": "MiniCPM-o 5.5 — 35B-A3B 전이중 옴니모달 에이전트 모델 가중치 공개",
     "제공자": "OpenBMB",
     "출처": "Hugging Face openbmb/MiniCPM-o-5_5",
