@@ -2,6 +2,278 @@
   {
     "섹션": "모델·API",
     "태그": "오픈소스",
+    "제목": "Agnes 3.1 Flash·Pro — 1M 컨텍스트 멀티모달 MoE 가중치 공개",
+    "제공자": "커뮤니티(Agnes AI)",
+    "출처": "Hugging Face Agnes-AI",
+    "날짜": "2026-12-31",
+    "날짜근거": "공개일",
+    "신호": "HF 좋아요 104·75, 트렌딩 45위·65위 (공개 당일)",
+    "하이라이트": false,
+    "링크": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+    "관련링크": [
+      {
+        "라벨": "Agnes 3.1 Pro",
+        "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+      }
+    ],
+    "이미지": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Agnes-AI/Agnes-3.1-Flash.png",
+    "한줄정리": "Agnes AI가 이미지·영상 입력과 툴 호출, 사고 강도 선택을 지원하는 MoE 비전-언어 모델 2종(Flash ~42B/활성 ~4.4B, Pro ~147B/활성 ~8.3B)의 BF16 가중치를 Hugging Face에 올렸다.",
+    "왜중요": "Flash는 Apache 2.0에 1,048,576토큰 컨텍스트이며, 모델 카드 기준 DeepSWE 1.1 73.5·GPQA-Diamond 85.9로 80GB GPU 2장(TP2)에서 vLLM 플러그인으로 OpenAI 호환 서버를 띄울 수 있다. Pro는 DeepSWE 1.1 79.6을 내세우지만 BF16 기준 GPU 메모리 약 345GB(80GB급 8장)가 필요하고 LICENSE는 Qwen Community License 1.0이다. 점수는 자체 평가 스냅숏이고, 채팅 인코더가 'developed by Sapiens AI' 신원 시스템 턴을 자동으로 넣으며 `trust_remote_code=True` 커스텀 코드를 써야 하므로 코드를 검토한 뒤 쓰는 것이 좋다.",
+    "써보기": "# 받은 레포 디렉터리(config.json·vllm_plugin/ 위치)에서 실행\nPYTHONPATH=\"$PWD/vllm_plugin${PYTHONPATH:+:$PYTHONPATH}\" CUDA_VISIBLE_DEVICES=0,1 \\\n  vllm serve \"$PWD\" --served-model-name agnes-3.1-flash --tensor-parallel-size 2 --max-model-len 8192 --trust-remote-code --host 127.0.0.1 --port 8000\ncurl http://localhost:8000/v1/models",
+    "세부": {
+      "핵심 변경점": "Flash: 언어 모델 ~42B(토큰당 ~4.4B 활성) + 호스트 메모리 20B n-gram 임베딩 테이블 + 0.9B MTP + 0.45B 비전 인코더, 256 전문가 중 top-8 라우팅, Gated DeltaNet·희소 어텐션 하이브리드, 1,048,576토큰. Pro: 언어 모델 ~147B(~8.3B 활성) + 51B n-gram 테이블, 512 전문가 top-10, 1,000,000토큰(YaRN), 3D 생성 학습 강조. 둘 다 reasoning_effort xhigh(기본)·medium·low, enable_thinking 끄기 지원.",
+      "제약·가격": "Flash BF16 가중치 GPU 약 84GB(KV 캐시 별도) + n-gram 테이블 호스트 메모리 약 41GB, 저장공간 130GB 이상. Pro GPU 약 345GB + 호스트 약 100GB, 저장공간 400GB 이상. 벤치마크는 자체 하네스·내부 평가이며 비교 모델 점수는 공개 리더보드 인용.",
+      "호환·요구사항": "Flash: vLLM ≥ 0.36 nightly 또는 Transformers ≥ 5.27, Pro: vLLM 0.32 이상 또는 Transformers ≥ 5.19. 둘 다 trust_remote_code=True와 동봉 vllm_plugin 필요. 라이선스 Flash Apache 2.0, Pro Qwen Community License 1.0."
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Agno 3.3.7 — 웹사이트를 지식으로 `knowledge.ingest`·고정 폴백 모델",
+    "제공자": "Agno",
+    "출처": "GitHub agno-agi/agno",
+    "날짜": "2026-12-31",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (PyPI 2026-12-31 03:16 UTC 등재)",
+    "하이라이트": false,
+    "링크": "https://github.com/agno-agi/agno/releases/tag/v3.3.7",
+    "관련링크": [
+      {
+        "라벨": "PyPI",
+        "url": "https://pypi.org/project/agno/3.3.7/"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/c8d1d645e8ad5da33aadc6dd90d8f8023e2d5c363722a34a06c9c403ffd219f9/agno-agi/agno/releases/tag/v3.3.7",
+    "한줄정리": "공개 URL 하나로 웹사이트를 지식 베이스로 만드는 `knowledge.ingest()`와, 비동기 도구가 실행 중 진행 상황을 스트리밍하는 `report_tool_progress()`, 폴백 모델을 계속 쓰는 `FallbackConfig(sticky=True)`를 더한 Agno 릴리스다.",
+    "왜중요": "`llms.txt`·사이트맵·내비게이션으로 페이지를 찾아 로컬에서 순위를 매기고(선택적으로 모델이 고름) 페이지별로 따로 갱신할 수 있게 저장하므로, 문서 사이트를 에이전트 지식으로 붙이기 쉬워졌다. 도구 진행 보고는 `ToolCallUpdated` 이벤트로 스트리밍되며 모델이 읽는 결과에는 들어가지 않는다. 고정 폴백을 켜면 이후 실행이 실패하는 기본 모델 시도에 비용을 쓰지 않고, `retry_primary_after`로 기본 모델 재시도 시점을 정한다(기본 꺼짐).",
+    "써보기": "knowledge.ingest(url=..., max_pages=25, instructions=...)\nFallbackConfig(sticky=True)",
+    "세부": {
+      "핵심 변경점": "웹사이트 지식 수집(`knowledge.ingest`/`aingest`, 타입 리포트 반환), KnowledgeManagementTools로 에이전트도 같은 수집 사용, AgentOS 단일 웹페이지 갱신, `report_tool_progress(status, message, data)`와 `ToolExecution.progress`, MCP 작업 상태를 `ToolExecution.mcp_task`로 보고, 고정 폴백 모델(Agent·Team), AgentOS MCP 서버 `run_workflow`의 일시정지 elicitation·MCP 작업 지원",
+      "제약·가격": "고정 폴백은 기본 꺼짐",
+      "호환·요구사항": "Python, PyPI `agno` 3.3.7. `Knowledge(db=...)`가 권장 방식(`contents_db`·`content_db`도 동작, 충돌 시 `ValueError`). 수정: 거부된 승인 후 도구 실행 차단, Gemini가 모든 system·developer 메시지를 `system_instruction`에 합침, `chonkie` 2 미만 고정"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.35.1 — SDK 기본 Ask Permissions·Auto 일상 작업 확인 생략",
+    "제공자": "Alibaba(Qwen)",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2026-12-31",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (npm 2026-12-31 01:55 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.35.1"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/d8f1df5a51103eab39542c2b899553ce9d44abc31ebcca4d6de1951ac1e7ba25/QwenLM/qwen-code/releases/tag/v0.35.1",
+    "한줄정리": "Qwen Code 0.35.1은 TypeScript·Python SDK의 stream-JSON 세션을 기본 Ask Permissions로 시작하게 바꾸고, Auto 모드가 일상적인 로컬 읽기·검색·읽기 전용 셸 명령에는 확인을 건너뛰게 한 릴리스다.",
+    "왜중요": "SDK로 띄운 세션이 승인 모드를 지정하지 않으면 Auto로 시작하던 것이 Ask Permissions로 바뀌어, 승인이 필요한 호출이 호스트로 넘어간다(Auto는 `--approval-mode`나 `tools.approvalMode`로 명시). 원샷 실행은 시작한 백그라운드 셸 명령을 명령당 최대 10분까지 기다리고 종료를 모델에 알린다. Linux에서 Bubblewrap으로 격리하는 opt-in 읽기 전용 실행 정책, Mod가 무엇을 지원하는지 보고하는 `qwen extensions validate <path>`도 들어갔다.",
+    "써보기": "npm install -g @qwen-code/qwen-code@latest\nqwen extensions validate <path>",
+    "세부": {
+      "핵심 변경점": "SDK stream-JSON 세션 기본 Ask Permissions(#23178), Auto가 일상 로컬 읽기·검색·목록·이미지 자르기·스크래치 디렉터리 편집·인식된 읽기 전용 셸 명령에 프롬프트·분류기 호출 생략(#23210), 원샷 실행이 백그라운드 셸 명령을 명령당 최대 10분 대기(#23198), Linux Bubblewrap 격리 opt-in 읽기 전용 파일시스템 정책(#23364), Mod 기능 보고 명령(#23187), Swarm 워커 생성 시 웜 컨텍스트 포크·옵트인 KV 캐시 워밍(#23391), 로컬 데몬의 Alibaba Cloud OSS 암호화 백업 예약(#22816), Web Shell 저장 워크플로 미리보기(#23172)",
+      "제약·가격": "Swarm KV 캐시 워밍은 `experimental.swarmKvCacheWarming`으로 켜야 함(기본 꺼짐). 릴리스 노트 기준 알려진 호환성 깨짐 없음",
+      "호환·요구사항": "npm @qwen-code/qwen-code 0.35.1. 읽기 전용 실행 정책은 Linux(Bubblewrap)"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Antigravity CLI 1.6.7 — 대화 정리 필터·`/swarm` 모델 전환 변경",
+    "제공자": "Google",
+    "출처": "GitHub google-antigravity/antigravity-cli",
+    "날짜": "2026-12-31",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (CHANGELOG 커밋 2026-12-31 03:16 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7",
+    "관련링크": [
+      {
+        "라벨": "CHANGELOG",
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/53cadf369702e71746fe2bbeca8a56cf16b20e1b313951f5abf4fd304630c5e2/google-antigravity/antigravity-cli/releases/tag/1.6.7",
+    "한줄정리": "Antigravity CLI 1.6.7은 `agy conversations clean`에 숨은 대화·특정 에이전트 대화를 지우는 `--hidden`·`--agent` 필터를 추가하고, `/swarm`이 쿼터 소진 시 멤버에게 모델을 알아서 바꾸라고 지시하지 않도록 바꾼 릴리스다.",
+    "왜중요": "워크플로 워커처럼 목록에 안 보이는 대화나 특정 에이전트 대화를 서브에이전트까지 한 번에 정리할 수 있고, 필터 기반 정리는 기본으로 최근 10분 안에 수정된 대화를 건너뛴다. `/swarm` 멤버는 사용자가 요청하거나 작업 스킬이 명시할 때만 모델을 바꾸고 그 외에는 소진된 모델을 보고하고 기다려, 다른 쿼터 풀을 소모하던 문제를 막는다. Vim Insert 모드에서 프롬프트를 받는 슬래시 명령의 `Enter`가 바로 제출 대신 줄바꿈으로 바뀌는 등 동작 변경과 다수 버그 수정이 함께 들어갔다.",
+    "세부": {
+      "핵심 변경점": "`agy conversations clean`에 `--hidden`·`--agent` 필터(`--older-than`·`--keep-recent`·`--min-size`와 조합, 고정·별표 대화 제외), 필터 기반 정리의 기본 10분 유휴 창, `/swarm` 자동 저쿼터 경고·자율 모델 전환 지시 제거, `swarm` 도구 `models` 목록을 모델 선택기 순서로, 도구 승인 프롬프트가 제어·이스케이프 문자를 보이는 형태로 표시하고 `Ctrl+G`가 읽기 전용 Expanded Command Viewer를 엶",
+      "제약·가격": "`/swarm` 모델 전환 제한은 프롬프트 기반이며 강제 차단이 아님(원문)",
+      "호환·요구사항": "수정: Auto 모드 작업공간 파일 쓰기 권한 판정, 대화 삭제 시 심볼릭 링크·Windows 정션 따라가던 워크트리 정리, Windows `Ctrl+V` 일반 텍스트 붙여넣기, `keybindings.json` UTF-8 BOM 로드 등"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "신규출시",
+    "제목": "Picgrep — 에이전트용 로컬 이미지 grep(객체 수·OCR·CLIP)",
+    "제공자": "커뮤니티(sunmodza)",
+    "출처": "GitHub sunmodza/picgrep",
+    "날짜": "2026-12-31",
+    "날짜근거": "주목일",
+    "신호": "HN 159pt (Show HN, 2026-12-31)",
+    "하이라이트": false,
+    "링크": "https://github.com/sunmodza/picgrep",
+    "관련링크": [
+      {
+        "라벨": "MCP 레지스트리",
+        "url": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.sunmodza/picgrep"
+      }
+    ],
+    "이미지": "https://repository-images.githubusercontent.com/1517050653/547f5aa0-e49e-4e75-9cff-2d7275c06b06",
+    "한줄정리": "`cat{2} on sofa -dog`처럼 객체 개수·위치·제외·OCR 정규식·CLIP 질의로 로컬 이미지 폴더를 검색하는 Rust CLI로, 코딩 에이전트용 스킬과 MCP 서버를 함께 제공한다.",
+    "왜중요": "에이전트가 스크린샷·UI 비교·사진 데이터셋을 볼 때 이미지를 하나씩 비전 모델에 넣는 대신 로컬에서 걸러 파일 경로·JSON이나 라벨 붙은 컨택트 시트 한 장으로 돌려받게 해 토큰을 줄인다. README의 자체 벤치마크(AgenticBench-V1, 모델·조건·과제당 1회 실행)에서 picgrep 스킬을 쓴 에이전트가 평균 F1 0.953, 총 토큰 1.61M(3.2× 절감)을 기록했다고 한다. 100% 로컬·오프라인·읽기 전용이며, MCP 서버는 9개 도구를 stdio로 노출한다.",
+    "써보기": "curl -fsSL https://sunmodza.github.io/picgrep/install.sh | sh\npicgrep -r \"cat{2} on sofa -dog\" ./photos\nnpx skills add sunmodza/picgrep\n/plugin install picgrep --marketplace sunmodza/picgrep",
+    "세부": {
+      "핵심 변경점": "객체 개수(`cat{2}`)·위치(`on`, `left-of`, `@top`)·제외(`-dog`)·OCR 정규식(`text:/INV-\\d+/`)·CLIP(`clip:\"...\"`)·유사 이미지(`--similar`)·컨택트 시트(`--contact-sheet`), 에이전트 스킬(Claude Code·Codex·Gemini CLI·Pi 등), MCP 서버(`picgrep mcp`, 공식 MCP 레지스트리 `io.github.sunmodza/picgrep`)",
+      "제약·가격": "MIT 라이선스. 벤치마크는 작성자 자체 측정(45회 시행)",
+      "호환·요구사항": "macOS·Linux·Windows, ONNX Runtime 번들. Homebrew·Scoop·Cargo·Docker 설치 지원. 오프라인 샌드박스는 `picgrep setup --with-clip`으로 모델 미리 받기"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "tgk Claude Code 플러그인 — 터미널 안에 차트·웹 미리보기 렌더링",
+    "제공자": "커뮤니티(terminal-graphics)",
+    "출처": "GitHub terminal-graphics/tgk-claude",
+    "날짜": "2026-12-31",
+    "날짜근거": "주목일",
+    "신호": "HN 207pt (Terminal Graphics Kit), GeekNews 게재",
+    "하이라이트": false,
+    "링크": "https://github.com/terminal-graphics/tgk-claude",
+    "관련링크": [
+      {
+        "라벨": "공식 사이트",
+        "url": "https://www.tgk.dev/"
+      },
+      {
+        "라벨": "tgk 레포",
+        "url": "https://github.com/terminal-graphics/tgk"
+      }
+    ],
+    "이미지": "https://www.tgk.dev/og.png",
+    "한줄정리": "터미널로 픽셀을 직접 스트리밍하는 Terminal Graphics Kit(tgk)를 이용해 Claude Code가 대화 안에 차트·다이어그램·이미지·라이브 웹 페이지 미리보기를 그리게 하는 플러그인이다.",
+    "왜중요": "\"Benchmark the three parsers and chart the results.\" 같은 요청에 Claude가 Apache ECharts 차트, SVG 다이어그램, 로컬 개발 서버 미리보기를 터미널 안에 띄우고, JSON Lines 파일의 지표를 실시간으로 갱신할 수도 있다. 로컬과 SSH·tmux에서 동작하며, 플러그인 외에 이미지·차트·웹 페이지를 셸에서 여는 CLI와 Rust 라이브러리도 함께 공개돼 있다.",
+    "써보기": "/plugin install tgk --marketplace terminal-graphics/tgk-claude\nbrew install --cask terminal-graphics/tap/tgk",
+    "세부": {
+      "핵심 변경점": "Claude Code 플러그인(차트·웹 미리보기·SVG·이미지·애니메이션, `/tgk`로 직접 파일·URL 표시), CLI `tg`, Rust 라이브러리(웹·wgpu 렌더러)",
+      "제약·가격": "그래픽 지원 터미널 필요(Ghostty, kitty, iTerm2, Rex, cmux, Herdr)",
+      "호환·요구사항": "Claude Code 2.1.339 이상, macOS(Apple silicon, macOS 15+) 또는 Linux(x86-64). 그 외 플랫폼은 `tg`를 소스에서 빌드"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "RII — 바뀐 사실을 옛 값으로 답하는 문제를 학습 없이 완화",
+    "제공자": "커뮤니티(AryaFayyazi/RII)",
+    "출처": "arXiv cs.CL",
+    "날짜": "2026-12-31",
+    "날짜근거": "공개일",
+    "신호": "arXiv 2612.48018 · 코드 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.48018",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/AryaFayyazi/RII"
+      }
+    ],
+    "한줄정리": "텍스트 안에서 여러 번 갱신된 사실에 모델이 옛 값을 답하는 '순행 간섭'을, 추가 학습·라벨 없이 어텐션을 조정해 줄이는 retrieval-induced inhibition(RII) 기법.",
+    "왜중요": "같은 키가 자주 바뀔수록 모델이 낡은 값을 내놓고 프롬프팅으로는 거의 개선되지 않는다. RII는 이전 등장 직후를 되돌아보는 어텐션 헤드가 본 위치를 기록해 이후 그곳으로 가는 어텐션을 낮춘다. 리스트의 모든 키를 24번 갱신한 조건에서 Qwen2.5-7B 정확도가 0.017→0.733, Qwen2.5-72B가 0.457→0.664로 올랐고, 수정된 사실 질문에서 14개 모델 중 10개가 최대 0.48 개선됐다.",
+    "세부": {
+      "핵심 변경점": "학습된 모델의 어텐션만 바꾸는 training-free 방식. 기존 공개된 training-free 방법보다 높은 개선, 다른 벤치마크·패러프레이즈 갱신에도 효과",
+      "제약·가격": "변경된 사실과 비슷한 유효한 사실이 억제되는 비용이 있음. 라벨 없이 현재 값까지 억제될 모델을 경고하는 점검 제공",
+      "호환·요구사항": "어텐션에 접근 가능한 오픈 가중치 모델 대상(Qwen2.5 등 14개 모델 평가)"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Performance Prompts — Brendan Gregg의 성능 최적화 프롬프트",
+    "제공자": "커뮤니티(Brendan Gregg)",
+    "출처": "Brendan Gregg 블로그",
+    "날짜": "2026-12-31",
+    "날짜근거": "주목일",
+    "신호": "HN 187pt (글 발행 12-29)",
+    "하이라이트": false,
+    "링크": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+    "관련링크": [
+      {
+        "라벨": "슬라이드",
+        "url": "https://www.brendangregg.com/Slides/SREcon2026EU_PerformancePrompts.pdf"
+      }
+    ],
+    "한줄정리": "Brendan Gregg가 프로덕션에서 쓰는 CPU 프로파일 기반 최적화 프롬프트와, 결과 표에서 번호로 수정을 지시하는 작업 흐름을 정리한 글.",
+    "왜중요": "연속 프로파일러에서 최근 1시간 CPU 프로파일을 모아 최적화 후보 10개를 예상 속도 향상·트레이드오프 열이 있는 번호 표로 먼저 뽑게 하고, 코드는 아직 쓰지 않게 한다. 동료가 이미 작업 중이거나 막 고친 항목은 제외하라는 조건을 넣은 이유(배포 전 수정을 다시 찾아냄)도 설명한다. 이후 \"fix 2, 3, and 7 the usual way\"처럼 번호로 지시해 카나리·스테이징·통계 테스트와 PR까지 이어가며, AI 분석기는 수백 개 성능 퍼즐로 '채점'해야 한다고 강조한다.",
+    "써보기": "Collect a CPU profile for <app> from <continuous profiler> for the last hour and find 10 areas that can be optimized. Don't write code yet, produce an enumerated table of optimizations and the expected speed up based on the CPU profile, sorted by speed up, and include a column for trade-offs/downsides. Search <internally> and don't include proposals if someone else is working on them or recently pushed a fix. Use subagents.",
+    "세부": {
+      "핵심 변경점": "분석(표)과 수정(번호 지정)을 분리한 2단계 프롬프트. 동료들이 만든 24x7 회귀 탐지·수정 제안 시스템(Performance Factory)도 언급, 사람 승인은 유지",
+      "제약·가격": "프롬프트의 <app>·<continuous profiler>·<internally>는 각 조직 환경에 맞게 채워야 함",
+      "호환·요구사항": "연속 프로파일러와 서브에이전트를 쓸 수 있는 코딩 에이전트. SREcon EU 2026·Linux Plumbers 2026 발표 영상 함께 공개"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "SQLAct — 웹 에이전트의 행동 공간을 SQL 하나로",
+    "제공자": "커뮤니티(Liu-rj/SQLAct)",
+    "출처": "arXiv cs.AI",
+    "날짜": "2026-12-31",
+    "날짜근거": "공개일",
+    "신호": "arXiv 2612.47759 · 코드 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.47759",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/Liu-rj/SQLAct"
+      }
+    ],
+    "한줄정리": "웹사이트를 '가상 웹 테이블'로 모델링해 에이전트가 SQL 문 하나만으로 사이트 작업을 수행하게 하는 웹 에이전트 패러다임.",
+    "왜중요": "많은 웹사이트가 DB 기반이라 작업을 SQL로 표현할 수 있다는 착안이다. 빌더 에이전트가 사이트당 한 번 테이블 스펙을 자동 생성하고, 실행 시 웹 SQL 엔진이 predicate pushdown·order pushdown·incremental replay 최적화로 라이브 사이트에서 SQL을 실행한다. WebArena·WebChoreArena 1,344개 작업에서 5개 LLM 모두 최고 성공률을 냈고, 최강 기준선보다 성공률 최대 5.2%p 높으면서 2.5~3배 빠르고 비용은 최소 1/5 수준이었다.",
+    "세부": {
+      "핵심 변경점": "UI 조작·코드·사이트 전용 툴 대신 SQL을 유일한 행동으로 사용. 테이블 스펙이 SQL 연산을 사이트 동작에 바인딩",
+      "제약·가격": "벤치마크(WebArena·WebChoreArena) 기준 결과. 사이트마다 빌더 에이전트로 테이블 스펙 생성 필요",
+      "호환·요구사항": "5개 LLM으로 평가. 소스 코드 GitHub 공개"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "M4 Mac 로컬 추론 — Splash+Qwen3.6-35B-A3B로 70~80 tok/s",
+    "제공자": "커뮤니티(Nightwatch Cybersecurity)",
+    "출처": "Nightwatch Cybersecurity 블로그",
+    "날짜": "2026-12-31",
+    "날짜근거": "발행일",
+    "신호": "HN 142pt",
+    "하이라이트": false,
+    "링크": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+    "관련링크": [],
+    "한줄정리": "일반 M4 Mac에서 Splash 데스크톱과 Qwen3.6-35B-A3B(Q2), Pi 하니스로 코딩 보조용 로컬 추론을 구성한 실측 기록.",
+    "왜중요": "Mac Mini(M4, 24GB)에서 평균 70~80 tokens/s, 시스템 메모리 13~15GB를 썼고, MacBook Air(M4, 16GB)에서는 약 25 tokens/s·8GB였다. 함수 구현·간단한 리팩터링 같은 작은 작업에는 쓸 만하지만 프런티어 구독을 대체하지는 않는다는 결론이다. 하루 디스크 쓰기가 10~20GB라는 점, LM Studio에서는 Classic 앱에서만 Splash 엔진이 동작했다는 점도 함께 적었다.",
+    "써보기": "LM Studio Classic > Settings > Runtime: Splash (Metal) 설치\nModel Search: unsloth/Qwen3.6-35B-A3B-MTP-GGUF (Q2_K_XL)\nModel Search: incoai/Qwen3.6-35B-A3B-DFlash2 (드래프트 모델)\nLibrary > 모델 설정 > Load 탭 > Engine override: Splash, 디코딩에서 드래프트 모델 선택",
+    "세부": {
+      "핵심 변경점": "Splash(Inco, 오픈소스, Qwen 최적화) GUI에서 모델 다운로드 후 시작, 드롭다운으로 Pi 등 코딩 에이전트 연동. Splash에서 Pi를 한 번 실행하면 다른 터미널의 Pi도 자동 연결",
+      "제약·가격": "세션 1~2개일 때 쾌적. Air는 컨텍스트 창이 작고 다소 느림. LM Studio Bionic에서는 Splash 사용에 실패",
+      "호환·요구사항": "M4 Mac 16~24GB RAM. Splash는 GitHub 릴리스 DMG 또는 Homebrew로 설치"
+    },
+    "수집일": "2027-01-01"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
     "제목": "Xing4.1-Flash — Ascend로 학습한 285B(활성 17B) 에이전트 코딩 모델",
     "제공자": "China Telecom (XingChen AGI Lab)",
     "출처": "Hugging Face XingChen-AGI/Xing4.1-Flash",
