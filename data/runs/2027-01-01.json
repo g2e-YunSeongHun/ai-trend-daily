@@ -1,0 +1,639 @@
+{
+ "target": "2027-01-01",
+ "run_at": "2027-01-02T03:40+09:00",
+ "sources_checked": [
+  {
+   "section": "모델·API",
+   "source": "anthropic.com/news",
+   "latest_seen": "2026-12-21",
+   "note": "상단 'January 1, 2027'은 페이지 날짜 표시. 최신 뉴스는 12-21(Opus 5.6·Sonnet 5.6 등), research 탭 12-23. TARGET 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "platform.claude.com 릴리스 노트(overview·api)·model-deprecations",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음. 1/1 발효 항목 없음(다음 일정 2027-01-22 Opus 4.5 retire)"
+  },
+  {
+   "section": "모델·API",
+   "source": "openai.com/news/rss.xml",
+   "latest_seen": "2026-12-23",
+   "note": "12-24 이후 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "developers.openai.com/api/docs/changelog·deprecations",
+   "latest_seen": "2026-12-21",
+   "note": "신규 없음. 1/1 발효 deprecation 없음(다음 2027-01-06 tts-1 등)"
+  },
+  {
+   "section": "모델·API",
+   "source": "blog.google/technology/ai RSS",
+   "latest_seen": "2026-12-29",
+   "note": "TARGET 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "deepmind.google/blog/rss.xml",
+   "latest_seen": "2026-12-27",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.google.dev/gemini-api/docs/changelog·deprecations·pricing (+whats-new-gemini-3.8)",
+   "latest_seen": "2026-12-22",
+   "note": "changelog 신규 없음. pricing 페이지에서 gemini-3.8-flash·gemini-3.6-flash·3.8 TTS 2종·Robotics ER 2 Preview 2종의 'starting January 1, 2027' 표준가(2배) 발효 확인. whats-new-gemini-3.8에 'introductory pricing through December 31, 2026, with standard pricing taking effect January 1, 2027' 명시. deprecations에 1/1 종료 모델 없음(다음 1/15 base_environment, 1/30 TTS preview)"
+  },
+  {
+   "section": "모델·API",
+   "source": "ai.meta.com/blog·research.meta.ai/blog",
+   "latest_seen": "2026-12-18",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "mistral.ai/news·docs.mistral.ai 릴리스 노트",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음. 1/1 발효 항목 없음(예고: 1/6·1/15 enforcement, 1월 중 커넥터 workspace scoping)"
+  },
+  {
+   "section": "모델·API",
+   "source": "huggingface.co/blog/feed.xml",
+   "latest_seen": "2026-12-31",
+   "note": "12-31 'Agentic Resource Discovery 1.0 and Banyan' 1건 새로 보임(날짜 범위 밖). TARGET 글 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "HF 트렌딩(300건)·주요 조직 40곳 신규 모델 API",
+   "latest_seen": "2027-01-01",
+   "note": "KST 01-01 생성은 kuln4/berrah(12-31 16:30Z), m3at/LFM2.5-350M-Tiny-Image-Exp(12-31 23:51Z) 2건. riverai-org/River-1-Base(12-31 02:52Z 생성, 좋아요 351) 확인. 조직 중 TARGET 신규 없음(Qwen·moonshotai는 429 후 재시도로 확인)"
+  },
+  {
+   "section": "모델·API",
+   "source": "docs.x.ai/developers/release-notes(→docs.grok.com)·models",
+   "latest_seen": "2026-12-31",
+   "note": "릴리스 노트 본문은 12월 'Ramp limits'뿐(dateModified 12-31). models 페이지에 grok-5-beta 등재 확인"
+  },
+  {
+   "section": "모델·API",
+   "source": "spacexsi.com/news/grok-5",
+   "latest_seen": "2026-12-31",
+   "note": "Grok 5 발표(datePublished 2026-12-31, HN 게시 12-31 20:43Z = KST 01-01 05:43)"
+  },
+  {
+   "section": "모델·API",
+   "source": "api-docs.deepseek.com/updates",
+   "latest_seen": "2026-12-25",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "kimi.com/blog",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "모델·API",
+   "source": "HN Algolia (2027-01-01 00:00Z~18:08Z, points>50; 보조로 12-31 15:00Z~24:00Z)",
+   "latest_seen": "2027-01-01",
+   "note": "01-01 창 25건 중 모델 관련: TRELLIS.3(94pt), 저가 모델 코딩 비교 리포트(66pt). 12-31 15Z~24Z 창(KST 01-01)에서 Grok 5(1177pt)·River-1-Base(1018pt)·Simon Willison 글(119pt) 발견"
+  },
+  {
+   "section": "모델·API",
+   "source": "GeekNews RSS (news.hada.io/rss/news)",
+   "latest_seen": "2027-01-02",
+   "note": "최신 20건(KST 01-01 16:01~01-02 02:39) 중 모델·API 관련 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @anthropic-ai/claude-code·code.claude.com/docs/en/changelog·git ls-remote anthropics/claude-code",
+   "latest_seen": "2026-12-24",
+   "note": "2.1.358(12-24) 이후 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @anthropic-ai/claude-agent-sdk·PyPI claude-agent-sdk",
+   "latest_seen": "2026-12-24",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @openai/codex·@openai/codex-sdk·developers.openai.com/codex/changelog·git ls-remote openai/codex",
+   "latest_seen": "2026-12-28",
+   "note": "체인지로그 최신 12-23, 0.181.0-alpha.34까지 알파만"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "cursor.com/changelog",
+   "latest_seen": "2026-12-07",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @google/gemini-cli·git ls-remote google-gemini/gemini-cli",
+   "latest_seen": "2027-01-01",
+   "note": "0.76.0-nightly.20270101 나이틀리만, stable 0.74.1"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "github.blog/changelog/feed/·npm @github/copilot·git ls-remote github/copilot-cli",
+   "latest_seen": "2027-01-01",
+   "note": "체인지로그 최신 12-26, npm 1.0.130-21~-23 프리릴리스만"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm @qwen-code/qwen-code·GitHub 릴리스 페이지(extract.py 웹)·git ls-remote QwenLM/qwen-code",
+   "latest_seen": "2027-01-01",
+   "note": "0.36.0 (GitHub 07:03 UTC, npm 07:18 UTC)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "opencode.ai/changelog·npm opencode-ai",
+   "latest_seen": "2026-12-29",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "git ls-remote google-antigravity/antigravity-cli",
+   "latest_seen": "2026-12-31",
+   "note": "1.6.7 이후 태그 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "docs.devin.ai/desktop/changelog (Windsurf)",
+   "latest_seen": "2026-12-25",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "zed.dev/releases/stable·git 태그 zed-industries/zed",
+   "latest_seen": "2026-12-23",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "code.visualstudio.com/updates",
+   "latest_seen": "2026-12-15",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "npm cline·@kilocode/cli, git 태그 cline/cline·Kilo-Org/kilocode·RooCodeInc/Roo-Code",
+   "latest_seen": "2026-12-23",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI aider-chat",
+   "latest_seen": "2026-02-12",
+   "note": "비활성"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI openai-agents·npm @openai/agents",
+   "latest_seen": "2026-12-24",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI langgraph·langchain·langchain-core·deepagents, npm @langchain/*",
+   "latest_seen": "2026-12-29",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI google-adk·crewai·pydantic-ai·smolagents·llama-index·dspy·agent-framework·haystack-ai, npm @google/adk·@mastra/core",
+   "latest_seen": "2027-01-01",
+   "note": "crewai·haystack 개발판(dev)만"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI agno·strands-agents·litellm·langfuse·langsmith·opik·arize-phoenix, npm ai",
+   "latest_seen": "2026-12-31",
+   "note": "TARGET 정식 릴리스 없음(litellm 1.117.0rc1만)"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "PyPI mistral-vibe·npm droid·@factory/cli·docs.factory.com 릴리스 노트",
+   "latest_seen": "2026-12-31",
+   "note": "신규 없음"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "git 태그 charmbracelet/crush·OpenHands/OpenHands·block/goose·MoonshotAI/kimi-cli, npm @charmland/crush·@sourcegraph/amp·@augmentcode/auggie·@mariozechner/pi-coding-agent",
+   "latest_seen": "2027-01-01",
+   "note": "OpenHands v1.60.1 버그수정만, Amp 나이틀리만"
+  },
+  {
+   "section": "도구·에이전트",
+   "source": "HN Algolia (2026-12-31 15:00Z~2027-01-01 18:10Z, points>50)",
+   "latest_seen": "2027-01-01",
+   "note": "도구 릴리스 없음"
+  },
+  {
+   "section": "공통",
+   "source": "GeekNews RSS (최신 20건, 01-01 16:01~01-02 02:39 KST)",
+   "latest_seen": "2027-01-02",
+   "note": "Show GN AI Heatmap·DeskPing 등 확인, 포함 대상 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "registry.modelcontextprotocol.io (updated_since=2027-01-01T00:00:00Z, 2,776건·이름 1,861개)",
+   "latest_seen": "2027-01-01",
+   "note": "주요 벤더 네임스페이스로 거름: com.wix/symphony 1.0.0(신규), io.github.google/three-live 2.3.0, UpstageAI 서버 패치 3종"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "npm @modelcontextprotocol/sdk·PyPI mcp·fastmcp·mcp-server-fetch",
+   "latest_seen": "2026-12-28",
+   "note": "01-01 릴리스 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "npm 주요 벤더 MCP 패키지 25종",
+   "latest_seen": "2027-01-01",
+   "note": "mcp-remote 0.21.3·0.21.4(버그 수정), three-live 2.3.0뿐"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "modelcontextprotocol/servers·modelcontextprotocol/modelcontextprotocol (익명 git)",
+   "latest_seen": "2026-12-28",
+   "note": "신규 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "anthropics/skills·anthropics/claude-plugins-official (익명 clone)",
+   "latest_seen": "2026-12-22",
+   "note": "신규 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "blog.modelcontextprotocol.io (index.xml)",
+   "latest_seen": "2026-12-17",
+   "note": "새 글 없음"
+  },
+  {
+   "section": "스킬·MCP",
+   "source": "Cloudflare changelog RSS·vercel.com/atom",
+   "latest_seen": "2026-12-31",
+   "note": "01-01 항목 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "anthropic.com/engineering",
+   "latest_seen": "2026-12-23",
+   "note": "01-01 글 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "developers.googleblog.com/rss",
+   "latest_seen": "2026-12-22",
+   "note": "새 글 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "simonwillison.net/atom/everything",
+   "latest_seen": "2027-01-01",
+   "note": "최신 글은 미국 현지 12-31"
+  },
+  {
+   "section": "기법·연구",
+   "source": "latent.space·interconnects.ai·oneusefulthing.org·pragmaticengineer 피드",
+   "latest_seen": "2027-01-01",
+   "note": "latent.space 최신은 미국 현지 12-31 동향 요약·연말 회고(제외), 나머지 신규 없음"
+  },
+  {
+   "section": "기법·연구",
+   "source": "HN Algolia (2027-01-01 00:00Z~18:05Z, points>50)",
+   "latest_seen": "2027-01-01",
+   "note": "25건 검토, pathguided 1건 포함"
+  },
+  {
+   "section": "기법·연구",
+   "source": "arXiv cs.CL·cs.AI /list/new",
+   "latest_seen": "2027-01-01",
+   "note": "1월 1일(금) 신규 목록 공지 있음. 코드 링크 있는 45건 중 8건 검토, 2건 포함"
+  }
+ ],
+ "unavailable": [
+  {
+   "source": "x.ai/news",
+   "reason": "403 — docs.x.ai(docs.grok.com) 문서와 spacexsi.com 발표로 대체"
+  },
+  {
+   "source": "docs.z.ai·qwen.ai 릴리스 페이지",
+   "reason": "JS 렌더링 — HF zai-org·Qwen 조직 API로 대체(신규 없음)"
+  },
+  {
+   "source": "GitHub API(gh api·api.github.com)",
+   "reason": "클라우드 GitHub 제한 — TRELLIS.3은 익명 git clone으로 커밋 날짜 확인"
+  },
+  {
+   "source": "GeekNews KST 01-01 00:00~16:00 게시분",
+   "reason": "RSS가 최신 20건만 제공"
+  },
+  {
+   "source": "gh api·api.github.com·gh search repos·github.com ★ 수",
+   "reason": "클라우드 GitHub 제한 — npm·PyPI·익명 git·공식 체인지로그·MCP 레지스트리로 대체. 릴리스 HTML은 extract.py 웹 폴백"
+  },
+  {
+   "source": "reddit.com r/ClaudeAI·r/mcp·r/LocalLLaMA·r/MachineLearning top.rss",
+   "reason": "20초 간격 3회 재시도 모두 404/429"
+  },
+  {
+   "source": "smithery.ai·glama.ai·mcp.so·awesome-mcp-servers",
+   "reason": "미확인"
+  },
+  {
+   "source": "MCP 레지스트리 01-01 게시 이름 1,861개 전수 판별",
+   "reason": "주요 벤더 네임스페이스·레포 조직 필터로만 판별"
+  },
+  {
+   "source": "GeekNews 01-01 00:00~16:00 KST 게시분",
+   "reason": "RSS가 최신 20건만 제공"
+  },
+  {
+   "source": "news.hada.io/topic HTML",
+   "reason": "403 — RSS 본문만 확인"
+  },
+  {
+   "source": "미국 현지 2027-01-01 오후 이후 발표",
+   "reason": "수집 시각 2027-01-01 18:10 UTC(미국 오전)라 이후 게시분 미반영"
+  }
+ ],
+ "candidates": [
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=en#gemini-3.8-flash",
+   "title": "Gemini 3.8 Flash·3.6 Flash 등 유료 API 가격 2배(표준가) 발효",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "발효일 2027-01-01 (pricing 페이지 'starting January 1, 2027', whats-new-gemini-3.8 'standard pricing taking effect January 1, 2027')",
+   "reason": "공지(3.8 Flash GA 09-02·가격표)는 items.json에 없음 → 발효일 1회 게재. 어제 메모의 'Gemini 3.7 Flash 도입가'는 3.7 Flash(10-08 deprecate, 3.8 Flash로 자동 라우팅)의 것이고 현재 가격표상 1/1 변경 대상은 3.8/3.6 Flash·3.8 TTS 2종·Robotics ER 2 Preview 2종. 링크는 12-01 항목(https://ai.google.dev/gemini-api/docs/pricing)과 URL 정규화 충돌을 피하려 ?hl=en#앵커 사용(12-11 caching?hl=en 선례)"
+  },
+  {
+   "url": "https://spacexsi.com/news/grok-5",
+   "title": "Introducing Grok 5",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "발표일 2026-12-31 (datePublished·extract.py 2026-12-31; HN 게시 12-31 20:43Z = KST 2027-01-01 05:43)",
+   "reason": "원문 날짜 12-31(미국 현지)이지만 KST 01-01 새벽 공개·HN 진입으로 전날 회차 수집(12-31 18:05Z) 이후라 누락. 유실 방지 위해 원문 날짜 12-31 그대로 포함"
+  },
+  {
+   "url": "https://river.ai/river-1-base",
+   "title": "Introducing River-1-Base: Open-Weight Pretraining Beyond Frontier Efficiency",
+   "section": "모델·API",
+   "decision": "포함",
+   "date_basis": "공개일 2026-12-31 (article:published_time 2026-12-31; HF riverai-org/River-1-Base createdAt 12-31 02:52Z; HN 12-31 18:35Z = KST 01-01 03:35)",
+   "reason": "원문 날짜 12-31(미국 현지)이지만 KST 01-01 새벽 공개·HN 진입으로 전날 회차 수집(12-31 18:05Z) 이후라 누락. 유실 방지 위해 원문 날짜 12-31 그대로 포함"
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+   "title": "Grok 5 and River-1-Base (Simon Willison)",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-31",
+   "reason": "원문 날짜 12-31(미국 현지)이지만 KST 01-01 새벽 공개·HN 진입으로 전날 회차 수집(12-31 18:05Z) 이후라 누락. 유실 방지 위해 원문 날짜 12-31 그대로 포함"
+  },
+  {
+   "url": "https://microsoft.github.io/TRELLIS.3/",
+   "title": "TRELLIS.3: A Unified 3D Generation Model for the Agent Era",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "arXiv 2612.49085 Submitted 30 Dec 2026, GitHub 첫 커밋 2026-12-30 (HN 01-01 17:06Z 94pt)",
+   "reason": "날짜 범위 밖(12-30) + 가중치 미공개('release of pretrained model weights is subject to approval'), 추론 코드만 공개"
+  },
+  {
+   "url": "https://huggingface.co/kuln4/berrah",
+   "title": "Berrah: Moroccan Darija TTS (VoxCPM2 풀 파인튜닝)",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "HF createdAt 2026-12-31 16:30Z (KST 01-01 01:30)",
+   "reason": "개인 파인튜닝 '첫 작동 버전', 모로코 다리자 전용이라 영향 범위 좁음(HF 좋아요 32)"
+  },
+  {
+   "url": "https://huggingface.co/m3at/LFM2.5-350M-Tiny-Image-Exp",
+   "title": "LFM2.5-350M-Tiny-Image-Exp",
+   "section": "모델·API",
+   "decision": "제외",
+   "date_basis": "HF createdAt 2026-12-31 23:51Z (KST 01-01 08:51)",
+   "reason": "작성자 스스로 '몇 시간짜리 개인 실험, 프로덕션 릴리스 아님'이라 명시(좋아요 29)"
+  },
+  {
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "title": "Agentic Resource Discovery 1.0 and Banyan",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-31 (HF blog feed·extract.py)",
+   "reason": "날짜 범위 밖(12-31) · 모델 섹션 아님 — 전날 회차 HF 블로그 확인(최신 12-21) 이후 게시된 것으로 보여 스킬·MCP 담당 참고"
+  },
+  {
+   "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+   "title": "Qwen Code 0.36.0",
+   "section": "도구·에이전트",
+   "decision": "포함",
+   "date_basis": "릴리스일 2027-01-01 (GitHub 07:03 UTC, npm 07:18 UTC)",
+   "reason": "마이너 릴리스, TUI 재설계·원샷 기본 Ask Permissions 등 체감 변경"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/1.0.0-beta.1",
+   "title": "Qwen Code 1.0.0-beta.1",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm 2027-01-01 05:26 UTC",
+   "reason": "프리릴리스"
+  },
+  {
+   "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.60.1",
+   "title": "OpenHands 1.60.1",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "릴리스일 2027-01-01",
+   "reason": "버그 수정·의존성 갱신만인 패치"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@google/gemini-cli",
+   "title": "Gemini CLI 0.76.0-nightly.20270101",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm 2027-01-01 01:59 UTC",
+   "reason": "나이틀리"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@github/copilot",
+   "title": "Copilot CLI 1.0.130-21~-23",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm 2026-12-31 20:00~2027-01-01 01:01 UTC",
+   "reason": "프리릴리스"
+  },
+  {
+   "url": "https://www.npmjs.com/package/@sourcegraph/amp",
+   "title": "Amp 나이틀리 빌드",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "npm 2027-01-01",
+   "reason": "나이틀리, 노트 없음"
+  },
+  {
+   "url": "https://pypi.org/project/crewai/1.15.56.dev20270101/",
+   "title": "CrewAI 1.15.56.dev20270101",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "PyPI 2027-01-01 06:10 UTC",
+   "reason": "개발판"
+  },
+  {
+   "url": "https://pypi.org/project/haystack-ai/3.7.0.dev20270101002035/",
+   "title": "Haystack 3.7.0.dev",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "PyPI 2027-01-01 00:20 UTC",
+   "reason": "개발판"
+  },
+  {
+   "url": "https://github.com/seunggabi/ai-heatmap",
+   "title": "Show GN: AI Heatmap",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "GeekNews 2027-01-01 22:29 KST, 첫 커밋 2026-02-18",
+   "reason": "날짜 범위 밖(공개 4주 초과)"
+  },
+  {
+   "url": "https://deskpingapp.com",
+   "title": "Show GN: DeskPing",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "GeekNews 2027-01-01 21:48 KST",
+   "reason": "소비자용 비서, 범위 밖·주목 신호 없음"
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/71902",
+   "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+   "section": "도구·에이전트",
+   "decision": "제외",
+   "date_basis": "HN 2027-01-01 956pt",
+   "reason": "릴리스·기능이 아닌 버그 제보·개인정보 이슈"
+  },
+  {
+   "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+   "title": "Chat titles and location data erroneously shared with fraud prevention provider",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "HN 2027-01-01 101pt",
+   "reason": "사고 공지로 기법·도구 아님"
+  },
+  {
+   "url": "https://github.com/wix/symphony-mcp",
+   "title": "Wix Symphony MCP",
+   "section": "스킬·MCP",
+   "decision": "포함",
+   "date_basis": "공개일 2027-01-01 (MCP 레지스트리 com.wix/symphony 1.0.0 17:30Z 첫 버전, 레포 단일 커밋 01-01)",
+   "reason": "주요 서비스 공식 원격 MCP 서버, 레지스트리 등재, README 설치 안내 있음"
+  },
+  {
+   "url": "https://github.com/google/three-live/releases/tag/v2.3.0",
+   "title": "three-live 2.3.0",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "릴리스일 2027-01-01 (npm 15:42Z)",
+   "reason": "XR 기능 중심 마이너 업데이트, MCP 변경 없음, 특정 3D 영역 전용"
+  },
+  {
+   "url": "https://www.npmjs.com/package/mcp-remote",
+   "title": "mcp-remote 0.21.3·0.21.4",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "npm 2027-01-01 01:14Z·02:19Z",
+   "reason": "버그 수정 패치"
+  },
+  {
+   "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.UpstageAI",
+   "title": "UpstageAI 한국 세무·보고서 MCP 서버 버전 업",
+   "section": "스킬·MCP",
+   "decision": "제외",
+   "date_basis": "레지스트리 게시 2027-01-01",
+   "reason": "기존 서버 버전 업, 지역 전용, 변경 내역 미확인"
+  },
+  {
+   "url": "https://pathguided.com/reports/workhorses",
+   "title": "Workhorses — 저가 모델 3종이 28개 코딩 과제에서 Opus 5.5 상회",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "주목일 2027-01-01 (발행 2026-12-21, HN 01-01 02:27Z 66pt 첫 프론트 진입)",
+   "reason": "공개 4주 이내, 구체적 수치·재현 도구 공개"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.50412",
+   "title": "ClawDojo",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "공개일 2027-01-01 (arXiv 01-01 신규 목록, 제출 12-31)",
+   "reason": "코드 공개, README 설치·실행 명령 있음"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.50941",
+   "title": "Verifier² — 에이전트 벤치마크 15종 감사",
+   "section": "기법·연구",
+   "decision": "포함",
+   "date_basis": "공개일 2027-01-01 (arXiv 01-01 신규 목록, 제출 12-31)",
+   "reason": "벤치마크 제작자용 점검 5가지 등 실무 시사점. extract.py가 블로그 날짜를 12-11로 잡은 것은 각주 문구 오탐(블로그가 arXiv 번호 인용)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.50885",
+   "title": "Mentioned Is Not Requested: JARVIS Action Gate",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2027-01-01",
+   "reason": "특정 Windows 어시스턴트 전용"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.50633",
+   "title": "EasyMem",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2027-01-01",
+   "reason": "벤치마크 수치 중심, 실무 적용 우선순위 낮음"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.50938",
+   "title": "LoFaR",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "공개일 2027-01-01",
+   "reason": "추론 스택 수정 필요, 바로 써보기 어려움"
+  },
+  {
+   "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+   "title": "How to be more ambitious",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-10-13",
+   "reason": "날짜 범위 밖(GeekNews 01-01 게재)"
+  },
+  {
+   "url": "https://juliptic.github.io/posts/2026/12/welp/",
+   "title": "Welp, my thesis problem is probably solved now",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2026-12-31",
+   "reason": "날짜 범위 밖 개인 소회 글"
+  },
+  {
+   "url": "https://news.hada.io/topic?id=40136",
+   "title": "다니엘 미슬러 - AGI는 이미 온 것 같다",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "원문 2026-07-09",
+   "reason": "의견 글, 날짜 범위 밖"
+  },
+  {
+   "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+   "title": "What if the bottleneck is software demand, not supply?",
+   "section": "기법·연구",
+   "decision": "제외",
+   "date_basis": "발행일 2027-01-01",
+   "reason": "의견 글"
+  }
+ ],
+ "verification": "포함 8건 extract.py로 원문·날짜 확인(Qwen Code는 GitHub 릴리스 페이지 웹 폴백+npm time, Wix는 MCP 레지스트리·README). 요약의 수치·명령은 원문·README 텍스트와 문자열 대조. Gemini 항목의 '2.5 Pro 요청 3.8 Flash 요금 과금' 문구는 원문에 없어 라우팅 사실만 남김. Grok 5·River-1-Base는 원문 날짜 12-31로 기록"
+}

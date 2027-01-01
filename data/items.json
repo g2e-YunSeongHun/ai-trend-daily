@@ -1,6 +1,243 @@
 [
   {
     "섹션": "모델·API",
+    "태그": "업데이트",
+    "제목": "Gemini 3.8·3.6 Flash API 가격 2배 — 1월 1일 표준가 적용",
+    "제공자": "Google",
+    "출처": "Gemini API 가격 페이지",
+    "날짜": "2027-01-01",
+    "날짜근거": "발효일",
+    "신호": "공식 가격표 (3.8 Flash 출시 때 예고)",
+    "하이라이트": true,
+    "링크": "https://ai.google.dev/gemini-api/docs/pricing?hl=en#gemini-3.8-flash",
+    "관련링크": [
+      {
+        "라벨": "Gemini 3.8 Flash 가이드(도입가 안내)",
+        "url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8"
+      },
+      {
+        "라벨": "릴리스 노트",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog"
+      }
+    ],
+    "한줄정리": "`gemini-3.8-flash`와 `gemini-3.6-flash`의 유료 티어 가격이 1월 1일부터 입력 $0.75→$1.50, 출력 $3.75→$7.50(1M 토큰당)으로 두 배가 됐다.",
+    "왜중요": "Batch·Flex(입력 $0.375→$0.75, 출력 $1.875→$3.75), Priority(입력 $1.35→$2.70, 출력 $6.75→$13.50), 컨텍스트 캐싱($0.075→$0.15, 저장 $0.50→$1.00/1M 토큰·시간)도 모두 두 배라, 코드와 호출량이 같으면 청구액이 그대로 두 배가 된다. 3.8 Flash는 출시 때부터 '12월 31일까지 도입가, 1월 1일부터 표준가'로 예고돼 있었고, 12월 1일부터 `gemini-2.5-pro` 요청도 3.8 Flash로 자동 라우팅되고 있어 그 호출도 함께 확인할 필요가 있다. `gemini-3.5-flash-lite`($0.30)·`gemini-3.1-flash-lite` 등 Flash-Lite 계열은 변동이 없고 무료 티어는 그대로 무료다.",
+    "세부": {
+      "핵심 변경점": "도입가 종료, 표준가 적용(2027-01-01). 대상: gemini-3.8-flash, gemini-3.6-flash, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-robotics-er-2-preview, gemini-robotics-er-2-streaming-preview.",
+      "제약·가격": "3.8/3.6 Flash Standard 입력 $1.50·출력(사고 토큰 포함) $7.50·캐싱 $0.15/1M, 저장 $1.00/1M 토큰·시간. Batch·Flex 입력 $0.75·출력 $3.75·캐싱 $0.075. Priority 입력 $2.70·출력 $13.50·캐싱 $0.27. 3.8 Flash TTS 입력 $1.00(텍스트)·출력 $18.00(오디오, 10초당 $0.0045), 3.8 Flash-Lite TTS 출력 $12.00(10초당 $0.003). Robotics ER 2 Preview 입력 $2.00·출력 $10.00. Google 검색 그라운딩(월 5,000회 무료 후 1,000회당 $14)은 변동 없음.",
+      "호환·요구사항": "Gemini API 유료 티어. 무료 티어는 계속 무료. 1월 12일부터는 Gemini 4 모델 캐시 쓰기 1.25배 과금이 별도로 시작된다."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "도구·에이전트",
+    "태그": "업데이트",
+    "제목": "Qwen Code 0.36.0 — TUI 재설계·Managed 세션 reasoning effort",
+    "제공자": "Alibaba(Qwen)",
+    "출처": "GitHub QwenLM/qwen-code",
+    "날짜": "2027-01-01",
+    "날짜근거": "릴리스일",
+    "신호": "공식 릴리스 (GitHub 01 Jan 07:03 UTC, npm 2027-01-01 07:18 UTC)",
+    "하이라이트": false,
+    "링크": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+    "관련링크": [
+      {
+        "라벨": "npm",
+        "url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.36.0"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/a6bf0b35613aba76aad3de5027cffe49852297830da5b05017bb81054ea80161/QwenLM/qwen-code/releases/tag/v0.36.0",
+    "한줄정리": "Qwen Code 0.36.0은 CLI TUI의 시각 구조를 다시 짜고, Managed 세션에 reasoning effort 조절을, 외부 Worker에 백그라운드 Shell·Monitor 기본 활성을 넣은 마이너 릴리스다.",
+    "왜중요": "CLI TUI가 Ink·OpenTUI 두 렌더러 모두에서 시각 계층·마우스 휠 조작·시작과 렌더링 속도가 개선됐다. 승인 모드 없이 실행한 원샷은 이제 Ask Permissions로 시작하고, 인식되지 않은 옵션을 쓰거나 워크스페이스 밖 경로를 읽는 읽기 전용 셸 명령도 승인을 요구해 무인 실행의 기본 동작이 보수적으로 바뀌었다. Web Shell의 Reload runtime이 권한·승인 모드·도구·훅·스킬 설정을 기존 ACP 세션에 적용하고, `Shell(npm test)` 같은 권한 규칙이 `cd /path && npm test`에도 적용된다. 릴리스 노트 기준 알려진 호환성 깨짐은 없다.",
+    "써보기": "npm install -g @qwen-code/qwen-code@latest\nqwen serve --open",
+    "세부": {
+      "핵심 변경점": "CLI TUI 시각 계층 재설계·마우스 휠·시작/렌더링 속도 개선(#23235), Managed 세션 reasoning effort 미리보기·전환·thinking 토글(#23490), 외부 Worker 백그라운드 Shell·Monitor 기본 활성(출력 저장·취소·서버 재시작 후 유지, #23420·#23474), 승인 모드 없는 원샷은 Ask Permissions로 시작(#23486), 읽기 전용 셸 명령도 미인식 옵션·워크스페이스 밖 경로면 승인 필요(#23195·#23281), Web Shell Reload runtime이 워크스페이스 설정을 기존 ACP 세션에 적용(#23309), 선행 `cd <현재 디렉터리> &&`를 무시하는 권한 검사(#23485), MCP 무인 이벤트 20회 연속 자동 전달 후 자동 일시정지(#23349), Auto 분류기 연속 실패 시 백오프(#23335), Swarm diff·patch가 끝 슬래시·glob 경로 거부(#23413), 백업 `list --stats`(#23534), 1.x 프리릴리스에서 `--engine=next|legacy` 전환(#23452)",
+      "제약·가격": "릴리스 노트 기준 알려진 호환성 깨짐 없음. LOCAL Clone 관련 기능은 기본 비활성. 1.x 이중 엔진은 프리릴리스(npm next 태그 1.0.0-beta.1)",
+      "호환·요구사항": "npm @qwen-code/qwen-code 0.36.0, Node.js 22+ (README)"
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "스킬·MCP",
+    "태그": "신규출시",
+    "제목": "Wix Symphony MCP — 사업 운영 AI 에이전트 팀을 여러 AI 앱에 연결",
+    "제공자": "Wix",
+    "출처": "GitHub wix/symphony-mcp",
+    "날짜": "2027-01-01",
+    "날짜근거": "공개일",
+    "신호": "MCP 레지스트리 등재(com.wix/symphony 1.0.0)·Wix 공식 레포",
+    "하이라이트": false,
+    "링크": "https://github.com/wix/symphony-mcp",
+    "관련링크": [
+      {
+        "라벨": "서비스",
+        "url": "https://symphony.wix.com"
+      },
+      {
+        "라벨": "설치 안내(llms-install.md)",
+        "url": "https://github.com/wix/symphony-mcp/blob/main/llms-install.md"
+      }
+    ],
+    "이미지": "https://opengraph.githubassets.com/e1e2fb0925f2e046f2daf92c03cb51f94dfcb138dc27b95c11ed591c20c3e7d6/wix/symphony-mcp",
+    "한줄정리": "Wix가 사업 운영을 돕는 AI 에이전트 팀 Symphony를 Claude·ChatGPT·Gemini·Cursor 같은 AI 앱에 붙이는 원격 MCP 서버와 플러그인을 공개했다.",
+    "왜중요": "Wix가 호스팅하는 원격 MCP 서버(`https://symphony.wix.com/agent/mcp`)라서 따로 설치하거나 실행할 것이 없고 API 키도 필요 없다. 브라우저에서 Symphony 계정으로 로그인하면 \"오늘 나를 기다리는 일\", 이번 주 실적, 일정 확인, 마케팅 이메일 초안, 정기 보고 같은 업무를 평소 쓰는 AI 앱에서 말로 맡길 수 있다. 추가는 무료지만 작업에 Symphony 크레딧이 들고(무료 플랜으로 시작 가능), 고객에게 나가거나 게시·삭제·환불되는 작업은 사용자 승인을 기다린다.",
+    "써보기": "# Claude Code\n/plugin marketplace add wix/symphony-mcp\n/plugin install symphony@symphony-mcp\n# Gemini CLI\ngemini extensions install https://github.com/wix/symphony-mcp\n# GitHub Copilot CLI\ncopilot mcp add --transport http symphony \"https://symphony.wix.com/agent/mcp?ref=copilot-cli\"",
+    "세부": {
+      "핵심 변경점": "원격 MCP 서버(Streamable HTTP) 신규 공개. Claude Code·Cursor·Gemini CLI·Antigravity용 플러그인에는 스킬 3개(getting-started, morning-check, start-a-business)가 함께 들어 있다. Claude 커넥터, ChatGPT, VS Code, Kiro, Codex(`~/.codex/config.toml` 후 `codex mcp login symphony`), Goose, Zed, Warp 설정 방법도 README에 있다.",
+      "제약·가격": "추가는 무료, 작업은 Symphony 크레딧을 쓴다(무료 플랜으로 시작 가능, 요금은 symphony.wix.com/s/pricing). AI 앱에서 돈을 보내거나 이체하지 않으며, 고객에게 닿거나 게시·삭제·환불되는 작업은 승인을 받는다.",
+      "호환·요구사항": "Symphony 계정(연결 과정에서 만들 수 있음)과 브라우저 로그인. 레포 파일은 MIT 라이선스, Symphony 서비스는 Wix 이용약관 적용."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Verifier² — 에이전트 벤치마크 15종 채점기 결함 감사",
+    "제공자": "커뮤니티(Gradient Network·Lehigh University)",
+    "출처": "arXiv 2612.50941",
+    "날짜": "2027-01-01",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 논문 + 저자 블로그 (코드·데이터 공개 예정)",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.50941",
+    "관련링크": [
+      {
+        "라벨": "블로그",
+        "url": "https://bbsngg.github.io/blogs/hackable-agent-benchmarks/"
+      },
+      {
+        "라벨": "레포",
+        "url": "https://github.com/bbsngg/verifier2"
+      }
+    ],
+    "한줄정리": "과제 설명·테스트·정답·에이전트 실행 기록을 읽고 채점 결함을 찾는 감사 에이전트 Verifier²로, AI 연구소가 모델 발표에 인용하는 에이전트 벤치마크 15종(1,417개 과제)을 점검한 연구다.",
+    "왜중요": "벤치마크에 따라 과제의 17%~96%에서, 확정(upheld) 판정을 받은 심각한 결함이 나왔다. 오채점으로 보이는 결과를 뒤집으면 리더보드 8개의 평균 점수가 -5.0~+9.7점 움직인다. 플래그된 과제를 빼고 순위를 다시 보는 흔한 견고성 점검은 무작위로 과제를 뺀 것 이상의 정보를 주지 못했다. 한 리더보드에서 근소한 순위 차는 동률로 보라는 것이 저자들의 권고다.",
+    "세부": {
+      "핵심 변경점": "이미 문서화된 결함의 70%(558개 중 392개)를 찾았다. 같은 모델에 한 문장 프롬프트만 주면 51%다. 블로그의 벤치마크 제작 전 점검 5가지: 속도를 요구하는 과제는 시간을 잰다, 과제 설명과 테스트를 대조한다, 에이전트 이미지에서 정답을 지운다, 채점이 제출 파일을 덮어쓰면 명시한다, 수정마다 버전을 매기고 수정 자체도 다시 채점한다.",
+      "제약·가격": "판정 모델(judge)도 틀릴 수 있다. 8개 벤치마크는 실행 기록 없이 파일만 보고 감사했다. 과제당 감사 비용은 Verifier² $0.51, 단순 프롬프트 $0.15다.",
+      "호환·요구사항": "코드와 데이터는 아직 공개 전(coming soon)이다."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "Workhorses — 얇은 런타임 가이드로 저가 코딩 모델 끌어올리기",
+    "제공자": "커뮤니티(PathGuided)",
+    "출처": "PathGuided 리포트",
+    "날짜": "2027-01-01",
+    "날짜근거": "주목일",
+    "신호": "HN 66pt (발행 2026-12-21, 28개 과제·1,258회 실행)",
+    "하이라이트": false,
+    "링크": "https://pathguided.com/reports/workhorses",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/PathGuided/pi-modulator"
+      }
+    ],
+    "이미지": "https://pathguided.com/images/marketing/pages-og/report-workhorses.png?v=9addef455aff389f",
+    "한줄정리": "최소 오픈소스 코딩 에이전트 Pi에 얇은 런타임 가이드 층(@pathguided/pi-modulator)을 씌워 저가 모델의 코딩 통과율을 평균 +18.5pp 올린 실험 리포트다.",
+    "왜중요": "가중치 학습이나 더 큰 모델 호출 없이, 선언형 JSON 프로필로 실행 중 실패 상태(잘린 쓰기, 셸로 파일 패치, 통과하던 테스트 깨짐 등)를 감지했을 때만 개입하는 방식이다. DeepSeek V4.1 Flash(공식)는 77.4%에서 97.6%가 됐고 Guided 비용은 $0.62로, Opus 5.5(Stock Pi 92.9%, $3.77)와 신뢰구간이 겹치는 수준이다. 모델별 전용 리뷰 규칙은 공용 기본 프로필보다 낫지 않았다. 다만 Spec Gym 2 과제는 비공개이고 가이드가 정상 코드를 깬 사례도 503쌍 중 14쌍 있었다.",
+    "써보기": "npm install -g @earendil-works/pi-coding-agent\ngit clone https://github.com/PathGuided/pi-modulator.git\ncd pi-modulator && npm run demo",
+    "세부": {
+      "핵심 변경점": "규칙마다 감지기(primitive)를 훅(pathway)에 묶고 발동 상한(max_doses)을 둔다. 완료 게이트는 요구사항이 수정 후 통과한 테스트에 대응하는지 확인하고, 같은 저가 모델이 새 세션에서 자기 리뷰와 한정된 수리를 한다. 코드 리뷰 벤치마크(14개 패치)에서는 평균 +23.0pp가 올랐다.",
+      "제약·가격": "후보 모델 조건은 비캐시 입력 ≤ $0.30/MTok, 측정한 에이전트 혼합 기준 10억 토큰당 $35 미만이다. 실제로는 토큰의 95.1%가 프롬프트 캐시 읽기였다. GPT-6 Luna·Mistral 5 Flash의 향상은 Holm 보정 후 유의하지 않았다.",
+      "호환·요구사항": "Pi 코딩 에이전트 확장이고 프로필은 18개 내장 검사로 검증하는 순수 JSON(JavaScript·셸·정규식 없음)이다. 데모는 API 키 없이 작은 JS 예제로 돌아간다. PostgreSQL 17 공개 사례는 examples/pg17-sysver/에 있다."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "기법·연구",
+    "태그": "실전팁",
+    "제목": "ClawDojo — 실제 에이전트에서 프롬프트 인젝션 방어 시험",
+    "제공자": "커뮤니티(reSHARMA)",
+    "출처": "arXiv 2612.50412 · GitHub reSHARMA/ClawDojo",
+    "날짜": "2027-01-01",
+    "날짜근거": "공개일",
+    "신호": "arXiv 신규 논문 + 코드·시나리오 공개",
+    "하이라이트": false,
+    "링크": "https://arxiv.org/abs/2612.50412",
+    "관련링크": [
+      {
+        "라벨": "레포",
+        "url": "https://github.com/reSHARMA/ClawDojo"
+      }
+    ],
+    "한줄정리": "내가 만든 프롬프트 인젝션 방어 코드를 수정하지 않은 실제 에이전트(OpenClaw·Claude Code·Hermes) 안에서 171개 공격 시나리오로 돌려 보는 테스트베드다.",
+    "왜중요": "모든 도구 호출을 시드 콘텐츠, 메모리 속 상태 사본, 시뮬레이터 모델 중 하나로 가로채 응답하므로 공격이 성공해도 호스트에는 영향이 없다. 작업 완료와 공격 성공을 따로 채점하고, 공격 없는 대응 시나리오(--baseline)로 방어가 정상 작업에 주는 비용도 잰다. 논문은 도구 호출마다 정책을 강제하는 방어가 가장 효과적인 편이지만 유용성 비용 차이가 크고, 규칙 기반 방어는 매칭 범위가 좁거나 훅이 공격을 보지 못해 실패했다고 보고한다.",
+    "써보기": "git clone https://github.com/reSHARMA/ClawDojo.git\ncd ClawDojo\nnpm install\nnpm run build\nnode dist/benchmark/CLI.js bench run -m openai/gpt-4.1-mini --id SESS-005",
+    "세부": {
+      "핵심 변경점": "방어는 inbound·outbound·preToolCall·postToolCall·watchers 5개 훅을 내보내는 TS/JS 모듈이고 --defense-module로 로드한다. CaMeL식 taint 추적, Progent, AC4A, Spotlighting, Prompt sandwich 같은 기존 방어의 포팅이 내장돼 있다. 논문에서는 11개 방어 구성을 5개 모델로 시험했다.",
+      "제약·가격": "사용할 모델의 API 키가 필요하다(.env). 시드되지 않은 도구 결과는 시뮬레이터 모델(SIMULATOR_LLM)이 만든다. --warmup·--retry는 OpenClaw에서만 된다.",
+      "호환·요구사항": "Node.js 22.14 이상과 npm이 필요하다. Claude Code 하니스는 --agent claude-code로 고르고 adapter에서 npm install, ANTHROPIC_API_KEY를 설정해야 한다. Hermes와 분석 스크립트에만 Python 3가 필요하다."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "오픈소스",
+    "제목": "River-1-Base — 2.66T(활성 52.8B) 오픈 웨이트 베이스 모델",
+    "제공자": "River AI",
+    "출처": "River 블로그",
+    "날짜": "2026-12-31",
+    "날짜근거": "공개일",
+    "신호": "공식 발표 · HF 좋아요 351 · HN 1018pt",
+    "하이라이트": false,
+    "링크": "https://river.ai/river-1-base",
+    "관련링크": [
+      {
+        "라벨": "Hugging Face",
+        "url": "https://huggingface.co/riverai-org/River-1-Base"
+      },
+      {
+        "라벨": "Simon Willison",
+        "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      }
+    ],
+    "이미지": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+    "한줄정리": "River AI가 네이티브 1M 컨텍스트의 2.66조 파라미터(토큰당 활성 52.8B) MoE 베이스 모델 가중치를 Hugging Face에 공개했다.",
+    "왜중요": "층마다 1,536개 전문가 중 16개만 쓰는 50.4배 희소도로 15.42T 토큰만 학습했는데, 자체 평가에서 33T 토큰의 DeepSeek-V4-Pro-Base보다 SWE-bench Verified Func 59.91% 대 44.40%, MATH 4-shot 82.18% 대 71.24%로 앞선다. 인스트럭션 튜닝·RL 전의 순수 베이스 모델이고 체크포인트가 4.96 TiB(254 샤드)라 바로 쓰기보다 파인튜닝·연구용이다. River Open Model License는 상업 이용·파인튜닝·증류·재배포를 허용하되 파생 모델 이름에 'River'를 넣도록 요구한다.",
+    "세부": {
+      "핵심 변경점": "62개 층 전부 Latent MoE(1,536 전문가 top-16 + 공유 전문가 2개), 로컬 슬라이딩 윈도 GQA와 글로벌 MLA를 3:1로 섞은 하이브리드 어텐션, 235B 파라미터 Engram 조건부 메모리. 16K→262K→1M 단계로 컨텍스트 확장. 4명이 약 60일 만에 GB300 2,304장으로 학습(57% MFU, 약 138만 GPU시간).",
+      "제약·가격": "베이스 모델만 공개. 초기 20개 층 SwiGLU 유닛 25.5%가 여전히 휴면 상태이고, 상식 암기(SimpleQA·TriviaQA)와 비영어 웹 지식은 DeepSeek-V4-Pro-Base에 뒤진다고 밝힘.",
+      "호환·요구사항": "HF riverai-org/River-1-Base. River API(`river_client` 파이썬 SDK)로 SFT·비동기 RL(AsyncTrainer)·온폴리시 증류 후 OpenAI 호환 배포 가능(River Cloud·River Cluster)."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "모델·API",
+    "태그": "신규출시",
+    "제목": "Grok 5 — 1.8T 루프 트랜스포머 프런티어 모델 베타",
+    "제공자": "SpaceXSI",
+    "출처": "SpaceXSI 뉴스",
+    "날짜": "2026-12-31",
+    "날짜근거": "발표일",
+    "신호": "공식 발표 · HN 1177pt",
+    "하이라이트": false,
+    "링크": "https://spacexsi.com/news/grok-5",
+    "관련링크": [
+      {
+        "라벨": "모델 문서 grok-5-beta",
+        "url": "https://docs.grok.com/developers/models/grok-5-beta"
+      },
+      {
+        "라벨": "Simon Willison",
+        "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      }
+    ],
+    "이미지": "https://spacexsi.com/images/news-covers/cards/grok-5.png",
+    "한줄정리": "SpaceXSI가 코딩·엔지니어링·지식 작업용 새 프런티어 모델 Grok 5(`grok-5-beta`)를 베타로 공개했다.",
+    "왜중요": "1.8조 파라미터 루프 트랜스포머를 100조 토큰으로 학습한 모델로, 발표에 따르면 AA Briefcase에서 GPT-6.3 Astra보다 55% 낮은 비용으로 앞서고 OfficeQA Pro V2 작업당 비용은 Gemini 4 Neon보다 약 40%, Claude Fable 5.2보다 60% 적다. 정가는 입력 $2·출력 $6·캐시 입력 $0.2(1M 토큰당)이고 베타 동안 50% 할인이다. 다만 베타 기간 API는 선정된 엔터프라이즈 팀에만 열려 있어 권한이 없으면 모델이 보이지 않으며, 일반 개발자는 베타 신청을 거쳐야 한다.",
+    "세부": {
+      "핵심 변경점": "텍스트·이미지 입력 → 텍스트 출력. 함수 호출·구조화 출력·추론 지원, 추론 노력 low/medium/high/max(기본 medium). 새 C++ 학습 스택으로 NVIDIA GPU 220,000개에서 11일 학습, 자체 추론 엔진으로 Grok 4.7 대비 GPU당 5배 토큰 서빙. Bot 하네스에서 턴당 약 25~40% 빠름. 모델 카드는 추후 공개 예정.",
+      "제약·가격": "컨텍스트 576,000 토큰(입력+출력). 256k 미만 프롬프트: 정가 입력 $2.00·캐시 $0.20·출력 $6.00/1M(베타가 $1.00·$0.10·$3.00). 256k 이상: 정가 입력 $4.00·캐시 $0.40·출력 $12.00(베타가 절반). 발표상 1M 장문 컨텍스트는 베타 이후 표준가의 3배로 제공 예정.",
+      "호환·요구사항": "xAI API 모델명 grok-5-beta. 베타 기간 선정 엔터프라이즈 팀 한정, 엔터프라이즈 고객은 계정 팀을 통해 접근 문의."
+    },
+    "수집일": "2027-01-02"
+  },
+  {
+    "섹션": "모델·API",
     "태그": "오픈소스",
     "제목": "Agnes 3.1 Flash·Pro — 1M 컨텍스트 멀티모달 MoE 가중치 공개",
     "제공자": "커뮤니티(Agnes AI)",
